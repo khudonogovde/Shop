@@ -1,0 +1,6 @@
+{
+  "name": "Касса и платёжный терминал",
+  "description": "Веб-приложение кассы сотрудника и платёжного терминала покупателя с прямой связью через WebRTC (PeerJS) и BroadcastChannel в одном файле index.html.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
