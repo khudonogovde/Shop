@@ -148,3 +148,107 @@ test('buildShiftSummary and formatRub produce expected totals and Russian format
   assert.equal(logic.formatRub(12500), '12 500 ₽');
   assert.equal(logic.formatReceiptNumber(7), '0007');
 });
+
+test('normalizeCardCode accepts strictly 4 digits and strips spaces/symbols', () => {
+  assert.equal(logic.normalizeCardCode('4829'), '4829');
+  assert.equal(logic.normalizeCardCode(' 48 29 '), '4829');
+  assert.equal(logic.normalizeCardCode('12-34'), '1234');
+  assert.equal(logic.normalizeCardCode('482'), '');
+  assert.equal(logic.normalizeCardCode(''), '');
+  assert.equal(logic.normalizeCardCode('abcd'), '');
+  assert.equal(logic.normalizeCardCode('48291'), '4829');
+});
+
+test('getLoyaltyTier computes tier thresholds and progress accurately', () => {
+  const newbie = logic.getLoyaltyTier(0);
+  assert.equal(newbie.name, 'Новичок');
+  assert.equal(newbie.percent, 3);
+  assert.equal(newbie.remaining, 1500);
+  assert.equal(newbie.progressPct, 0);
+
+  const midNewbie = logic.getLoyaltyTier(750);
+  assert.equal(midNewbie.progressPct, 50);
+
+  const regular = logic.getLoyaltyTier(1500);
+  assert.equal(regular.name, 'Свой человек');
+  assert.equal(regular.percent, 5);
+  assert.equal(regular.nextName, 'VIP');
+  assert.equal(regular.remaining, 3500);
+
+  const vip = logic.getLoyaltyTier(6200);
+  assert.equal(vip.name, 'VIP');
+  assert.equal(vip.percent, 10);
+  assert.equal(vip.remaining, 0);
+  assert.equal(vip.progressPct, 100);
+});
+
+test('getMaxRedeemPoints caps redemption at min(balance, floor(orderTotal * 50%))', () => {
+  assert.equal(logic.getMaxRedeemPoints(120, 588, 50), 120);
+  assert.equal(logic.getMaxRedeemPoints(500, 588, 50), 294);
+  assert.equal(logic.getMaxRedeemPoints(500, 101, 50), 50);
+  assert.equal(logic.getMaxRedeemPoints(0, 500, 50), 0);
+  assert.equal(logic.getMaxRedeemPoints(120, 0, 50), 0);
+});
+
+test('calculateLoyaltyReward computes proportional shares, favorite categories, and active coupons', () => {
+  const plain = (v: unknown) => JSON.parse(JSON.stringify(v));
+  const items = [
+    { id: 3, name: 'Круассан с шоколадом', price: 89, qty: 1, category: 'Выпечка и хлеб' },
+    { id: 14, name: 'Кофе растворимый (95 г)', price: 349, qty: 1, category: 'Напитки' },
+    { id: 5, name: 'Молоко 3,2% (1 л)', price: 96, qty: 1, category: 'Молочные продукты' },
+    { id: 1, name: 'Батон нарезной', price: 54, qty: 1, category: 'Выпечка и хлеб' }
+  ];
+  // gross total = 89 + 349 + 96 + 54 = 588; redeem 100 => finalTotal = 488
+  const reward = plain(logic.calculateLoyaltyReward({
+    items,
+    orderTotal: 588,
+    redeemPoints: 100,
+    totalSpent: 0,
+    favoriteCategories: ['Выпечка и хлеб', 'Напитки'],
+    coupons: [
+      { id: 'croissant20', active: true, used: false },
+      { id: 'drinks15', active: true, used: true },
+      { id: 'bonus30', active: true, used: false }
+    ]
+  }));
+
+  assert.equal(reward.baseRate, 3);
+  assert.equal(reward.finalTotal, 488);
+  assert.deepEqual(reward.appliedCouponIds, ['croissant20', 'bonus30']);
+  assert.ok(reward.baseCashback > 0);
+  assert.ok(reward.couponBonus >= 30);
+  assert.equal(reward.totalEarned, reward.baseCashback + reward.couponBonus);
+
+  // Proportional paid shares check with zero redeem & no favs & below 500 for bonus30
+  const small = plain(logic.calculateLoyaltyReward({
+    items: [{ id: 10, name: 'Вода без газа (1,5 л)', price: 100, qty: 2 }],
+    orderTotal: 200,
+    redeemPoints: 0,
+    totalSpent: 1500, // Свой человек 5%
+    favoriteCategories: [],
+    coupons: [
+      { id: 'drinks15', active: true, used: false },
+      { id: 'bonus30', active: true, used: false }
+    ]
+  }));
+  assert.equal(small.baseRate, 5);
+  assert.equal(small.baseCashback, 10);
+  assert.equal(small.couponBonus, 30); // 15% of 200 drinks, bonus30 skipped since < 500
+  assert.deepEqual(small.appliedCouponIds, ['drinks15']);
+  assert.equal(small.totalEarned, 40);
+
+  // Full redemption edge case
+  const zeroPaid = plain(logic.calculateLoyaltyReward({
+    items: [{ id: 3, name: 'Круассан с шоколадом', price: 89, qty: 1 }],
+    orderTotal: 89,
+    redeemPoints: 89,
+    totalSpent: 0,
+    favoriteCategories: ['Выпечка и хлеб'],
+    coupons: [{ id: 'croissant20', active: true, used: false }]
+  }));
+  assert.equal(zeroPaid.finalTotal, 0);
+  assert.equal(zeroPaid.baseCashback, 0);
+  assert.equal(zeroPaid.couponBonus, 0);
+  assert.deepEqual(zeroPaid.appliedCouponIds, []);
+});
+

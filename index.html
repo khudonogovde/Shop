@@ -2119,6 +2119,14 @@
         transform: scale(0.98);
       }
 
+      .term-pay-btn:disabled {
+        background: rgba(255, 255, 255, 0.08);
+        color: #64748b;
+        box-shadow: none;
+        cursor: not-allowed;
+        transform: none;
+      }
+
       .term-cancel-btn {
         width: 100%;
         min-height: 52px;
@@ -2246,6 +2254,588 @@
           transition-duration: 0.01ms !important;
         }
       }
+      /* ===========================
+         ROLE SELECT (3 CARDS)
+      ============================ */
+      .role-container {
+        max-width: 1160px;
+      }
+
+      @media (min-width: 900px) {
+        .role-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 20px;
+        }
+      }
+
+      .role-card--customer {
+        background: linear-gradient(155deg, #0d5c46 0%, #07392b 100%);
+        border: 1px solid #13785c;
+        box-shadow: 0 18px 42px -18px rgba(7, 57, 43, 0.45);
+        color: #f8fafc;
+      }
+
+      .role-card--customer:hover {
+        border-color: #34d399;
+        box-shadow: 0 20px 46px -16px rgba(13, 110, 82, 0.42);
+      }
+
+      .role-card--customer .role-icon-box {
+        background: rgba(255, 255, 255, 0.14);
+        color: #a7f3d0;
+      }
+
+      .role-card--customer .role-kicker {
+        color: #a7f3d0;
+      }
+
+      .role-card--customer .role-card-desc {
+        color: #d1fae5;
+      }
+
+      .role-card--customer .role-card-cta {
+        background: #ffffff;
+        color: #064e3b;
+      }
+
+      /* ===========================
+         TERMINAL DUAL STATUS & LOYALTY
+      ============================ */
+      .term-conn-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .term-conn-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--term-text-muted);
+        white-space: nowrap;
+      }
+
+      .term-conn-pill .conn-dot {
+        width: 7px;
+        height: 7px;
+      }
+
+      .term-conn-pill[data-state="waiting"] { color: #fbbf24; }
+      .term-conn-pill[data-state="waiting"] .conn-dot { background: #f59e0b; }
+      .term-conn-pill[data-state="connected"] { color: #34d399; }
+      .term-conn-pill[data-state="connected"] .conn-dot { background: #10b981; }
+      .term-conn-pill[data-state="error"] { color: #f87171; }
+      .term-conn-pill[data-state="error"] .conn-dot { background: #ef4444; }
+
+      .term-pair-links {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      @media (min-width: 440px) {
+        .term-pair-links {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .term-code-cells {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
+      .term-code-cell {
+        height: 68px;
+        border-radius: 14px;
+        background: var(--term-surface);
+        border: 2px solid var(--term-border);
+        color: var(--term-text);
+        font-family: var(--font-mono);
+        font-size: 32px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-color 0.15s var(--ease);
+      }
+
+      .term-code-cell.active {
+        border-color: var(--term-blue);
+      }
+
+      .term-code-cell.filled {
+        border-color: var(--term-accent);
+      }
+
+      .term-numpad {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+
+      .numpad-key {
+        min-height: 54px;
+        border-radius: 12px;
+        background: var(--term-surface-elevated);
+        border: 1px solid var(--term-border);
+        color: var(--term-text);
+        font-family: var(--font-mono);
+        font-size: 22px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.12s var(--ease), transform 0.1s var(--ease);
+      }
+
+      .numpad-key:hover {
+        background: #243047;
+      }
+
+      .numpad-key:active {
+        transform: scale(0.96);
+      }
+
+      .numpad-key--fn {
+        font-family: var(--font-sans);
+        font-size: 16px;
+        color: var(--term-text-secondary);
+      }
+
+      .term-loyalty-error {
+        font-size: 14px;
+        font-weight: 600;
+        color: #fca5a5;
+        background: rgba(239, 68, 68, 0.14);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        border-radius: var(--radius-sm);
+        padding: 10px 14px;
+        width: 100%;
+      }
+
+      .term-discount-line {
+        font-size: 15px;
+        font-weight: 700;
+        color: #34d399;
+      }
+
+      .term-orig-amount {
+        font-size: 15px;
+        color: var(--term-text-muted);
+      }
+
+      /* ===========================
+         CUSTOMER LOYALTY APP
+      ============================ */
+      .customer-screen {
+        --cust-bg: #f4f6f3;
+        --cust-surface: #ffffff;
+        --cust-muted: #edf2ee;
+        --cust-border: #dbe3dd;
+        --cust-primary: #0d6e52;
+        --cust-primary-hover: #095740;
+        --cust-primary-soft: #e6f4ef;
+        --cust-amber: #b45309;
+        --cust-amber-soft: #fef3c7;
+        background: var(--cust-bg);
+        color: var(--text);
+        min-height: 100dvh;
+      }
+
+      .cust-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        height: 52px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--cust-border);
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .cust-topbar .conn-toggle-text {
+        display: inline;
+        font-size: 12px;
+      }
+
+      .cust-topbar .conn-toggle-btn {
+        padding: 0 10px;
+        min-height: 36px;
+        white-space: nowrap;
+      }
+
+      .cust-redeem-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .cust-shell {
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 14px 14px calc(84px + env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        flex: 1;
+      }
+
+      .cust-card {
+        background: var(--cust-surface);
+        border: 1px solid var(--cust-border);
+        border-radius: var(--radius-lg);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .loyalty-pass {
+        border-radius: 22px;
+        padding: 20px;
+        background: linear-gradient(140deg, #0b3b2e 0%, #0d6e52 60%, #104e3d 100%);
+        color: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        box-shadow: 0 18px 40px -18px rgba(7, 57, 43, 0.55);
+      }
+
+      .loyalty-pass-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .loyalty-pass-title {
+        font-size: 13px;
+        color: #a7f3d0;
+        font-weight: 600;
+      }
+
+      .loyalty-tier-name {
+        font-size: 18px;
+        font-weight: 800;
+        margin-top: 2px;
+      }
+
+      .loyalty-balance {
+        text-align: right;
+      }
+
+      .loyalty-balance-num {
+        font-size: clamp(2rem, 8vw, 2.75rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .loyalty-balance-label {
+        font-size: 12px;
+        color: #d1fae5;
+        margin-top: 4px;
+      }
+
+      .loyalty-barcode-box {
+        background: #ffffff;
+        color: #0f172a;
+        border-radius: 14px;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .loyalty-barcode-svg {
+        width: 100%;
+        max-width: 260px;
+        height: 46px;
+      }
+
+      .loyalty-code-display {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        padding-left: 0.22em;
+        color: #0f172a;
+      }
+
+      .loyalty-pass-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .btn-pass {
+        min-height: 48px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 0 12px;
+        white-space: nowrap;
+      }
+
+      .btn-pass:hover {
+        background: rgba(255, 255, 255, 0.24);
+      }
+
+      .btn-cust-primary {
+        background: var(--cust-primary);
+        color: #ffffff;
+      }
+
+      .btn-cust-primary:hover:not(:disabled) {
+        background: var(--cust-primary-hover);
+      }
+
+      .tier-progress-track {
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--cust-muted);
+        overflow: hidden;
+      }
+
+      .tier-progress-fill {
+        height: 100%;
+        background: var(--cust-primary);
+        border-radius: 999px;
+        transition: width 0.3s var(--ease);
+      }
+
+      .tier-steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .tier-step.active {
+        color: var(--cust-primary);
+        font-weight: 700;
+      }
+
+      .fav-cat-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      @media (min-width: 520px) {
+        .fav-cat-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .fav-cat-btn {
+        min-height: 52px;
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--cust-border);
+        background: var(--cust-surface);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        text-align: left;
+      }
+
+      .fav-cat-btn.selected {
+        border-color: var(--cust-primary);
+        background: var(--cust-primary-soft);
+        color: #064e3b;
+      }
+
+      .coupon-card {
+        border: 1px solid var(--cust-border);
+        border-radius: var(--radius-md);
+        padding: 14px;
+        background: var(--cust-surface);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .coupon-card.active {
+        border-color: var(--cust-primary);
+        background: var(--cust-primary-soft);
+      }
+
+      .coupon-card.used {
+        opacity: 0.6;
+        background: var(--cust-muted);
+      }
+
+      .coupon-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .coupon-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--text);
+        margin: 0;
+      }
+
+      .coupon-desc {
+        font-size: 13px;
+        color: var(--text-secondary);
+        margin: 0;
+      }
+
+      .cust-receipt-card {
+        border: 1px solid var(--cust-border);
+        border-radius: var(--radius-md);
+        background: var(--cust-surface);
+        overflow: hidden;
+      }
+
+      .cust-receipt-toggle {
+        width: 100%;
+        padding: 14px;
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
+      }
+
+      .cust-receipt-details {
+        padding: 0 14px 14px;
+        border-top: 1px dashed var(--cust-border);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+      }
+
+      .shop-add-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .shop-select {
+        flex: 1;
+        min-width: 0;
+        height: 48px;
+        padding: 0 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      .shop-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .shop-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--cust-muted);
+      }
+
+      .shop-row:last-child {
+        border-bottom: none;
+      }
+
+      .shop-check {
+        width: 24px;
+        height: 24px;
+        accent-color: var(--cust-primary);
+        flex-shrink: 0;
+      }
+
+      .shop-name {
+        flex: 1;
+        min-width: 0;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .shop-name.done {
+        text-decoration: line-through;
+        color: var(--text-muted);
+      }
+
+      .cust-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 35;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--cust-border);
+        padding: 4px 8px max(4px, env(safe-area-inset-bottom));
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+      }
+
+      .cust-nav-btn {
+        min-height: 52px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .cust-nav-btn.active {
+        color: var(--cust-primary);
+        background: var(--cust-primary-soft);
+      }
+
+      .redeem-range {
+        width: 100%;
+        height: 36px;
+        accent-color: #0d6e52;
+      }
+
+      .redeem-presets {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
     </style>
   </head>
   <body>
@@ -2268,7 +2858,7 @@
           </div>
           <h1 class="role-title">Выберите режим работы устройства</h1>
           <p class="role-subtitle">
-            Откройте кассу на первом телефоне и терминал оплаты на втором — они свяжутся напрямую по коду сессии без своего сервера.
+            Откройте кассу, терминал оплаты и приложение покупателя на трёх устройствах — они свяжутся по одному коду сессии без своего сервера.
           </p>
         </header>
 
@@ -2313,14 +2903,33 @@
             </div>
             <span class="role-card-cta">Открыть терминал</span>
           </button>
+          <button type="button" id="btnPickCustomer" class="role-card role-card--customer">
+            <div>
+              <div class="role-card-top">
+                <span class="role-icon-box" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <path d="M2 10h20" />
+                    <path d="M7 15h4" />
+                  </svg>
+                </span>
+                <span class="role-kicker">Карта лояльности</span>
+              </div>
+              <h2 class="role-card-title">Приложение покупателя</h2>
+              <p class="role-card-desc">
+                4-значная бонусная карта, списание баллов, кэшбэк по уровням, любимые категории, купоны, чеки и список покупок.
+              </p>
+            </div>
+            <span class="role-card-cta">Открыть карту</span>
+          </button>
         </div>
 
         <footer class="role-footer">
+          <span>3 устройства по одному коду</span>
+          <span aria-hidden="true">·</span>
           <span>25 товаров в каталоге</span>
           <span aria-hidden="true">·</span>
           <span>Прямая связь WebRTC и BroadcastChannel</span>
-          <span aria-hidden="true">·</span>
-          <span>История чеков в браузере</span>
         </footer>
       </div>
     </main>
@@ -2568,10 +3177,16 @@
           <span>Роль</span>
         </button>
 
-        <span id="termConnBadge" class="conn-status conn-status--dark" data-state="waiting">
-          <span class="conn-dot" aria-hidden="true"></span>
-          <span id="termConnText">Ожидание</span>
-        </span>
+        <div class="term-conn-group" aria-label="Статус подключений">
+          <span id="termCashierBadge" class="term-conn-pill" data-state="waiting">
+            <span class="conn-dot" aria-hidden="true"></span>
+            <span id="termCashierStatusText">Касса: ожидание</span>
+          </span>
+          <span id="termCustomerBadge" class="term-conn-pill" data-state="waiting">
+            <span class="conn-dot" aria-hidden="true"></span>
+            <span id="termCustomerStatusText">Покупатель: ожидание</span>
+          </span>
+        </div>
       </header>
 
       <main class="term-body">
@@ -2600,24 +3215,74 @@
           <!-- Pairing Card -->
           <div id="termPairCard" class="term-pair-card">
             <div class="term-pair-top">
-              <span class="term-pair-label">Код сессии для кассы</span>
+              <span class="term-pair-label">Код сессии для устройств</span>
               <button type="button" id="btnCollapsePair" class="term-collapse-btn">Свернуть</button>
             </div>
             <div id="termPairCode" class="term-code mono">KASSA-000000</div>
             <div class="term-pair-actions">
-              <button type="button" id="btnCopyPairLink" class="term-btn-secondary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                </svg>
-                <span>Скопировать ссылку для кассы</span>
-              </button>
+              <div class="term-pair-links">
+                <button type="button" id="btnCopyPairLink" class="term-btn-secondary">
+                  <span>Ссылка для кассы</span>
+                </button>
+                <button type="button" id="btnCopyCustomerLink" class="term-btn-secondary">
+                  <span>Ссылка для покупателя</span>
+                </button>
+              </div>
               <button type="button" id="btnRetryTerminal" class="term-btn-secondary hidden">Повторить подключение</button>
             </div>
           </div>
         </section>
 
-        <!-- Active Payment Mode -->
+        <!-- Step 1: Loyalty Card Code Entry -->
+        <section id="termLoyaltyView" class="term-payment-card hidden" aria-label="Ввод бонусной карты">
+          <div id="termLoyaltyReceiptNum" class="term-receipt-tag mono">Чек №0001 · 0 ₽</div>
+          <h2 class="term-success-title" style="font-size: 1.75rem">Бонусная карта</h2>
+          <p class="term-standby-text">Введите 4-значный код из приложения покупателя</p>
+
+          <div id="termCodeCells" class="term-code-cells" aria-label="Четырёхзначный код карты">
+            <div class="term-code-cell" data-cell="0"></div>
+            <div class="term-code-cell" data-cell="1"></div>
+            <div class="term-code-cell" data-cell="2"></div>
+            <div class="term-code-cell" data-cell="3"></div>
+          </div>
+
+          <div id="termLoyaltyError" class="term-loyalty-error hidden" role="alert"></div>
+
+          <div class="term-numpad" aria-label="Цифровая клавиатура">
+            <button type="button" class="numpad-key" data-digit="1">1</button>
+            <button type="button" class="numpad-key" data-digit="2">2</button>
+            <button type="button" class="numpad-key" data-digit="3">3</button>
+            <button type="button" class="numpad-key" data-digit="4">4</button>
+            <button type="button" class="numpad-key" data-digit="5">5</button>
+            <button type="button" class="numpad-key" data-digit="6">6</button>
+            <button type="button" class="numpad-key" data-digit="7">7</button>
+            <button type="button" class="numpad-key" data-digit="8">8</button>
+            <button type="button" class="numpad-key" data-digit="9">9</button>
+            <button type="button" class="numpad-key numpad-key--fn" data-digit="clear">Сброс</button>
+            <button type="button" class="numpad-key" data-digit="0">0</button>
+            <button type="button" class="numpad-key numpad-key--fn" data-digit="back" aria-label="Удалить цифру">⌫</button>
+          </div>
+
+          <div class="term-pay-actions">
+            <button type="button" id="btnFindLoyaltyCard" class="term-pay-btn" disabled>Найти карту</button>
+            <button type="button" id="btnSkipLoyaltyCard" class="term-btn-secondary">Пропустить (без карты)</button>
+            <button type="button" id="btnTermCancelLoyalty" class="term-cancel-btn">Отмена</button>
+          </div>
+        </section>
+
+        <!-- Waiting for Customer Decision -->
+        <section id="termLoyaltyWaitView" class="term-payment-card hidden" aria-label="Ожидание решения покупателя">
+          <div class="spinner spinner--dark" aria-hidden="true"></div>
+          <h2 class="term-success-title" style="font-size: 1.55rem">Ждём решения покупателя в приложении...</h2>
+          <p id="termWaitCardInfo" class="term-standby-text mono">Карта 0000</p>
+          <div id="termWaitOrderSum" class="term-receipt-tag tabular">Сумма покупки: 0 ₽</div>
+          <div class="term-pay-actions">
+            <button type="button" id="btnContinueWithoutPoints" class="term-btn-secondary">Продолжить без баллов</button>
+            <button type="button" id="btnTermCancelWait" class="term-cancel-btn">Отмена</button>
+          </div>
+        </section>
+
+        <!-- Step 2: Active Payment Mode -->
         <section id="termPaymentView" class="term-payment-card hidden" aria-label="Экран оплаты">
           <div class="term-nfc-badge" aria-hidden="true">
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2628,6 +3293,8 @@
             </svg>
           </div>
           <div id="termReceiptNum" class="term-receipt-tag mono">Чек №0001</div>
+          <div id="termOrigAmount" class="term-orig-amount tabular hidden">Исходная сумма: 0 ₽</div>
+          <div id="termRedeemLine" class="term-discount-line tabular hidden">Списано баллов: −0 ₽</div>
           <div id="termAmountHuge" class="term-amount-huge tabular">0 ₽</div>
 
           <div class="term-items-box">
@@ -2659,6 +3326,7 @@
           </div>
           <h2 class="term-success-title">Оплата прошла успешно!</h2>
           <div id="termSuccessAmount" class="term-amount-huge tabular">0 ₽</div>
+          <div id="termSuccessMeta" class="term-discount-line tabular hidden"></div>
           <div id="termSuccessReceipt" class="term-receipt-tag mono">Чек №0001</div>
           <div class="term-countdown-track" aria-hidden="true">
             <div id="termCountdownFill" class="term-countdown-fill"></div>
@@ -2674,6 +3342,244 @@
         <span class="mono" id="termChipCode">KASSA-000000</span>
       </button>
     </div>
+
+    <!-- ==========================================
+         SCREEN 4: CUSTOMER LOYALTY APP
+    =========================================== -->
+    <div id="screenCustomer" class="screen customer-screen hidden">
+      <header class="cust-topbar">
+        <div class="topbar-left">
+          <button type="button" id="btnCustomerHome" class="icon-btn" aria-label="Сменить роль">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span class="topbar-label-desktop">Роль</span>
+          </button>
+          <span id="custTopbarTitle" class="topbar-brand">Карта покупателя</span>
+        </div>
+        <button type="button" id="btnCustTogglePair" class="conn-toggle-btn" aria-expanded="true" aria-controls="custPairPanel" aria-label="Подключение к терминалу">
+          <span id="custConnBadge" class="conn-status conn-status--light" data-state="waiting">
+            <span class="conn-dot" aria-hidden="true"></span>
+            <span id="custConnText" class="conn-toggle-text">Ожидание</span>
+          </span>
+        </button>
+      </header>
+
+      <main class="cust-shell">
+        <!-- Tab 1: Card -->
+        <section id="custTabCard" aria-label="Бонусная карта">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div id="custPairPanel" class="cust-card">
+              <div class="pair-panel-head">
+                <div>
+                  <h2 class="pair-panel-title">Подключение к терминалу</h2>
+                  <div id="custPairSub" class="pair-panel-sub">Введите 6-значный код с экрана терминала</div>
+                </div>
+                <span id="custConnBadgeFull" class="conn-status conn-status--light" data-state="waiting">
+                  <span class="conn-dot" aria-hidden="true"></span>
+                  <span id="custConnTextFull">Ожидание</span>
+                </span>
+              </div>
+              <form id="custPairForm" class="pair-form" novalidate>
+                <label for="custPairInput" class="sr-only">Код терминала</label>
+                <input id="custPairInput" class="pair-input" type="text" autocomplete="off" placeholder="Например, KASSA-482910" />
+                <button type="submit" class="btn btn-cust-primary">Подключиться</button>
+                <button type="button" id="btnRetryCustomer" class="btn btn-outline hidden">Повторить</button>
+              </form>
+            </div>
+
+            <div class="loyalty-pass">
+              <div class="loyalty-pass-top">
+                <div>
+                  <div class="loyalty-pass-title">Уровень кэшбэка</div>
+                  <div id="custTierName" class="loyalty-tier-name">Новичок · 3%</div>
+                </div>
+                <div class="loyalty-balance">
+                  <div id="custBalanceNum" class="loyalty-balance-num tabular">120</div>
+                  <div class="loyalty-balance-label">баллов (1 балл = 1 ₽)</div>
+                </div>
+              </div>
+
+              <div class="loyalty-barcode-box">
+                <svg id="custBarcodeSvg" class="loyalty-barcode-svg" viewBox="0 0 260 46" role="img" aria-label="Штрихкод бонусной карты"></svg>
+                <div id="custCardCode" class="loyalty-code-display mono">0000</div>
+              </div>
+
+              <div class="loyalty-pass-actions">
+                <button type="button" id="btnCopyCardCode" class="btn-pass">Скопировать код</button>
+                <button type="button" id="btnReissueCard" class="btn-pass">Перевыпустить</button>
+              </div>
+            </div>
+
+            <div class="cust-card">
+              <button type="button" id="btnClaimDaily" class="btn btn-cust-primary btn-block">
+                Забрать ежедневные +10 баллов
+              </button>
+              <div id="custDailyHint" class="pair-panel-sub" style="text-align:center"></div>
+            </div>
+
+            <div class="cust-card">
+              <div class="section-label">
+                <span>Прогресс уровня кэшбэка</span>
+                <span id="custSpentText" class="tabular">Покупок: 0 ₽</span>
+              </div>
+              <div class="tier-progress-track">
+                <div id="custTierProgressFill" class="tier-progress-fill" style="width: 0%"></div>
+              </div>
+              <div id="custTierNextText" class="pair-panel-sub"></div>
+              <div class="tier-steps">
+                <div id="tierStepNovice" class="tier-step">Новичок<br />3% · от 0 ₽</div>
+                <div id="tierStepFriend" class="tier-step" style="text-align:center">Свой человек<br />5% · от 1 500 ₽</div>
+                <div id="tierStepVip" class="tier-step" style="text-align:right">VIP<br />10% · от 5 000 ₽</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Bonuses -->
+        <section id="custTabBonuses" class="hidden" aria-label="Бонусы и купоны">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="cust-card">
+              <div class="section-label">
+                <span>Любимые категории (10% кэшбэк)</span>
+                <span id="custFavCount" class="tabular">0 / 2</span>
+              </div>
+              <p class="pair-panel-sub" style="margin:0">Выберите 2 категории — на их товары вместо базового процента уровня начислим 10% баллами.</p>
+              <div id="custFavGrid" class="fav-cat-grid"></div>
+            </div>
+
+            <div class="cust-card">
+              <h2 class="pair-panel-title">Персональные купоны</h2>
+              <p class="pair-panel-sub" style="margin:0">Активный купон автоматически применится как бонус к следующей покупке.</p>
+              <div id="custCouponsList" style="display:flex;flex-direction:column;gap:10px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Receipts -->
+        <section id="custTabReceipts" class="hidden" aria-label="Электронные чеки">
+          <div id="custReceiptsList" style="display:flex;flex-direction:column;gap:10px"></div>
+        </section>
+
+        <!-- Tab 4: Shopping List -->
+        <section id="custTabList" class="hidden" aria-label="Список покупок">
+          <div class="cust-card">
+            <h2 class="pair-panel-title">Список покупок</h2>
+            <form id="custShopForm" class="shop-add-row">
+              <label for="custShopSelect" class="sr-only">Выберите товар</label>
+              <select id="custShopSelect" class="shop-select"></select>
+              <button type="submit" class="btn btn-cust-primary">Добавить</button>
+            </form>
+            <div id="custShopList" class="shop-list"></div>
+            <button type="button" id="btnClearCheckedShop" class="btn btn-secondary btn-sm hidden">Очистить отмеченные</button>
+          </div>
+        </section>
+      </main>
+
+      <nav class="cust-bottom-nav" aria-label="Разделы приложения покупателя">
+        <button type="button" class="cust-nav-btn active" data-cust-tab="card">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" />
+          </svg>
+          <span>Карта</span>
+        </button>
+        <button type="button" class="cust-nav-btn" data-cust-tab="bonuses">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 12v10H4V12" /><path d="M2 7h20v5H2z" /><path d="M12 22V7" />
+          </svg>
+          <span>Бонусы</span>
+        </button>
+        <button type="button" class="cust-nav-btn" data-cust-tab="receipts">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+            <path d="M8 8h8" /><path d="M8 12h6" />
+          </svg>
+          <span>Чеки</span>
+        </button>
+        <button type="button" class="cust-nav-btn" data-cust-tab="list">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 6h13" /><path d="M8 12h13" /><path d="M8 18h13" />
+            <path d="M3 6h.01" /><path d="M3 12h.01" /><path d="M3 18h.01" />
+          </svg>
+          <span>Список</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Modal: Redeem Points (Customer) -->
+    <div id="modalCustRedeem" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalCustRedeemTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="modalCustRedeemTitle" class="modal-title">Списать баллы?</h2>
+          <span id="redeemCardTag" class="mono" style="font-size:13px;color:var(--text-muted)">Карта 0000</span>
+        </div>
+        <div class="modal-body">
+          <div class="shift-summary">
+            <div class="stat-tile">
+              <span class="stat-label">Сумма покупки</span>
+              <span id="redeemOrderTotal" class="stat-value tabular">0 ₽</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Ваш баланс</span>
+              <span id="redeemBalanceVal" class="stat-value tabular">0</span>
+            </div>
+          </div>
+
+          <div class="pay-method-grid" role="tablist" aria-label="Выбор списания">
+            <button type="button" id="btnRedeemOff" class="pay-method-btn active" role="tab" aria-selected="true">Не списывать</button>
+            <button type="button" id="btnRedeemOn" class="pay-method-btn" role="tab" aria-selected="false">Списать баллы</button>
+          </div>
+
+          <div id="redeemControlsBox" class="cust-redeem-controls hidden">
+            <div class="section-label">
+              <span>Сколько списать</span>
+              <span id="redeemMaxLabel" class="tabular">Максимум: 0</span>
+            </div>
+            <input id="redeemRange" class="redeem-range" type="range" min="1" max="1" value="1" />
+            <input id="redeemNumberInput" class="cash-input tabular" type="number" min="1" max="1" step="1" inputmode="numeric" />
+            <div class="redeem-presets">
+              <button type="button" class="cash-preset-btn" data-redeem-pct="25">25%</button>
+              <button type="button" class="cash-preset-btn" data-redeem-pct="50">50%</button>
+              <button type="button" class="cash-preset-btn" data-redeem-pct="100">Максимум</button>
+            </div>
+          </div>
+
+          <div class="totals-list" style="padding-top:10px;border-top:1px solid var(--border)">
+            <div class="totals-line">
+              <span>К оплате на терминале</span>
+              <strong id="redeemFinalPay" class="tabular" style="font-size:18px;color:var(--text)">0 ₽</strong>
+            </div>
+            <div class="totals-line discount">
+              <span>Прогноз кэшбэка и бонусов</span>
+              <strong id="redeemForecastCashback" class="tabular">+0 баллов</strong>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="btnConfirmRedeem" class="btn btn-cust-primary btn-block">Подтвердить выбор</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Thank You (Customer) -->
+    <div id="modalCustThanks" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalCustThanksTitle">
+      <div class="modal-card">
+        <div class="modal-body" style="text-align:center;align-items:center;padding:28px 20px">
+          <div class="term-success-icon" style="width:76px;height:76px;box-shadow:none" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </div>
+          <h2 id="modalCustThanksTitle" class="modal-title" style="font-size:24px">Спасибо за покупку!</h2>
+          <div id="custThanksEarned" style="font-size:28px;font-weight:800;color:#0d6e52" class="tabular">Начислено +0 баллов</div>
+          <div id="custThanksMeta" class="pair-panel-sub"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="btnCloseCustThanks" class="btn btn-cust-primary btn-block">Отлично</button>
+        </div>
+      </div>
+    </div>
+
 
     <!-- ==========================================
          MODAL: WAITING FOR TERMINAL (CASHIER)
@@ -2825,7 +3731,38 @@
         const STORAGE_KEY_RECEIPTS = 'kassa_pos_receipts_v1';
         const STORAGE_KEY_SEQ = 'kassa_pos_seq_v1';
         const STORAGE_KEY_TERM_CODE = 'kassa_pos_terminal_code_v1';
+        const STORAGE_KEY_CUSTOMER = 'kassa_pos_customer_v1';
         const BROADCAST_CHANNEL_NAME = 'kassa_pos_pair_bus_v1';
+
+        const LOYALTY_TIERS = [
+          { id: 'novice', name: 'Новичок', percent: 3, min: 0 },
+          { id: 'friend', name: 'Свой человек', percent: 5, min: 1500 },
+          { id: 'vip', name: 'VIP', percent: 10, min: 5000 }
+        ];
+
+        const DEFAULT_COUPONS = [
+          {
+            id: 'croissant20',
+            title: '−20% на круассан с шоколадом',
+            desc: 'Повышенный бонус 20% баллами на позицию «Круассан с шоколадом»',
+            active: false,
+            used: false
+          },
+          {
+            id: 'drinks15',
+            title: '−15% на напитки',
+            desc: 'Повышенный бонус 15% баллами на все товары из категории «Напитки»',
+            active: false,
+            used: false
+          },
+          {
+            id: 'bonus30',
+            title: '+30 бонусов к чеку от 500 ₽',
+            desc: 'Дополнительные +30 баллов к покупке от 500 ₽',
+            active: false,
+            used: false
+          }
+        ];
 
         /* ==========================================
            PURE LOGIC (REUSED BY TESTS)
@@ -2937,6 +3874,178 @@
         function generatePairCode() {
           const num = 100000 + Math.floor(Math.random() * 900000);
           return 'KASSA-' + String(num);
+        }
+
+        function normalizeCardCode(raw) {
+          const digits = String(raw || '').replace(/\D+/g, '').slice(0, 4);
+          return /^\d{4}$/.test(digits) ? digits : '';
+        }
+
+        function generateCardCode(exclude) {
+          let code = '';
+          do {
+            code = String(1000 + Math.floor(Math.random() * 9000));
+          } while (exclude && code === exclude);
+          return code;
+        }
+
+        function getTodayKey() {
+          const d = new Date();
+          return (
+            d.getFullYear() +
+            '-' +
+            String(d.getMonth() + 1).padStart(2, '0') +
+            '-' +
+            String(d.getDate()).padStart(2, '0')
+          );
+        }
+
+        function getLoyaltyTier(totalSpent) {
+          const spent = Math.max(0, Number(totalSpent) || 0);
+          let current = LOYALTY_TIERS[0];
+          let next = LOYALTY_TIERS[1];
+          if (spent >= LOYALTY_TIERS[2].min) {
+            current = LOYALTY_TIERS[2];
+            next = null;
+          } else if (spent >= LOYALTY_TIERS[1].min) {
+            current = LOYALTY_TIERS[1];
+            next = LOYALTY_TIERS[2];
+          }
+          const progressPct = next
+            ? Math.min(100, Math.round(((spent - current.min) / (next.min - current.min)) * 100))
+            : 100;
+          return {
+            id: current.id,
+            name: current.name,
+            percent: current.percent,
+            min: current.min,
+            nextName: next ? next.name : '',
+            nextMin: next ? next.min : current.min,
+            remaining: next ? Math.max(0, next.min - spent) : 0,
+            progressPct: progressPct
+          };
+        }
+
+        function getMaxRedeemPoints(balance, orderTotal, maxPercent) {
+          const bal = Math.max(0, Math.floor(Number(balance) || 0));
+          const total = Math.max(0, Math.floor(Number(orderTotal) || 0));
+          const pct = Number.isFinite(Number(maxPercent)) ? Number(maxPercent) : 50;
+          return Math.min(bal, Math.floor(total * (pct / 100)));
+        }
+
+        function findProductCategory(item) {
+          if (item && item.category) return item.category;
+          const found = PRODUCTS.find(function (p) {
+            return p.id === Number(item && item.id) || (item && p.name === item.name);
+          });
+          return found ? found.category : '';
+        }
+
+        function calculateLoyaltyReward(params) {
+          const items = Array.isArray(params.items) ? params.items : [];
+          const orderTotal = Math.max(0, Math.round(Number(params.orderTotal) || 0));
+          const redeemPoints = Math.max(0, Math.min(orderTotal, Math.round(Number(params.redeemPoints) || 0)));
+          const finalTotal = Math.max(0, orderTotal - redeemPoints);
+          const tier = getLoyaltyTier(params.totalSpent);
+          const favs = Array.isArray(params.favoriteCategories) ? params.favoriteCategories : [];
+          const coupons = Array.isArray(params.coupons) ? params.coupons : [];
+
+          const lineGross = items.map(function (i) {
+            return Math.max(0, (Number(i.price) || 0) * Math.max(0, Number(i.qty) || 0));
+          });
+          const grossSum = lineGross.reduce(function (a, b) { return a + b; }, 0);
+
+          let remainingPaid = finalTotal;
+          const linePaid = lineGross.map(function (g, idx) {
+            if (grossSum <= 0 || finalTotal <= 0) return 0;
+            if (idx === lineGross.length - 1) return Math.max(0, remainingPaid);
+            const share = Math.round((g / grossSum) * finalTotal);
+            remainingPaid -= share;
+            return Math.max(0, share);
+          });
+
+          let baseCashbackRaw = 0;
+          let croissantPaid = 0;
+          let drinksPaid = 0;
+          items.forEach(function (item, idx) {
+            const paid = linePaid[idx] || 0;
+            const cat = findProductCategory(item);
+            const rate = favs.indexOf(cat) !== -1 ? Math.max(tier.percent, 10) : tier.percent;
+            baseCashbackRaw += paid * (rate / 100);
+            if (Number(item.id) === 3) croissantPaid += paid;
+            if (cat === 'Напитки') drinksPaid += paid;
+          });
+
+          const baseCashback = Math.round(baseCashbackRaw);
+          let couponBonus = 0;
+          const appliedCouponIds = [];
+
+          coupons.forEach(function (c) {
+            if (!c || !c.active || c.used) return;
+            if (c.id === 'croissant20' && croissantPaid > 0) {
+              couponBonus += Math.max(1, Math.round(croissantPaid * 0.2));
+              appliedCouponIds.push(c.id);
+            } else if (c.id === 'drinks15' && drinksPaid > 0) {
+              couponBonus += Math.max(1, Math.round(drinksPaid * 0.15));
+              appliedCouponIds.push(c.id);
+            } else if (c.id === 'bonus30' && orderTotal >= 500) {
+              couponBonus += 30;
+              appliedCouponIds.push(c.id);
+            }
+          });
+
+          return {
+            baseRate: tier.percent,
+            baseCashback: baseCashback,
+            couponBonus: couponBonus,
+            appliedCouponIds: appliedCouponIds,
+            totalEarned: baseCashback + couponBonus,
+            finalTotal: finalTotal
+          };
+        }
+
+        function createDefaultCustomer() {
+          return {
+            cardNumber: generateCardCode(),
+            balance: 120,
+            totalSpent: 0,
+            lastDailyDate: '',
+            favoriteCategories: [],
+            coupons: DEFAULT_COUPONS.map(function (c) { return Object.assign({}, c); }),
+            receipts: [],
+            shoppingList: []
+          };
+        }
+
+        function loadCustomer() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY_CUSTOMER);
+            if (!raw) return createDefaultCustomer();
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object') return createDefaultCustomer();
+            const code = normalizeCardCode(parsed.cardNumber) || generateCardCode();
+            const coupons = Array.isArray(parsed.coupons) && parsed.coupons.length === 3
+              ? parsed.coupons
+              : DEFAULT_COUPONS.map(function (c) { return Object.assign({}, c); });
+            return {
+              cardNumber: code,
+              balance: Math.max(0, Math.floor(Number(parsed.balance) || 0)),
+              totalSpent: Math.max(0, Math.floor(Number(parsed.totalSpent) || 0)),
+              lastDailyDate: String(parsed.lastDailyDate || ''),
+              favoriteCategories: Array.isArray(parsed.favoriteCategories) ? parsed.favoriteCategories.slice(0, 2) : [],
+              coupons: coupons,
+              receipts: Array.isArray(parsed.receipts) ? parsed.receipts : [],
+              shoppingList: Array.isArray(parsed.shoppingList) ? parsed.shoppingList : []
+            };
+          } catch (e) {
+            return createDefaultCustomer();
+          }
+        }
+
+        function saveCustomer(customer) {
+          try {
+            localStorage.setItem(STORAGE_KEY_CUSTOMER, JSON.stringify(customer));
+          } catch (e) {}
         }
 
         /* ==========================================
@@ -3095,38 +4204,59 @@
            STATE
         =========================================== */
         const state = {
-          role: 'select', // 'select' | 'cashier' | 'terminal'
-          connState: 'waiting', // 'waiting' | 'connected' | 'error'
-          connChannel: '', // 'peer' | 'local' | ''
+          role: 'select', // 'select' | 'cashier' | 'terminal' | 'customer'
+          connState: 'waiting', // client state (cashier or customer)
+          connChannel: '',
           pairCode: '',
           seenMsgIds: new Set(),
+          processedReceiptIds: new Set(),
           lastPeerSeenAt: 0,
           peerErrorMsg: '',
+
+          // Terminal host per-role connections
+          hostPeerState: { cashier: 'waiting', customer: 'waiting' },
+          hostChannel: { cashier: '', customer: '' },
+          hostLastSeen: { cashier: 0, customer: 0 },
+          hostErrorMsg: '',
 
           // Cashier state
           search: '',
           category: 'Все',
-          cart: [], // [{ id, name, price, emoji, barcode, qty }]
+          cart: [],
           discountPercent: 0,
-          paymentMethod: 'card', // 'card' | 'cash'
+          paymentMethod: 'card',
           cashReceived: '',
           receiptSeq: loadSeq(),
           receipts: loadReceipts(),
-          pendingPayment: null, // { receiptNumber, items, totals, sentAt }
+          pendingPayment: null,
           pairPanelExpanded: true,
           cartSheetOpen: false,
 
           // Terminal state
-          termMode: 'standby', // 'standby' | 'payment' | 'processing' | 'success'
+          termMode: 'standby', // 'standby' | 'loyalty' | 'loyalty_wait' | 'payment' | 'processing' | 'success'
           termPairCollapsed: false,
           termActivePayment: null,
           termItemsExpanded: false,
           termNotice: '',
-          termLastSuccess: null
+          termLastSuccess: null,
+          termCardInput: '',
+          termLoyaltyError: '',
+          termCardNumber: '',
+          termRedeemPoints: 0,
+
+          // Customer state
+          customer: loadCustomer(),
+          custTab: 'card',
+          custPairExpanded: true,
+          custPendingReq: null,
+          custRedeemEnabled: false,
+          custRedeemAmount: 0,
+          custExpandedReceipts: new Set()
         };
 
         let peer = null;
-        let peerConn = null;
+        let peerConn = null; // client mode (cashier/customer)
+        const hostPeerConns = new Map(); // terminal host mode: 'cashier' | 'customer' -> DataConnection
         let bc = null;
         let heartbeatTimer = null;
         let reconnectTimer = null;
@@ -3136,13 +4266,13 @@
         let termNoticeTimer = null;
 
         /* ==========================================
-           MESSAGING (PEERJS + BROADCASTCHANNEL)
+           MESSAGING (3-DEVICE PEERJS HUB + BROADCASTCHANNEL)
         =========================================== */
         function rememberMsgId(msgId) {
           if (!msgId) return false;
           if (state.seenMsgIds.has(msgId)) return false;
           state.seenMsgIds.add(msgId);
-          if (state.seenMsgIds.size > 200) {
+          if (state.seenMsgIds.size > 300) {
             const first = state.seenMsgIds.values().next().value;
             state.seenMsgIds.delete(first);
           }
@@ -3154,19 +4284,21 @@
           try {
             bc = new BroadcastChannel(BROADCAST_CHANNEL_NAME);
             bc.onmessage = function (ev) {
-              handleIncomingPacket(ev.data, 'local');
+              handleIncomingPacket(ev.data, 'local', null);
             };
           } catch (e) {
             bc = null;
           }
         }
 
-        function sendPacket(type, payload) {
+        function sendPacket(type, payload, targetRole) {
           if (!state.pairCode) return;
+          const target = targetRole || (state.role === 'terminal' ? 'all' : 'terminal');
           const packet = {
             msgId: createMsgId(),
             pairCode: state.pairCode,
             fromRole: state.role,
+            targetRole: target,
             type: type,
             payload: payload || {},
             ts: Date.now()
@@ -3179,54 +4311,99 @@
             } catch (e) {}
           }
 
-          if (peerConn && peerConn.open) {
+          if (state.role === 'terminal') {
+            if (target === 'all') {
+              hostPeerConns.forEach(function (conn) {
+                if (conn && conn.open) {
+                  try { conn.send(packet); } catch (e) {}
+                }
+              });
+            } else {
+              const conn = hostPeerConns.get(target);
+              if (conn && conn.open) {
+                try { conn.send(packet); } catch (e) {}
+              }
+            }
+          } else if (peerConn && peerConn.open) {
             try {
               peerConn.send(packet);
             } catch (e) {}
           }
         }
 
-        function handleIncomingPacket(packet, source) {
+        function handleIncomingPacket(packet, source, incomingConn) {
           if (!packet || typeof packet !== 'object') return;
           if (!state.pairCode || packet.pairCode !== state.pairCode) return;
           if (packet.fromRole === state.role) return;
+          if (packet.targetRole && packet.targetRole !== 'all' && packet.targetRole !== state.role) return;
           if (!rememberMsgId(packet.msgId)) return;
 
+          const sender = packet.fromRole;
+
+          if (state.role === 'terminal') {
+            if (sender === 'cashier' || sender === 'customer') {
+              if (source === 'peer' && incomingConn) {
+                const prev = hostPeerConns.get(sender);
+                if (prev && prev !== incomingConn) {
+                  try { prev.close(); } catch (e) {}
+                }
+                hostPeerConns.set(sender, incomingConn);
+                incomingConn.__posRole = sender;
+              }
+              state.hostLastSeen[sender] = Date.now();
+              state.hostChannel[sender] = source === 'peer' ? 'peer' : state.hostChannel[sender] || 'local';
+              state.hostPeerState[sender] = 'connected';
+              state.hostErrorMsg = '';
+              renderConnectionIndicators();
+            }
+
+            if (packet.type === 'HELLO') {
+              sendPacket('HELLO_ACK', {}, sender);
+              return;
+            }
+            if (packet.type === 'PING') {
+              sendPacket('PONG', {}, sender);
+              return;
+            }
+            if (packet.type === 'HELLO_ACK' || packet.type === 'PONG') return;
+
+            if (sender === 'cashier') {
+              if (packet.type === 'START_PAYMENT') onTerminalReceivePayment(packet.payload);
+              else if (packet.type === 'CANCEL_PAYMENT') onTerminalReceiveCancel(packet.payload);
+            } else if (sender === 'customer') {
+              if (packet.type === 'LOYALTY_DECISION') onTerminalReceiveLoyaltyDecision(packet.payload);
+              else if (packet.type === 'LOYALTY_NOT_FOUND') onTerminalReceiveLoyaltyNotFound(packet.payload);
+            }
+            return;
+          }
+
+          // Client roles: cashier or customer
+          if (sender !== 'terminal') return;
           state.lastPeerSeenAt = Date.now();
           state.connChannel = source === 'peer' ? 'peer' : state.connChannel || 'local';
           state.peerErrorMsg = '';
           setConnectionState('connected');
 
           if (packet.type === 'HELLO') {
-            sendPacket('HELLO_ACK', {});
+            sendPacket('HELLO_ACK', {}, 'terminal');
             if (state.role === 'cashier' && state.pendingPayment) {
-              // Keep terminal synced if reconnected mid-payment
-              sendPacket('START_PAYMENT', state.pendingPayment);
+              sendPacket('START_PAYMENT', state.pendingPayment, 'terminal');
             }
             return;
           }
-
-          if (packet.type === 'HELLO_ACK' || packet.type === 'PONG') {
-            return;
-          }
-
+          if (packet.type === 'HELLO_ACK' || packet.type === 'PONG') return;
           if (packet.type === 'PING') {
-            sendPacket('PONG', {});
+            sendPacket('PONG', {}, 'terminal');
             return;
           }
 
-          if (state.role === 'terminal') {
-            if (packet.type === 'START_PAYMENT') {
-              onTerminalReceivePayment(packet.payload);
-            } else if (packet.type === 'CANCEL_PAYMENT') {
-              onTerminalReceiveCancel(packet.payload);
-            }
-          } else if (state.role === 'cashier') {
-            if (packet.type === 'PAYMENT_SUCCESS') {
-              onCashierReceivePaymentSuccess(packet.payload);
-            } else if (packet.type === 'PAYMENT_CANCELLED') {
-              onCashierReceivePaymentCancelled(packet.payload);
-            }
+          if (state.role === 'cashier') {
+            if (packet.type === 'PAYMENT_SUCCESS') onCashierReceivePaymentSuccess(packet.payload);
+            else if (packet.type === 'PAYMENT_CANCELLED') onCashierReceivePaymentCancelled(packet.payload);
+          } else if (state.role === 'customer') {
+            if (packet.type === 'LOYALTY_REQUEST') onCustomerReceiveLoyaltyRequest(packet.payload);
+            else if (packet.type === 'PAYMENT_SUCCESS') onCustomerReceivePaymentSuccess(packet.payload);
+            else if (packet.type === 'PAYMENT_CANCELLED' || packet.type === 'CANCEL_PAYMENT') onCustomerReceiveCancelled(packet.payload);
           }
         }
 
@@ -3236,15 +4413,15 @@
             reconnectTimer = null;
           }
           if (peerConn) {
-            try {
-              peerConn.close();
-            } catch (e) {}
+            try { peerConn.close(); } catch (e) {}
             peerConn = null;
           }
+          hostPeerConns.forEach(function (conn) {
+            try { conn.close(); } catch (e) {}
+          });
+          hostPeerConns.clear();
           if (peer) {
-            try {
-              peer.destroy();
-            } catch (e) {}
+            try { peer.destroy(); } catch (e) {}
             peer = null;
           }
         }
@@ -3260,10 +4437,23 @@
           stopHeartbeat();
           heartbeatTimer = setInterval(function () {
             if (state.role === 'select' || !state.pairCode) return;
-            sendPacket('PING', {});
-            if (state.connState === 'connected' && Date.now() - state.lastPeerSeenAt > 20000) {
-              if (!peerConn || !peerConn.open) {
-                setConnectionState('waiting');
+            if (state.role === 'terminal') {
+              sendPacket('PING', {}, 'all');
+              ['cashier', 'customer'].forEach(function (r) {
+                const conn = hostPeerConns.get(r);
+                if (state.hostPeerState[r] === 'connected' && Date.now() - state.hostLastSeen[r] > 20000) {
+                  if (!conn || !conn.open) {
+                    state.hostPeerState[r] = 'waiting';
+                    renderConnectionIndicators();
+                  }
+                }
+              });
+            } else {
+              sendPacket('PING', {}, 'terminal');
+              if (state.connState === 'connected' && Date.now() - state.lastPeerSeenAt > 20000) {
+                if (!peerConn || !peerConn.open) {
+                  setConnectionState('waiting');
+                }
               }
             }
           }, 6000);
@@ -3285,26 +4475,24 @@
           return 'Ожидание';
         }
 
-        function renderConnectionIndicators() {
-          const label = getConnLabel(state.connState);
-          const pairs = [
-            ['cashierConnBadge', 'cashierConnText'],
-            ['cashierConnBadgeFull', 'cashierConnTextFull'],
-            ['termConnBadge', 'termConnText']
-          ];
-          for (const pair of pairs) {
-            const badge = el(pair[0]);
-            const text = el(pair[1]);
-            if (badge) badge.dataset.state = state.connState;
-            if (text) text.textContent = label;
-          }
+        function getShortConnLabel(s) {
+          if (s === 'connected') return 'подключено';
+          if (s === 'error') return 'ошибка';
+          return 'ожидание';
+        }
 
-          // Cashier pairing panel controls
-          const sub = el('pairPanelSub');
-          const hintRow = el('pairHintRow');
-          const hintText = el('pairHintText');
-          const retryBtn = el('btnRetryCashier');
+        function renderConnectionIndicators() {
           if (state.role === 'cashier') {
+            const label = getConnLabel(state.connState);
+            [['cashierConnBadge', 'cashierConnText'], ['cashierConnBadgeFull', 'cashierConnTextFull']].forEach(function (pair) {
+              const b = el(pair[0]); const t = el(pair[1]);
+              if (b) b.dataset.state = state.connState;
+              if (t) t.textContent = label;
+            });
+            const sub = el('pairPanelSub');
+            const hintRow = el('pairHintRow');
+            const hintText = el('pairHintText');
+            const retryBtn = el('btnRetryCashier');
             if (state.connState === 'connected') {
               const modeText = state.connChannel === 'peer' ? 'прямая связь WebRTC' : 'связь вкладок браузера';
               sub.textContent = 'Терминал ' + state.pairCode + ' готов (' + modeText + ')';
@@ -3313,7 +4501,7 @@
             } else if (state.connState === 'error') {
               sub.textContent = 'Не удалось установить WebRTC-соединение';
               hintText.className = 'pair-error-text';
-              hintText.textContent = state.peerErrorMsg || 'Проверьте код терминала или нажмите «Повторить». В одном браузере связь работает через BroadcastChannel.';
+              hintText.textContent = state.peerErrorMsg || 'Проверьте код терминала или нажмите «Повторить».';
               hintRow.classList.remove('hidden');
               retryBtn.classList.remove('hidden');
             } else if (state.pairCode) {
@@ -3327,60 +4515,62 @@
               hintRow.classList.add('hidden');
               retryBtn.classList.add('hidden');
             }
+            updateCheckoutButtons();
           }
 
-          // Terminal retry button
-          const termRetry = el('btnRetryTerminal');
-          const termStandbyHint = el('termStandbyHint');
-          if (state.role === 'terminal') {
+          if (state.role === 'customer') {
+            const label = getConnLabel(state.connState);
+            [['custConnBadge', 'custConnText'], ['custConnBadgeFull', 'custConnTextFull']].forEach(function (pair) {
+              const b = el(pair[0]); const t = el(pair[1]);
+              if (b) b.dataset.state = state.connState;
+              if (t) t.textContent = label;
+            });
+            const sub = el('custPairSub');
+            const retry = el('btnRetryCustomer');
             if (state.connState === 'connected') {
-              termRetry.classList.add('hidden');
-              termStandbyHint.textContent = 'Касса подключена. Ожидание команды на оплату...';
-            } else if (state.connState === 'error') {
-              termRetry.classList.remove('hidden');
-              termStandbyHint.textContent = 'Ошибка внешней сети. В одном браузере связь работает автоматически.';
-            } else {
-              termRetry.classList.add('hidden');
-              termStandbyHint.textContent = 'Ожидание подключения кассы и команды на оплату';
-            }
-          }
-
-          updateCheckoutButtons();
-        }
-
-        function attachPeerConnHandlers(conn) {
-          if (peerConn && peerConn !== conn) {
-            try {
-              peerConn.close();
-            } catch (e) {}
-          }
-          peerConn = conn;
-
-          conn.on('open', function () {
-            state.connChannel = 'peer';
-            state.lastPeerSeenAt = Date.now();
-            setConnectionState('connected');
-            sendPacket('HELLO', {});
-          });
-
-          conn.on('data', function (data) {
-            handleIncomingPacket(data, 'peer');
-          });
-
-          conn.on('close', function () {
-            if (peerConn === conn) {
-              peerConn = null;
-              if (state.connState === 'connected' && Date.now() - state.lastPeerSeenAt > 3000) {
-                setConnectionState('waiting');
+              sub.textContent = 'Подключено к терминалу ' + state.pairCode;
+              retry.classList.add('hidden');
+              if (!state.custAutoCollapsedOnce) {
+                state.custAutoCollapsedOnce = true;
+                state.custPairExpanded = false;
+                el('custPairPanel').classList.add('hidden');
+                el('btnCustTogglePair').setAttribute('aria-expanded', 'false');
               }
+            } else if (state.connState === 'error') {
+              state.custAutoCollapsedOnce = false;
+              sub.textContent = state.peerErrorMsg || 'Ошибка связи WebRTC';
+              retry.classList.remove('hidden');
+            } else if (state.pairCode) {
+              sub.textContent = 'Ожидание ответа от ' + state.pairCode + '...';
+              retry.classList.remove('hidden');
+            } else {
+              sub.textContent = 'Введите 6-значный код с экрана терминала';
+              retry.classList.add('hidden');
             }
-          });
+          }
 
-          conn.on('error', function () {
-            if (state.connState !== 'connected') {
-              setConnectionState('error', 'Ошибка канала связи с терминалом.');
+          if (state.role === 'terminal') {
+            const cs = state.hostPeerState.cashier;
+            const cu = state.hostPeerState.customer;
+            el('termCashierBadge').dataset.state = cs;
+            el('termCashierStatusText').textContent = 'Касса: ' + getShortConnLabel(cs);
+            el('termCustomerBadge').dataset.state = cu;
+            el('termCustomerStatusText').textContent = 'Покупатель: ' + getShortConnLabel(cu);
+
+            const termRetry = el('btnRetryTerminal');
+            const hasError = cs === 'error' || cu === 'error' || Boolean(state.hostErrorMsg);
+            termRetry.classList.toggle('hidden', !hasError);
+            const hint = el('termStandbyHint');
+            if (hasError) {
+              hint.textContent = state.hostErrorMsg || 'Ошибка внешней сети. В одном браузере связь работает автоматически.';
+            } else if (cs === 'connected' && cu === 'connected') {
+              hint.textContent = 'Касса и покупатель подключены. Ожидание оплаты...';
+            } else if (cs === 'connected') {
+              hint.textContent = 'Касса подключена. Покупателя можно подключить по ссылке.';
+            } else {
+              hint.textContent = 'Ожидание подключения кассы и покупателя';
             }
-          });
+          }
         }
 
         function waitForPeerAndRun(callback) {
@@ -3396,8 +4586,11 @@
               callback();
             } else if (attempts >= 12) {
               clearInterval(t);
-              if (state.connState !== 'connected') {
-                setConnectionState('error', 'Не удалось загрузить PeerJS. Доступна связь между вкладками или ручное подтверждение.');
+              if (state.role === 'terminal') {
+                state.hostErrorMsg = 'Не удалось загрузить PeerJS. Доступна связь между вкладками.';
+                renderConnectionIndicators();
+              } else if (state.connState !== 'connected') {
+                setConnectionState('error', 'Не удалось загрузить PeerJS. Доступна связь между вкладками.');
               }
             }
           }, 250);
@@ -3406,9 +4599,12 @@
         function startTerminalConnection() {
           initBroadcastChannel();
           destroyPeer();
-          setConnectionState('waiting');
+          state.hostPeerState = { cashier: 'waiting', customer: 'waiting' };
+          state.hostChannel = { cashier: '', customer: '' };
+          state.hostErrorMsg = '';
+          renderConnectionIndicators();
           startHeartbeat();
-          sendPacket('HELLO', {});
+          sendPacket('HELLO', {}, 'all');
 
           const peerId = pairCodeToPeerId(state.pairCode);
           if (!peerId) return;
@@ -3418,73 +4614,105 @@
             try {
               peer = new window.Peer(peerId, { debug: 0 });
               peer.on('open', function () {
-                if (state.connState !== 'connected') {
-                  setConnectionState('waiting');
-                }
+                state.hostErrorMsg = '';
+                renderConnectionIndicators();
               });
               peer.on('connection', function (conn) {
-                attachPeerConnHandlers(conn);
+                conn.on('data', function (data) {
+                  handleIncomingPacket(data, 'peer', conn);
+                });
+                conn.on('close', function () {
+                  const roleKey = conn.__posRole;
+                  if (roleKey && hostPeerConns.get(roleKey) === conn) {
+                    hostPeerConns.delete(roleKey);
+                    if (Date.now() - state.hostLastSeen[roleKey] > 2000) {
+                      state.hostPeerState[roleKey] = 'waiting';
+                      renderConnectionIndicators();
+                    }
+                  }
+                });
               });
               peer.on('disconnected', function () {
-                if (state.connState !== 'connected') {
-                  setConnectionState('error');
+                if (state.hostPeerState.cashier !== 'connected' && state.hostPeerState.customer !== 'connected') {
+                  state.hostErrorMsg = 'Потеряна связь с сервером PeerJS.';
+                  renderConnectionIndicators();
                 }
                 if (reconnectTimer) clearTimeout(reconnectTimer);
                 reconnectTimer = setTimeout(function () {
                   if (peer && !peer.destroyed) {
-                    try {
-                      peer.reconnect();
-                    } catch (e) {}
+                    try { peer.reconnect(); } catch (e) {}
                   }
                 }, 2500);
               });
               peer.on('error', function (err) {
-                if (state.connState === 'connected') return;
-                const msg = err && err.type === 'unavailable-id'
-                  ? 'Этот код уже занят. Попробуйте обновить страницу или сменить код.'
+                if (state.hostPeerState.cashier === 'connected' || state.hostPeerState.customer === 'connected') return;
+                state.hostErrorMsg = err && err.type === 'unavailable-id'
+                  ? 'Этот код уже занят. Обновите страницу для нового кода.'
                   : 'Ошибка соединения с сервером PeerJS.';
-                setConnectionState('error', msg);
+                renderConnectionIndicators();
               });
             } catch (e) {
-              if (state.connState !== 'connected') {
-                setConnectionState('error', 'Не удалось инициализировать WebRTC.');
-              }
+              state.hostErrorMsg = 'Не удалось инициализировать WebRTC.';
+              renderConnectionIndicators();
             }
           });
         }
 
-        function connectCashierToCode(rawCode, silent) {
+        function connectClientToTerminal(roleName, rawCode, silent) {
           const normalized = normalizePairCode(rawCode);
           if (!normalized) {
             if (!silent) {
               showToast('Введите 6 цифр кода терминала (например, KASSA-482910)');
-              el('pairCodeInput').focus();
+              const inputEl = roleName === 'customer' ? el('custPairInput') : el('pairCodeInput');
+              if (inputEl) inputEl.focus();
             }
             return false;
           }
 
           state.pairCode = normalized;
-          el('pairCodeInput').value = normalized;
+          if (roleName === 'customer') el('custPairInput').value = normalized;
+          else el('pairCodeInput').value = normalized;
+
           state.lastPeerSeenAt = 0;
           state.connChannel = '';
           initBroadcastChannel();
           destroyPeer();
           setConnectionState('waiting');
           startHeartbeat();
-
-          // Immediate BroadcastChannel handshake (for same-browser tabs)
-          sendPacket('HELLO', {});
+          sendPacket('HELLO', {}, 'terminal');
 
           const targetPeerId = pairCodeToPeerId(normalized);
           waitForPeerAndRun(function () {
-            if (state.role !== 'cashier' || state.pairCode !== normalized) return;
+            if (state.role !== roleName || state.pairCode !== normalized) return;
             try {
               peer = new window.Peer({ debug: 0 });
               peer.on('open', function () {
-                if (state.role !== 'cashier' || state.pairCode !== normalized) return;
+                if (state.role !== roleName || state.pairCode !== normalized) return;
                 try {
                   const conn = peer.connect(targetPeerId, { reliable: true });
-                  attachPeerConnHandlers(conn);
+                  peerConn = conn;
+                  conn.on('open', function () {
+                    state.connChannel = 'peer';
+                    state.lastPeerSeenAt = Date.now();
+                    setConnectionState('connected');
+                    sendPacket('HELLO', {}, 'terminal');
+                  });
+                  conn.on('data', function (data) {
+                    handleIncomingPacket(data, 'peer', conn);
+                  });
+                  conn.on('close', function () {
+                    if (peerConn === conn) {
+                      peerConn = null;
+                      if (state.connState === 'connected' && Date.now() - state.lastPeerSeenAt > 3000) {
+                        setConnectionState('waiting');
+                      }
+                    }
+                  });
+                  conn.on('error', function () {
+                    if (state.connState !== 'connected') {
+                      setConnectionState('error', 'Ошибка канала связи с терминалом.');
+                    }
+                  });
                 } catch (e) {
                   if (state.connState !== 'connected') {
                     setConnectionState('error', 'Не удалось подключиться к терминалу.');
@@ -3510,10 +4738,12 @@
             }
           });
 
-          if (!silent) {
-            showToast('Подключение к ' + normalized + '...');
-          }
+          if (!silent) showToast('Подключение к ' + normalized + '...');
           return true;
+        }
+
+        function connectCashierToCode(rawCode, silent) {
+          return connectClientToTerminal('cashier', rawCode, silent);
         }
 
         /* ==========================================
@@ -3524,7 +4754,7 @@
             const url = new URL(window.location.href);
             url.search = '';
             url.hash = '';
-            if (role === 'cashier' || role === 'terminal') {
+            if (role === 'cashier' || role === 'terminal' || role === 'customer') {
               url.searchParams.set('role', role);
               if (pair) url.searchParams.set('pair', pair);
             }
@@ -3537,6 +4767,7 @@
           el('screenRole').classList.toggle('hidden', role !== 'select');
           el('screenCashier').classList.toggle('hidden', role !== 'cashier');
           el('screenTerminal').classList.toggle('hidden', role !== 'terminal');
+          el('screenCustomer').classList.toggle('hidden', role !== 'customer');
 
           document.body.classList.toggle('terminal-active', role === 'terminal');
           const themeMeta = el('metaThemeColor');
@@ -3575,32 +4806,27 @@
           } else {
             updateUrlParams('cashier', state.pairCode || null);
             renderConnectionIndicators();
-            if (state.pairCode) {
-              connectCashierToCode(state.pairCode, true);
-            }
+            if (state.pairCode) connectCashierToCode(state.pairCode, true);
           }
         }
 
         function openTerminal(pairFromUrl) {
           setScreen('terminal');
-
           let code = normalizePairCode(pairFromUrl);
           if (!code) {
-            try {
-              code = normalizePairCode(sessionStorage.getItem(STORAGE_KEY_TERM_CODE));
-            } catch (e) {}
+            try { code = normalizePairCode(sessionStorage.getItem(STORAGE_KEY_TERM_CODE)); } catch (e) {}
           }
-          if (!code) {
-            code = generatePairCode();
-          }
-          try {
-            sessionStorage.setItem(STORAGE_KEY_TERM_CODE, code);
-          } catch (e) {}
+          if (!code) code = generatePairCode();
+          try { sessionStorage.setItem(STORAGE_KEY_TERM_CODE, code); } catch (e) {}
 
           state.pairCode = code;
           state.termMode = 'standby';
           state.termActivePayment = null;
           state.termItemsExpanded = false;
+          state.termCardInput = '';
+          state.termLoyaltyError = '';
+          state.termCardNumber = '';
+          state.termRedeemPoints = 0;
           el('termPairCode').textContent = code;
           el('termChipCode').textContent = code;
           updateUrlParams('terminal', null);
@@ -3608,6 +4834,23 @@
           startClock();
           renderTerminal();
           startTerminalConnection();
+        }
+
+        function openCustomer(pairFromUrl) {
+          setScreen('customer');
+          state.custTab = 'card';
+          renderCustomerApp();
+
+          const normalized = normalizePairCode(pairFromUrl);
+          if (normalized) {
+            el('custPairInput').value = normalized;
+            updateUrlParams('customer', normalized);
+            connectClientToTerminal('customer', normalized, true);
+          } else {
+            updateUrlParams('customer', state.pairCode || null);
+            renderConnectionIndicators();
+            if (state.pairCode) connectClientToTerminal('customer', state.pairCode, true);
+          }
         }
 
         /* ==========================================
@@ -3966,6 +5209,7 @@
 
           const receiptNumber = formatReceiptNumber(state.receiptSeq);
           const paymentPayload = {
+            receiptId: receiptNumber,
             receiptNumber: receiptNumber,
             items: state.cart.map(function (i) {
               return {
@@ -3973,10 +5217,12 @@
                 name: i.name,
                 price: i.price,
                 qty: i.qty,
-                emoji: i.emoji
+                emoji: i.emoji,
+                category: i.category || findProductCategory(i)
               };
             }),
             subtotal: totals.subtotal,
+            discount: totals.discountAmount,
             discountPercent: totals.discountPercent,
             discountAmount: totals.discountAmount,
             total: totals.total
@@ -3984,13 +5230,13 @@
 
           state.pendingPayment = paymentPayload;
           closeCartSheet();
-          sendPacket('START_PAYMENT', paymentPayload);
+          sendPacket('START_PAYMENT', paymentPayload, 'terminal');
 
           el('waitingReceiptTag').textContent = 'Чек №' + receiptNumber;
           el('waitingAmount').textContent = formatRub(totals.total);
           el('waitingMeta').textContent =
             state.connState === 'connected'
-              ? 'Покупатель подтверждает платёж на экране терминала ' + state.pairCode
+              ? 'Покупатель вводит карту и подтверждает платёж на терминале ' + state.pairCode
               : 'Терминал пока не подключён. Подключите терминал или подтвердите оплату вручную.';
           openModal('modalWaiting');
         }
@@ -4001,13 +5247,13 @@
             return;
           }
           const num = state.pendingPayment.receiptNumber;
-          sendPacket('CANCEL_PAYMENT', { receiptNumber: num });
+          sendPacket('CANCEL_PAYMENT', { receiptId: num, receiptNumber: num }, 'terminal');
           state.pendingPayment = null;
           closeModal('modalWaiting');
           showToast('Оплата отменена');
         }
 
-        function finalizeReceipt(method, paymentData, cashReceivedAmount) {
+        function finalizeReceipt(method, paymentData, cashReceivedAmount, successMeta) {
           const totals = paymentData
             ? {
                 subtotal: paymentData.subtotal,
@@ -4025,29 +5271,38 @@
                   name: i.name,
                   price: i.price,
                   qty: i.qty,
-                  emoji: i.emoji
+                  emoji: i.emoji,
+                  category: i.category || findProductCategory(i)
                 };
               });
 
           const receiptNumber = paymentData ? paymentData.receiptNumber : formatReceiptNumber(state.receiptSeq);
+          const redeemPoints = successMeta ? Math.max(0, Math.round(Number(successMeta.redeemPoints) || 0)) : 0;
+          const cardNumber = successMeta && successMeta.cardNumber ? String(successMeta.cardNumber) : '';
+          const orderTotal = totals.total;
+          const finalTotal = Math.max(0, orderTotal - redeemPoints);
+
           const cashVal =
             method === 'cash'
               ? cashReceivedAmount !== undefined && cashReceivedAmount !== ''
                 ? Math.round(Number(cashReceivedAmount))
-                : totals.total
+                : finalTotal
               : null;
-          const changeVal = method === 'cash' ? Math.max(0, cashVal - totals.total) : 0;
+          const changeVal = method === 'cash' ? Math.max(0, cashVal - finalTotal) : 0;
 
           const receipt = {
             id: createMsgId(),
             number: receiptNumber,
             createdAt: new Date().toISOString(),
-            method: method, // 'card' | 'cash'
+            method: method,
             items: items,
             subtotal: totals.subtotal,
             discountPercent: totals.discountPercent,
             discountAmount: totals.discountAmount,
-            total: totals.total,
+            orderTotal: orderTotal,
+            redeemPoints: redeemPoints,
+            cardNumber: cardNumber,
+            total: finalTotal,
             cashReceived: cashVal,
             change: changeVal
           };
@@ -4086,18 +5341,16 @@
 
         function onCashierReceivePaymentSuccess(payload) {
           if (!state.pendingPayment) return;
-          if (payload && payload.receiptNumber && payload.receiptNumber !== state.pendingPayment.receiptNumber) {
-            return;
-          }
+          const incomingId = payload && (payload.receiptId || payload.receiptNumber);
+          if (incomingId && incomingId !== state.pendingPayment.receiptNumber) return;
           playSuccessSound();
-          finalizeReceipt('card', state.pendingPayment);
+          finalizeReceipt('card', state.pendingPayment, null, payload);
         }
 
         function onCashierReceivePaymentCancelled(payload) {
           if (!state.pendingPayment) return;
-          if (payload && payload.receiptNumber && payload.receiptNumber !== state.pendingPayment.receiptNumber) {
-            return;
-          }
+          const incomingId = payload && (payload.receiptId || payload.receiptNumber);
+          if (incomingId && incomingId !== state.pendingPayment.receiptNumber) return;
           state.pendingPayment = null;
           closeModal('modalWaiting');
           playCancelSound();
@@ -4112,18 +5365,10 @@
               return (
                 '<div class="receipt-row">' +
                 '<div>' +
-                '<span class="receipt-row-name">' +
-                escapeHtml(i.name) +
-                '</span>' +
-                '<span class="receipt-row-sub tabular">' +
-                i.qty +
-                ' × ' +
-                formatRub(i.price) +
-                '</span>' +
+                '<span class="receipt-row-name">' + escapeHtml(i.name) + '</span>' +
+                '<span class="receipt-row-sub tabular">' + i.qty + ' × ' + formatRub(i.price) + '</span>' +
                 '</div>' +
-                '<span class="tabular" style="font-weight:700">' +
-                formatRub(i.qty * i.price) +
-                '</span>' +
+                '<span class="tabular" style="font-weight:700">' + formatRub(i.qty * i.price) + '</span>' +
                 '</div>'
               );
             })
@@ -4131,48 +5376,35 @@
 
           const discountHtml =
             receipt.discountAmount > 0
-              ? '<div class="receipt-row"><span>Скидка (' +
-                receipt.discountPercent +
-                '%)</span><span class="tabular" style="color:var(--success);font-weight:700">−' +
-                formatRub(receipt.discountAmount) +
-                '</span></div>'
+              ? '<div class="receipt-row"><span>Скидка (' + receipt.discountPercent + '%)</span><span class="tabular" style="color:var(--success);font-weight:700">−' + formatRub(receipt.discountAmount) + '</span></div>'
               : '';
+
+          const redeemHtml =
+            receipt.redeemPoints > 0
+              ? '<div class="receipt-row"><span>Списано баллов' + (receipt.cardNumber ? ' (карта ' + escapeHtml(receipt.cardNumber) + ')' : '') + '</span><span class="tabular" style="color:var(--success);font-weight:700">−' + formatRub(receipt.redeemPoints) + '</span></div>'
+              : receipt.cardNumber
+                ? '<div class="receipt-row"><span>Бонусная карта</span><span class="mono">' + escapeHtml(receipt.cardNumber) + '</span></div>'
+                : '';
 
           const cashHtml =
             receipt.method === 'cash'
-              ? '<div class="receipt-row"><span>Получено</span><span class="tabular">' +
-                formatRub(receipt.cashReceived) +
-                '</span></div>' +
-                '<div class="receipt-row"><span>Сдача</span><span class="tabular">' +
-                formatRub(receipt.change) +
-                '</span></div>'
+              ? '<div class="receipt-row"><span>Получено</span><span class="tabular">' + formatRub(receipt.cashReceived) + '</span></div>' +
+                '<div class="receipt-row"><span>Сдача</span><span class="tabular">' + formatRub(receipt.change) + '</span></div>'
               : '';
 
           el('receiptPreviewBody').innerHTML =
             '<div class="receipt-head">' +
             '<span class="receipt-success-label">Оплата подтверждена</span>' +
-            '<span class="receipt-number mono">Чек №' +
-            escapeHtml(receipt.number) +
-            '</span>' +
-            '<span class="receipt-date">' +
-            escapeHtml(formatDateTime(receipt.createdAt)) +
-            '</span>' +
+            '<span class="receipt-number mono">Чек №' + escapeHtml(receipt.number) + '</span>' +
+            '<span class="receipt-date">' + escapeHtml(formatDateTime(receipt.createdAt)) + '</span>' +
             '</div>' +
-            '<div class="receipt-items">' +
-            rowsHtml +
-            '</div>' +
+            '<div class="receipt-items">' + rowsHtml + '</div>' +
             '<div class="totals-list">' +
-            '<div class="receipt-row"><span>Без скидки</span><span class="tabular">' +
-            formatRub(receipt.subtotal) +
-            '</span></div>' +
+            '<div class="receipt-row"><span>Без скидки</span><span class="tabular">' + formatRub(receipt.subtotal) + '</span></div>' +
             discountHtml +
-            '<div class="receipt-row" style="font-size:18px;font-weight:800;margin-top:4px">' +
-            '<span>Итого</span><span class="tabular">' +
-            formatRub(receipt.total) +
-            '</span></div>' +
-            '<div class="receipt-row" style="margin-top:6px;color:var(--text-secondary)"><span>Оплата</span><span>' +
-            methodLabel +
-            '</span></div>' +
+            redeemHtml +
+            '<div class="receipt-row" style="font-size:18px;font-weight:800;margin-top:4px"><span>Итого к оплате</span><span class="tabular">' + formatRub(receipt.total) + '</span></div>' +
+            '<div class="receipt-row" style="margin-top:6px;color:var(--text-secondary)"><span>Оплата</span><span>' + methodLabel + '</span></div>' +
             cashHtml +
             '</div>';
 
@@ -4325,16 +5557,32 @@
           }, 3500);
         }
 
+        function renderTerminalCodeCells() {
+          const cells = document.querySelectorAll('#termCodeCells .term-code-cell');
+          const code = state.termCardInput || '';
+          cells.forEach(function (cell, idx) {
+            const ch = code[idx] || '';
+            cell.textContent = ch;
+            cell.classList.toggle('filled', Boolean(ch));
+            cell.classList.toggle('active', idx === code.length && code.length < 4);
+          });
+          el('btnFindLoyaltyCard').disabled = code.length !== 4;
+          const errNode = el('termLoyaltyError');
+          errNode.textContent = state.termLoyaltyError;
+          errNode.classList.toggle('hidden', !state.termLoyaltyError);
+        }
+
         function renderTerminal() {
           const screen = el('screenTerminal');
           screen.dataset.mode = state.termMode;
 
           el('termStandbyView').classList.toggle('hidden', state.termMode !== 'standby');
+          el('termLoyaltyView').classList.toggle('hidden', state.termMode !== 'loyalty');
+          el('termLoyaltyWaitView').classList.toggle('hidden', state.termMode !== 'loyalty_wait');
           el('termPaymentView').classList.toggle('hidden', state.termMode !== 'payment');
           el('termProcessingView').classList.toggle('hidden', state.termMode !== 'processing');
           el('termSuccessView').classList.toggle('hidden', state.termMode !== 'success');
 
-          // Pairing card collapse toggle (only in standby)
           const showExpandedCard = state.termMode === 'standby' && !state.termPairCollapsed;
           const showChip = state.termMode === 'standby' && state.termPairCollapsed;
           el('termPairCard').classList.toggle('hidden', !showExpandedCard);
@@ -4342,20 +5590,42 @@
 
           if (state.termMode === 'standby') {
             el('termFooterHint').textContent = 'Готов к приёму оплаты';
+          } else if (state.termMode === 'loyalty' && state.termActivePayment) {
+            const p = state.termActivePayment;
+            el('termLoyaltyReceiptNum').textContent = 'Чек №' + p.receiptNumber + ' · ' + formatRub(p.total);
+            el('termFooterHint').textContent = 'Шаг 1 из 2 · Бонусная карта';
+            renderTerminalCodeCells();
+          } else if (state.termMode === 'loyalty_wait' && state.termActivePayment) {
+            const p = state.termActivePayment;
+            el('termWaitCardInfo').textContent = 'Карта ' + state.termCardNumber;
+            el('termWaitOrderSum').textContent = 'Сумма покупки: ' + formatRub(p.total);
+            el('termFooterHint').textContent = 'Ожидание ответа из приложения покупателя';
           } else if (state.termMode === 'payment' && state.termActivePayment) {
             const p = state.termActivePayment;
+            const redeem = Math.max(0, Math.min(p.total, state.termRedeemPoints));
+            const finalTotal = Math.max(0, p.total - redeem);
             el('termReceiptNum').textContent = 'Чек №' + p.receiptNumber;
-            el('termAmountHuge').textContent = formatRub(p.total);
-            el('btnTermPay').textContent = 'ОПЛАТИТЬ ' + formatRub(p.total);
-            el('termFooterHint').textContent = 'Нажмите кнопку оплаты для подтверждения';
+            el('termOrigAmount').textContent = 'Исходная сумма: ' + formatRub(p.total);
+            el('termOrigAmount').classList.toggle('hidden', redeem <= 0);
+            el('termRedeemLine').textContent = 'Списано баллов: −' + formatRub(redeem);
+            el('termRedeemLine').classList.toggle('hidden', redeem <= 0);
+            el('termAmountHuge').textContent = formatRub(finalTotal);
+            el('btnTermPay').textContent = 'ОПЛАТИТЬ ' + formatRub(finalTotal);
+            el('termFooterHint').textContent = 'Шаг 2 из 2 · Подтверждение оплаты';
             renderTerminalItems();
           } else if (state.termMode === 'processing') {
             el('termFooterHint').textContent = 'Выполняется операция...';
           } else if (state.termMode === 'success' && state.termLastSuccess) {
-            el('termSuccessAmount').textContent = formatRub(state.termLastSuccess.total);
+            el('termSuccessAmount').textContent = formatRub(state.termLastSuccess.finalTotal);
+            const meta = el('termSuccessMeta');
+            if (state.termLastSuccess.redeemPoints > 0) {
+              meta.textContent = 'Списано баллов: −' + formatRub(state.termLastSuccess.redeemPoints);
+              meta.classList.remove('hidden');
+            } else {
+              meta.classList.add('hidden');
+            }
             el('termSuccessReceipt').textContent = 'Чек №' + state.termLastSuccess.receiptNumber;
             el('termFooterHint').textContent = 'Возврат в режим ожидания через 4 сек.';
-            // Restart CSS countdown animation cleanly
             const fill = el('termCountdownFill');
             fill.style.animation = 'none';
             void fill.offsetWidth;
@@ -4378,14 +5648,8 @@
             .map(function (i) {
               return (
                 '<div class="term-item-row">' +
-                '<span>' +
-                escapeHtml(i.name) +
-                ' × ' +
-                i.qty +
-                '</span>' +
-                '<span class="tabular">' +
-                formatRub(i.qty * i.price) +
-                '</span>' +
+                '<span>' + escapeHtml(i.name) + ' × ' + i.qty + '</span>' +
+                '<span class="tabular">' + formatRub(i.qty * i.price) + '</span>' +
                 '</div>'
               );
             })
@@ -4394,21 +5658,15 @@
           if (p.discountAmount > 0 && (state.termItemsExpanded || items.length <= limit)) {
             listNode.innerHTML +=
               '<div class="term-item-row" style="color:#34d399">' +
-              '<span>Скидка (' +
-              p.discountPercent +
-              '%)</span>' +
-              '<span class="tabular">−' +
-              formatRub(p.discountAmount) +
-              '</span>' +
+              '<span>Скидка (' + p.discountPercent + '%)</span>' +
+              '<span class="tabular">−' + formatRub(p.discountAmount) + '</span>' +
               '</div>';
           }
 
           if (items.length > limit) {
             expandBtn.classList.remove('hidden');
             expandBtn.setAttribute('aria-expanded', state.termItemsExpanded ? 'true' : 'false');
-            expandBtn.textContent = state.termItemsExpanded
-              ? 'Свернуть список'
-              : 'Показать весь список (' + items.length + ')';
+            expandBtn.textContent = state.termItemsExpanded ? 'Свернуть список' : 'Показать весь список (' + items.length + ')';
           } else {
             expandBtn.classList.add('hidden');
           }
@@ -4417,8 +5675,35 @@
         function onTerminalReceivePayment(payload) {
           if (!payload || typeof payload.total !== 'number') return;
           clearTerminalTimers();
-          state.termActivePayment = payload;
+          state.termActivePayment = Object.assign({}, payload, {
+            receiptId: payload.receiptId || payload.receiptNumber
+          });
           state.termItemsExpanded = false;
+          state.termCardInput = '';
+          state.termLoyaltyError = '';
+          state.termCardNumber = '';
+          state.termRedeemPoints = 0;
+          state.termMode = 'loyalty';
+          renderTerminal();
+          playIncomingPaymentSound();
+        }
+
+        function onTerminalReceiveLoyaltyNotFound(payload) {
+          if (state.termMode !== 'loyalty_wait') return;
+          if (payload && state.termActivePayment && payload.receiptId && payload.receiptId !== state.termActivePayment.receiptId) return;
+          state.termMode = 'loyalty';
+          state.termLoyaltyError = 'Карта ' + (payload && payload.cardNumber ? payload.cardNumber : state.termCardNumber) + ' не найдена. Проверьте код или пропустите шаг.';
+          state.termCardNumber = '';
+          renderTerminal();
+          playCancelSound();
+        }
+
+        function onTerminalReceiveLoyaltyDecision(payload) {
+          if (state.termMode !== 'loyalty_wait' || !state.termActivePayment) return;
+          if (payload && payload.receiptId && payload.receiptId !== state.termActivePayment.receiptId) return;
+          const redeem = Math.max(0, Math.min(Math.floor(state.termActivePayment.total * 0.5), Math.round(Number(payload.redeemPoints) || 0)));
+          state.termCardNumber = normalizeCardCode(payload.cardNumber) || state.termCardNumber;
+          state.termRedeemPoints = redeem;
           state.termMode = 'payment';
           renderTerminal();
           playIncomingPaymentSound();
@@ -4428,6 +5713,10 @@
           if (state.termMode === 'success') return;
           clearTerminalTimers();
           state.termActivePayment = null;
+          state.termCardInput = '';
+          state.termLoyaltyError = '';
+          state.termCardNumber = '';
+          state.termRedeemPoints = 0;
           state.termMode = 'standby';
           renderTerminal();
           playCancelSound();
@@ -4442,20 +5731,32 @@
           if (state.termMode !== 'payment' || !state.termActivePayment) return;
           ensureAudioCtx();
           const payment = state.termActivePayment;
+          const redeem = Math.max(0, Math.min(payment.total, state.termRedeemPoints));
+          const finalTotal = Math.max(0, payment.total - redeem);
+          const cardNumber = state.termCardNumber;
           state.termMode = 'processing';
           renderTerminal();
 
           termProcessingTimer = setTimeout(function () {
-            state.termLastSuccess = payment;
+            const successPayload = {
+              receiptId: payment.receiptId || payment.receiptNumber,
+              receiptNumber: payment.receiptNumber,
+              items: payment.items,
+              orderTotal: payment.total,
+              redeemPoints: redeem,
+              finalTotal: finalTotal,
+              cardNumber: cardNumber,
+              timestamp: new Date().toISOString()
+            };
+            state.termLastSuccess = successPayload;
             state.termActivePayment = null;
+            state.termCardNumber = '';
+            state.termRedeemPoints = 0;
             state.termMode = 'success';
             renderTerminal();
             playSuccessSound();
 
-            sendPacket('PAYMENT_SUCCESS', {
-              receiptNumber: payment.receiptNumber,
-              total: payment.total
-            });
+            sendPacket('PAYMENT_SUCCESS', successPayload, 'all');
 
             termSuccessTimer = setTimeout(function () {
               state.termMode = 'standby';
@@ -4465,17 +5766,364 @@
         }
 
         function onTerminalCancelClick() {
-          if (state.termMode !== 'payment') return;
+          if (state.termMode !== 'payment' && state.termMode !== 'loyalty' && state.termMode !== 'loyalty_wait') return;
           ensureAudioCtx();
           const payment = state.termActivePayment;
           state.termActivePayment = null;
+          state.termCardInput = '';
+          state.termLoyaltyError = '';
+          state.termCardNumber = '';
+          state.termRedeemPoints = 0;
           state.termMode = 'standby';
           renderTerminal();
           playCancelSound();
           sendPacket('PAYMENT_CANCELLED', {
+            receiptId: payment ? payment.receiptId : '',
             receiptNumber: payment ? payment.receiptNumber : ''
-          });
+          }, 'all');
           showTerminalNotice('Оплата отменена');
+        }
+
+        /* ==========================================
+           CUSTOMER LOYALTY APP UI & LOGIC
+        =========================================== */
+        function renderCustomerBarcode(code) {
+          const svg = el('custBarcodeSvg');
+          const seed = code.split('').map(function (c) { return Number(c) || 1; });
+          let x = 8;
+          let bars = '';
+          for (let i = 0; i < 34; i++) {
+            const d = seed[i % seed.length];
+            const w = (d + i) % 3 === 0 ? 4 : (d % 2 === 0 ? 2 : 3);
+            if (i % 2 === 0) {
+              bars += '<rect x="' + x + '" y="2" width="' + w + '" height="42" fill="#0f172a" rx="1"/>';
+            }
+            x += w + 3;
+            if (x > 250) break;
+          }
+          svg.innerHTML = bars;
+        }
+
+        function renderCustomerApp() {
+          const c = state.customer;
+          const tier = getLoyaltyTier(c.totalSpent);
+
+          // Tabs visibility
+          el('custTabCard').classList.toggle('hidden', state.custTab !== 'card');
+          el('custTabBonuses').classList.toggle('hidden', state.custTab !== 'bonuses');
+          el('custTabReceipts').classList.toggle('hidden', state.custTab !== 'receipts');
+          el('custTabList').classList.toggle('hidden', state.custTab !== 'list');
+          const tabTitles = {
+            card: 'Карта покупателя',
+            bonuses: 'Бонусы и купоны',
+            receipts: 'Мои чеки',
+            list: 'Список покупок'
+          };
+          const titleEl = el('custTopbarTitle');
+          if (titleEl) titleEl.textContent = tabTitles[state.custTab] || 'Карта покупателя';
+
+          document.querySelectorAll('.cust-nav-btn[data-cust-tab]').forEach(function (btn) {
+            btn.classList.toggle('active', btn.dataset.custTab === state.custTab);
+          });
+
+          // Card tab
+          el('custTierName').textContent = tier.name + ' · ' + tier.percent + '%';
+          el('custBalanceNum').textContent = String(c.balance);
+          el('custCardCode').textContent = c.cardNumber;
+          renderCustomerBarcode(c.cardNumber);
+
+          const today = getTodayKey();
+          const claimedToday = c.lastDailyDate === today;
+          const claimBtn = el('btnClaimDaily');
+          claimBtn.disabled = claimedToday;
+          claimBtn.textContent = claimedToday ? 'Ежедневные +10 баллов получены' : 'Забрать ежедневные +10 баллов';
+          el('custDailyHint').textContent = claimedToday
+            ? 'Возвращайтесь завтра за следующим бонусом.'
+            : 'Доступно 1 раз в календарный день.';
+
+          el('custSpentText').textContent = 'Покупок: ' + formatRub(c.totalSpent);
+          el('custTierProgressFill').style.width = tier.progressPct + '%';
+          el('custTierNextText').textContent = tier.nextName
+            ? 'До уровня «' + tier.nextName + '» осталось ' + formatRub(tier.remaining)
+            : 'Максимальный уровень VIP активен!';
+          el('tierStepNovice').classList.toggle('active', tier.id === 'novice');
+          el('tierStepFriend').classList.toggle('active', tier.id === 'friend');
+          el('tierStepVip').classList.toggle('active', tier.id === 'vip');
+
+          // Bonuses tab
+          renderCustomerBonuses();
+          // Receipts tab
+          renderCustomerReceipts();
+          // Shopping list tab
+          renderCustomerShoppingList();
+          renderConnectionIndicators();
+        }
+
+        function renderCustomerBonuses() {
+          const c = state.customer;
+          const realCats = CATEGORIES.filter(function (cat) { return cat !== 'Все'; });
+          el('custFavCount').textContent = c.favoriteCategories.length + ' / 2';
+          const grid = el('custFavGrid');
+          grid.innerHTML = realCats
+            .map(function (cat) {
+              const selected = c.favoriteCategories.indexOf(cat) !== -1;
+              return (
+                '<button type="button" class="fav-cat-btn' + (selected ? ' selected' : '') + '" data-fav-cat="' + escapeHtml(cat) + '">' +
+                '<span>' + escapeHtml(cat) + '</span>' +
+                '<span class="tabular">' + (selected ? '10%' : '—') + '</span>' +
+                '</button>'
+              );
+            })
+            .join('');
+          grid.querySelectorAll('.fav-cat-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const cat = btn.dataset.favCat;
+              const idx = c.favoriteCategories.indexOf(cat);
+              if (idx !== -1) {
+                c.favoriteCategories.splice(idx, 1);
+              } else if (c.favoriteCategories.length < 2) {
+                c.favoriteCategories.push(cat);
+              } else {
+                showToast('Можно выбрать не более 2 любимых категорий');
+                return;
+              }
+              saveCustomer(c);
+              renderCustomerBonuses();
+            });
+          });
+
+          const list = el('custCouponsList');
+          list.innerHTML = c.coupons
+            .map(function (cp) {
+              const cls = cp.used ? ' used' : cp.active ? ' active' : '';
+              const btnLabel = cp.used ? 'Использован' : cp.active ? 'Активен · Отключить' : 'Активировать';
+              return (
+                '<div class="coupon-card' + cls + '">' +
+                '<div class="coupon-head">' +
+                '<div>' +
+                '<h3 class="coupon-title">' + escapeHtml(cp.title) + '</h3>' +
+                '<p class="coupon-desc">' + escapeHtml(cp.desc) + '</p>' +
+                '</div>' +
+                '</div>' +
+                '<button type="button" class="btn ' + (cp.active ? 'btn-secondary' : 'btn-cust-primary') + ' btn-sm" data-coupon-id="' + escapeHtml(cp.id) + '"' + (cp.used ? ' disabled' : '') + '>' +
+                btnLabel +
+                '</button>' +
+                '</div>'
+              );
+            })
+            .join('');
+          list.querySelectorAll('button[data-coupon-id]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const cp = c.coupons.find(function (x) { return x.id === btn.dataset.couponId; });
+              if (!cp || cp.used) return;
+              cp.active = !cp.active;
+              saveCustomer(c);
+              renderCustomerBonuses();
+              showToast(cp.active ? 'Купон активирован' : 'Купон отключён');
+            });
+          });
+        }
+
+        function renderCustomerReceipts() {
+          const wrap = el('custReceiptsList');
+          if (state.customer.receipts.length === 0) {
+            wrap.innerHTML = '<div class="empty-state"><strong>Пока нет электронных чеков</strong><span>После оплаты с вашей бонусной картой чеки появятся здесь.</span></div>';
+            return;
+          }
+          wrap.innerHTML = state.customer.receipts
+            .map(function (r) {
+              const open = state.custExpandedReceipts.has(r.receiptId);
+              const itemsHtml = (r.items || [])
+                .map(function (i) {
+                  return '<div class="receipt-row"><span>' + escapeHtml(i.name) + ' × ' + i.qty + '</span><span class="tabular">' + formatRub(i.price * i.qty) + '</span></div>';
+                })
+                .join('');
+              return (
+                '<div class="cust-receipt-card">' +
+                '<button type="button" class="cust-receipt-toggle" data-cust-receipt="' + escapeHtml(r.receiptId) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+                '<div>' +
+                '<div class="history-item-title mono">Чек №' + escapeHtml(r.receiptNumber || r.receiptId) + '</div>' +
+                '<div class="history-item-meta">' + escapeHtml(formatDateTime(r.timestamp)) + ' · −' + r.redeemPoints + ' / +' + r.earnedPoints + ' б.</div>' +
+                '</div>' +
+                '<div class="history-item-total tabular">' + formatRub(r.finalTotal) + '</div>' +
+                '</button>' +
+                (open
+                  ? '<div class="cust-receipt-details">' + itemsHtml +
+                    '<div class="receipt-row" style="margin-top:4px;font-weight:700"><span>Списано баллов</span><span class="tabular">−' + r.redeemPoints + ' ₽</span></div>' +
+                    '<div class="receipt-row" style="color:#0d6e52;font-weight:700"><span>Начислено кэшбэка</span><span class="tabular">+' + r.earnedPoints + ' баллов</span></div>' +
+                    '</div>'
+                  : '') +
+                '</div>'
+              );
+            })
+            .join('');
+          wrap.querySelectorAll('.cust-receipt-toggle').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const id = btn.dataset.custReceipt;
+              if (state.custExpandedReceipts.has(id)) state.custExpandedReceipts.delete(id);
+              else state.custExpandedReceipts.add(id);
+              renderCustomerReceipts();
+            });
+          });
+        }
+
+        function renderCustomerShoppingList() {
+          const sel = el('custShopSelect');
+          if (!sel.options.length) {
+            sel.innerHTML = PRODUCTS.map(function (p) {
+              return '<option value="' + p.id + '">' + p.emoji + ' ' + escapeHtml(p.name) + ' — ' + formatRub(p.price) + '</option>';
+            }).join('');
+          }
+          const list = state.customer.shoppingList;
+          const wrap = el('custShopList');
+          if (list.length === 0) {
+            wrap.innerHTML = '<div class="pair-panel-sub" style="padding:14px 0;text-align:center">Список покупок пуст — добавьте товары из каталога выше.</div>';
+          } else {
+            wrap.innerHTML = list
+              .map(function (item) {
+                return (
+                  '<div class="shop-row">' +
+                  '<input type="checkbox" class="shop-check" data-shop-check="' + escapeHtml(item.id) + '"' + (item.done ? ' checked' : '') + ' aria-label="Отметить ' + escapeHtml(item.name) + '" />' +
+                  '<span class="shop-name' + (item.done ? ' done' : '') + '">' + escapeHtml(item.emoji + ' ' + item.name) + '</span>' +
+                  '<span class="tabular" style="font-size:13px;color:var(--text-muted)">' + formatRub(item.price) + '</span>' +
+                  '</div>'
+                );
+              })
+              .join('');
+            wrap.querySelectorAll('.shop-check').forEach(function (cb) {
+              cb.addEventListener('change', function () {
+                const it = list.find(function (x) { return x.id === cb.dataset.shopCheck; });
+                if (it) {
+                  it.done = cb.checked;
+                  saveCustomer(state.customer);
+                  renderCustomerShoppingList();
+                }
+              });
+            });
+          }
+          const hasDone = list.some(function (x) { return x.done; });
+          el('btnClearCheckedShop').classList.toggle('hidden', !hasDone);
+        }
+
+        function updateRedeemModalUI() {
+          const req = state.custPendingReq;
+          if (!req) return;
+          const c = state.customer;
+          const maxRedeem = getMaxRedeemPoints(c.balance, req.orderTotal, req.maxRedeemPercent || 50);
+
+          el('redeemCardTag').textContent = 'Карта ' + c.cardNumber;
+          el('redeemOrderTotal').textContent = formatRub(req.orderTotal);
+          el('redeemBalanceVal').textContent = String(c.balance);
+          el('btnRedeemOn').disabled = maxRedeem <= 0;
+
+          if (!state.custRedeemEnabled || maxRedeem <= 0) {
+            state.custRedeemEnabled = false;
+            state.custRedeemAmount = 0;
+          } else {
+            state.custRedeemAmount = Math.max(1, Math.min(maxRedeem, Math.round(state.custRedeemAmount || maxRedeem)));
+          }
+
+          el('btnRedeemOff').classList.toggle('active', !state.custRedeemEnabled);
+          el('btnRedeemOff').setAttribute('aria-selected', !state.custRedeemEnabled ? 'true' : 'false');
+          el('btnRedeemOn').classList.toggle('active', state.custRedeemEnabled);
+          el('btnRedeemOn').setAttribute('aria-selected', state.custRedeemEnabled ? 'true' : 'false');
+          el('redeemControlsBox').classList.toggle('hidden', !state.custRedeemEnabled);
+
+          if (maxRedeem > 0) {
+            el('redeemMaxLabel').textContent = 'Максимум: ' + maxRedeem;
+            el('redeemRange').max = String(maxRedeem);
+            el('redeemNumberInput').max = String(maxRedeem);
+            el('redeemRange').value = String(state.custRedeemAmount || 1);
+            el('redeemNumberInput').value = String(state.custRedeemAmount || 1);
+          }
+
+          const reward = calculateLoyaltyReward({
+            items: req.items,
+            orderTotal: req.orderTotal,
+            redeemPoints: state.custRedeemEnabled ? state.custRedeemAmount : 0,
+            totalSpent: c.totalSpent,
+            favoriteCategories: c.favoriteCategories,
+            coupons: c.coupons
+          });
+
+          el('redeemFinalPay').textContent = formatRub(reward.finalTotal);
+          el('redeemForecastCashback').textContent = '+' + reward.totalEarned + ' баллов';
+        }
+
+        function onCustomerReceiveLoyaltyRequest(payload) {
+          if (!payload) return;
+          const requestedCode = normalizeCardCode(payload.cardNumber);
+          if (!requestedCode || requestedCode !== state.customer.cardNumber) {
+            sendPacket('LOYALTY_NOT_FOUND', {
+              receiptId: payload.receiptId || '',
+              cardNumber: payload.cardNumber || ''
+            }, 'terminal');
+            return;
+          }
+          state.custPendingReq = payload;
+          state.custRedeemEnabled = false;
+          state.custRedeemAmount = 0;
+          playIncomingPaymentSound();
+          updateRedeemModalUI();
+          openModal('modalCustRedeem');
+        }
+
+        function onCustomerReceiveCancelled() {
+          state.custPendingReq = null;
+          closeModal('modalCustRedeem');
+          playCancelSound();
+          showToast('Оплата отменена');
+        }
+
+        function onCustomerReceivePaymentSuccess(payload) {
+          if (!payload) return;
+          closeModal('modalCustRedeem');
+          state.custPendingReq = null;
+          if (normalizeCardCode(payload.cardNumber) !== state.customer.cardNumber) return;
+          const rid = payload.receiptId || payload.receiptNumber || createMsgId();
+          if (state.processedReceiptIds.has(rid)) return;
+          state.processedReceiptIds.add(rid);
+
+          const c = state.customer;
+          const redeem = Math.max(0, Math.round(Number(payload.redeemPoints) || 0));
+          const reward = calculateLoyaltyReward({
+            items: payload.items,
+            orderTotal: payload.orderTotal,
+            redeemPoints: redeem,
+            totalSpent: c.totalSpent,
+            favoriteCategories: c.favoriteCategories,
+            coupons: c.coupons
+          });
+
+          c.balance = Math.max(0, c.balance - redeem) + reward.totalEarned;
+          c.totalSpent += reward.finalTotal;
+          reward.appliedCouponIds.forEach(function (cid) {
+            const cp = c.coupons.find(function (x) { return x.id === cid; });
+            if (cp) {
+              cp.used = true;
+              cp.active = false;
+            }
+          });
+          c.receipts.unshift({
+            receiptId: rid,
+            receiptNumber: payload.receiptNumber || rid,
+            timestamp: payload.timestamp || new Date().toISOString(),
+            items: payload.items || [],
+            orderTotal: payload.orderTotal,
+            redeemPoints: redeem,
+            finalTotal: reward.finalTotal,
+            earnedPoints: reward.totalEarned
+          });
+          saveCustomer(c);
+          renderCustomerApp();
+
+          playSuccessSound();
+          el('custThanksEarned').textContent = 'Начислено +' + reward.totalEarned + ' баллов';
+          el('custThanksMeta').textContent =
+            'Оплачено ' + formatRub(reward.finalTotal) +
+            (redeem > 0 ? ' · списано ' + redeem + ' баллов' : '') +
+            ' · баланс ' + c.balance + ' баллов';
+          openModal('modalCustThanks');
         }
 
         /* ==========================================
@@ -4491,36 +6139,33 @@
             ensureAudioCtx();
             openTerminal();
           });
+          el('btnPickCustomer').addEventListener('click', function () {
+            ensureAudioCtx();
+            openCustomer();
+          });
 
-          // Unlock Web Audio cleanly on first user interaction
           document.addEventListener('pointerdown', function () {
             ensureAudioCtx();
           }, { once: true });
 
           // Home buttons
-          el('btnCashierHome').addEventListener('click', function () {
-            setScreen('select');
-          });
-          el('btnTerminalHome').addEventListener('click', function () {
-            setScreen('select');
-          });
+          el('btnCashierHome').addEventListener('click', function () { setScreen('select'); });
+          el('btnTerminalHome').addEventListener('click', function () { setScreen('select'); });
+          el('btnCustomerHome').addEventListener('click', function () { setScreen('select'); });
 
-          // Cashier pairing panel toggle
+          // Cashier pairing
           el('btnTogglePairPanel').addEventListener('click', function () {
             state.pairPanelExpanded = !state.pairPanelExpanded;
             el('cashierPairPanel').classList.toggle('hidden', !state.pairPanelExpanded);
             el('btnTogglePairPanel').setAttribute('aria-expanded', state.pairPanelExpanded ? 'true' : 'false');
           });
-
           el('pairForm').addEventListener('submit', function (e) {
             e.preventDefault();
             ensureAudioCtx();
-            const ok = connectCashierToCode(el('pairCodeInput').value, false);
-            if (ok) {
+            if (connectCashierToCode(el('pairCodeInput').value, false)) {
               updateUrlParams('cashier', state.pairCode);
             }
           });
-
           el('btnRetryCashier').addEventListener('click', function () {
             ensureAudioCtx();
             connectCashierToCode(el('pairCodeInput').value || state.pairCode, false);
@@ -4532,7 +6177,6 @@
             el('btnClearSearch').classList.toggle('hidden', !state.search);
             renderProducts();
           });
-
           el('btnClearSearch').addEventListener('click', function () {
             state.search = '';
             el('searchInput').value = '';
@@ -4547,7 +6191,6 @@
           el('btnCloseCartSheet').addEventListener('click', closeCartSheet);
           el('cartBackdrop').addEventListener('click', closeCartSheet);
 
-          // Discount buttons & input
           document.querySelectorAll('.seg-btn[data-discount]').forEach(function (btn) {
             btn.addEventListener('click', function () {
               state.discountPercent = Number(btn.dataset.discount) || 0;
@@ -4555,52 +6198,30 @@
               renderCart();
             });
           });
-
           el('customDiscountInput').addEventListener('input', function (e) {
-            const raw = e.target.value;
-            if (raw === '') {
-              state.discountPercent = 0;
-            } else {
-              state.discountPercent = clampDiscount(raw);
-            }
+            state.discountPercent = e.target.value === '' ? 0 : clampDiscount(e.target.value);
             renderCart();
           });
 
-          // Payment method switch
-          el('btnMethodCard').addEventListener('click', function () {
-            state.paymentMethod = 'card';
-            renderCart();
-          });
-          el('btnMethodCash').addEventListener('click', function () {
-            state.paymentMethod = 'cash';
-            renderCart();
-          });
-
+          el('btnMethodCard').addEventListener('click', function () { state.paymentMethod = 'card'; renderCart(); });
+          el('btnMethodCash').addEventListener('click', function () { state.paymentMethod = 'cash'; renderCart(); });
           el('cashReceivedInput').addEventListener('input', function (e) {
             state.cashReceived = e.target.value;
-            const totals = calculateCartTotals(state.cart, state.discountPercent);
-            renderCashHelper(totals.total);
+            renderCashHelper(calculateCartTotals(state.cart, state.discountPercent).total);
             updateCheckoutButtons();
           });
 
-          // Checkout CTA
           el('btnCheckoutPrimary').addEventListener('click', function () {
             ensureAudioCtx();
-            if (state.paymentMethod === 'cash') {
-              completeCashPayment();
-            } else {
-              startCardPayment();
-            }
+            if (state.paymentMethod === 'cash') completeCashPayment();
+            else startCardPayment();
           });
-
           el('btnManualConfirmInline').addEventListener('click', function () {
             ensureAudioCtx();
             if (state.cart.length === 0) return;
             playSuccessSound();
             finalizeReceipt('card');
           });
-
-          // Waiting modal
           el('btnCancelPendingPayment').addEventListener('click', cancelPendingPayment);
           el('btnManualConfirmWaiting').addEventListener('click', function () {
             ensureAudioCtx();
@@ -4609,25 +6230,13 @@
             finalizeReceipt('card', state.pendingPayment);
           });
 
-          // Receipt modal
-          el('btnCloseReceiptModal').addEventListener('click', function () {
-            closeModal('modalReceipt');
-          });
-          el('btnReceiptDone').addEventListener('click', function () {
-            closeModal('modalReceipt');
-          });
+          el('btnCloseReceiptModal').addEventListener('click', function () { closeModal('modalReceipt'); });
+          el('btnReceiptDone').addEventListener('click', function () { closeModal('modalReceipt'); });
 
-          // History modal
           el('btnOpenHistory').addEventListener('click', openHistoryModal);
-          el('btnCloseHistoryModal').addEventListener('click', function () {
-            closeModal('modalHistory');
-          });
-          el('btnRequestClearShift').addEventListener('click', function () {
-            el('clearShiftConfirm').classList.remove('hidden');
-          });
-          el('btnCancelClearShift').addEventListener('click', function () {
-            el('clearShiftConfirm').classList.add('hidden');
-          });
+          el('btnCloseHistoryModal').addEventListener('click', function () { closeModal('modalHistory'); });
+          el('btnRequestClearShift').addEventListener('click', function () { el('clearShiftConfirm').classList.remove('hidden'); });
+          el('btnCancelClearShift').addEventListener('click', function () { el('clearShiftConfirm').classList.add('hidden'); });
           el('btnConfirmClearShift').addEventListener('click', function () {
             state.receipts = [];
             saveReceipts([]);
@@ -4640,60 +6249,224 @@
           });
 
           // Terminal controls
-          el('btnCollapsePair').addEventListener('click', function () {
-            state.termPairCollapsed = true;
-            renderTerminal();
-          });
-          el('btnExpandPairChip').addEventListener('click', function () {
-            state.termPairCollapsed = false;
-            renderTerminal();
-          });
+          el('btnCollapsePair').addEventListener('click', function () { state.termPairCollapsed = true; renderTerminal(); });
+          el('btnExpandPairChip').addEventListener('click', function () { state.termPairCollapsed = false; renderTerminal(); });
 
-          el('btnCopyPairLink').addEventListener('click', function () {
+          function copyRoleUrl(roleName, okMsg) {
             ensureAudioCtx();
             const url = new URL(window.location.href);
             url.search = '';
             url.hash = '';
-            url.searchParams.set('role', 'cashier');
+            url.searchParams.set('role', roleName);
             url.searchParams.set('pair', state.pairCode);
-            copyText(url.toString()).then(function () {
-              showToast('Ссылка для кассы скопирована');
-            });
-          });
-
+            copyText(url.toString()).then(function () { showToast(okMsg); });
+          }
+          el('btnCopyPairLink').addEventListener('click', function () { copyRoleUrl('cashier', 'Ссылка для кассы скопирована'); });
+          el('btnCopyCustomerLink').addEventListener('click', function () { copyRoleUrl('customer', 'Ссылка для покупателя скопирована'); });
           el('btnRetryTerminal').addEventListener('click', function () {
             ensureAudioCtx();
             startTerminalConnection();
             showToast('Повторное подключение...');
           });
 
+          // Terminal numeric keypad
+          document.querySelectorAll('.numpad-key[data-digit]').forEach(function (key) {
+            key.addEventListener('click', function () {
+              if (state.termMode !== 'loyalty') return;
+              const d = key.dataset.digit;
+              state.termLoyaltyError = '';
+              if (d === 'clear') state.termCardInput = '';
+              else if (d === 'back') state.termCardInput = state.termCardInput.slice(0, -1);
+              else if (state.termCardInput.length < 4) state.termCardInput += d;
+              renderTerminalCodeCells();
+            });
+          });
+
+          el('btnFindLoyaltyCard').addEventListener('click', function () {
+            if (state.termMode !== 'loyalty' || !state.termActivePayment) return;
+            const code = normalizeCardCode(state.termCardInput);
+            if (!code) return;
+            ensureAudioCtx();
+            state.termCardNumber = code;
+            state.termLoyaltyError = '';
+            state.termMode = 'loyalty_wait';
+            renderTerminal();
+            sendPacket('LOYALTY_REQUEST', {
+              receiptId: state.termActivePayment.receiptId,
+              cardNumber: code,
+              items: state.termActivePayment.items,
+              orderTotal: state.termActivePayment.total,
+              maxRedeemPercent: 50
+            }, 'customer');
+          });
+
+          el('btnSkipLoyaltyCard').addEventListener('click', function () {
+            if (!state.termActivePayment) return;
+            state.termCardNumber = '';
+            state.termRedeemPoints = 0;
+            state.termMode = 'payment';
+            renderTerminal();
+          });
+
+          el('btnContinueWithoutPoints').addEventListener('click', function () {
+            if (!state.termActivePayment) return;
+            state.termRedeemPoints = 0;
+            state.termMode = 'payment';
+            renderTerminal();
+          });
+
           el('btnToggleTermItems').addEventListener('click', function () {
             state.termItemsExpanded = !state.termItemsExpanded;
             renderTerminalItems();
           });
-
           el('btnTermPay').addEventListener('click', onTerminalPayClick);
           el('btnTermCancel').addEventListener('click', onTerminalCancelClick);
+          el('btnTermCancelLoyalty').addEventListener('click', onTerminalCancelClick);
+          el('btnTermCancelWait').addEventListener('click', onTerminalCancelClick);
 
-          // Close modals on Escape or backdrop click
+          // Customer controls
+          el('btnCustTogglePair').addEventListener('click', function () {
+            state.custPairExpanded = !state.custPairExpanded;
+            el('custPairPanel').classList.toggle('hidden', !state.custPairExpanded);
+            el('btnCustTogglePair').setAttribute('aria-expanded', state.custPairExpanded ? 'true' : 'false');
+          });
+          el('custPairForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            ensureAudioCtx();
+            if (connectClientToTerminal('customer', el('custPairInput').value, false)) {
+              updateUrlParams('customer', state.pairCode);
+            }
+          });
+          el('btnRetryCustomer').addEventListener('click', function () {
+            ensureAudioCtx();
+            connectClientToTerminal('customer', el('custPairInput').value || state.pairCode, false);
+          });
+          el('btnCopyCardCode').addEventListener('click', function () {
+            copyText(state.customer.cardNumber).then(function () {
+              showToast('Код карты ' + state.customer.cardNumber + ' скопирован');
+            });
+          });
+          el('btnReissueCard').addEventListener('click', function () {
+            state.customer.cardNumber = generateCardCode(state.customer.cardNumber);
+            saveCustomer(state.customer);
+            renderCustomerApp();
+            showToast('Выпущена новая карта: ' + state.customer.cardNumber);
+          });
+          el('btnClaimDaily').addEventListener('click', function () {
+            const today = getTodayKey();
+            if (state.customer.lastDailyDate === today) return;
+            state.customer.balance += 10;
+            state.customer.lastDailyDate = today;
+            saveCustomer(state.customer);
+            renderCustomerApp();
+            playSuccessSound();
+            showToast('Начислено +10 ежедневных баллов!');
+          });
+
+          document.querySelectorAll('.cust-nav-btn[data-cust-tab]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.custTab = btn.dataset.custTab;
+              renderCustomerApp();
+            });
+          });
+
+          el('custShopForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const pid = Number(el('custShopSelect').value);
+            const p = PRODUCTS.find(function (x) { return x.id === pid; });
+            if (!p) return;
+            state.customer.shoppingList.push({
+              id: createMsgId(),
+              productId: p.id,
+              name: p.name,
+              emoji: p.emoji,
+              price: p.price,
+              done: false
+            });
+            saveCustomer(state.customer);
+            renderCustomerShoppingList();
+          });
+          el('btnClearCheckedShop').addEventListener('click', function () {
+            state.customer.shoppingList = state.customer.shoppingList.filter(function (x) { return !x.done; });
+            saveCustomer(state.customer);
+            renderCustomerShoppingList();
+          });
+
+          // Redeem modal controls
+          el('btnRedeemOff').addEventListener('click', function () {
+            state.custRedeemEnabled = false;
+            state.custRedeemAmount = 0;
+            updateRedeemModalUI();
+          });
+          el('btnRedeemOn').addEventListener('click', function () {
+            if (!state.custPendingReq) return;
+            const max = getMaxRedeemPoints(state.customer.balance, state.custPendingReq.orderTotal, 50);
+            if (max <= 0) return;
+            state.custRedeemEnabled = true;
+            state.custRedeemAmount = state.custRedeemAmount > 0 ? Math.min(max, state.custRedeemAmount) : max;
+            updateRedeemModalUI();
+          });
+          el('redeemRange').addEventListener('input', function (e) {
+            state.custRedeemAmount = Number(e.target.value) || 1;
+            updateRedeemModalUI();
+          });
+          el('redeemNumberInput').addEventListener('input', function (e) {
+            state.custRedeemAmount = Number(e.target.value) || 1;
+            updateRedeemModalUI();
+          });
+          document.querySelectorAll('button[data-redeem-pct]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              if (!state.custPendingReq) return;
+              const max = getMaxRedeemPoints(state.customer.balance, state.custPendingReq.orderTotal, 50);
+              const pct = Number(btn.dataset.redeemPct) || 100;
+              state.custRedeemEnabled = true;
+              state.custRedeemAmount = Math.max(1, Math.round(max * (pct / 100)));
+              updateRedeemModalUI();
+            });
+          });
+          el('btnConfirmRedeem').addEventListener('click', function () {
+            if (!state.custPendingReq) return;
+            const req = state.custPendingReq;
+            const max = getMaxRedeemPoints(state.customer.balance, req.orderTotal, 50);
+            const pts = state.custRedeemEnabled ? Math.max(0, Math.min(max, Math.round(state.custRedeemAmount))) : 0;
+            closeModal('modalCustRedeem');
+            sendPacket('LOYALTY_DECISION', {
+              receiptId: req.receiptId,
+              cardNumber: state.customer.cardNumber,
+              redeemPoints: pts
+            }, 'terminal');
+            showToast(pts > 0 ? 'Списание ' + pts + ' баллов подтверждено' : 'Оплата без списания баллов');
+          });
+          el('btnCloseCustThanks').addEventListener('click', function () { closeModal('modalCustThanks'); });
+
+          // Physical keyboard for terminal loyalty input + Escape modals
           document.addEventListener('keydown', function (e) {
+            if (state.role === 'terminal' && state.termMode === 'loyalty') {
+              if (/^\d$/.test(e.key) && state.termCardInput.length < 4) {
+                state.termCardInput += e.key;
+                state.termLoyaltyError = '';
+                renderTerminalCodeCells();
+              } else if (e.key === 'Backspace') {
+                state.termCardInput = state.termCardInput.slice(0, -1);
+                renderTerminalCodeCells();
+              } else if (e.key === 'Enter' && state.termCardInput.length === 4) {
+                el('btnFindLoyaltyCard').click();
+              }
+              return;
+            }
             if (e.key === 'Escape') {
               if (!el('modalReceipt').classList.contains('hidden')) closeModal('modalReceipt');
               else if (!el('modalHistory').classList.contains('hidden')) closeModal('modalHistory');
+              else if (!el('modalCustThanks').classList.contains('hidden')) closeModal('modalCustThanks');
               else if (state.cartSheetOpen) closeCartSheet();
             }
           });
 
           ['modalReceipt', 'modalHistory'].forEach(function (id) {
-            el(id).addEventListener('click', function (e) {
-              if (e.target === el(id)) closeModal(id);
-            });
+            el(id).addEventListener('click', function (e) { if (e.target === el(id)) closeModal(id); });
           });
 
-          window.addEventListener('beforeunload', function () {
-            stopHeartbeat();
-            destroyPeer();
-          });
+          window.addEventListener('beforeunload', function () { stopHeartbeat(); destroyPeer(); });
         }
 
         /* ==========================================
@@ -4705,16 +6478,12 @@
           const role = params.get('role');
           const pair = params.get('pair');
 
-          if (role === 'cashier') {
-            openCashier(pair);
-          } else if (role === 'terminal') {
-            openTerminal(pair);
-          } else {
-            setScreen('select');
-          }
+          if (role === 'cashier') openCashier(pair);
+          else if (role === 'terminal') openTerminal(pair);
+          else if (role === 'customer') openCustomer(pair);
+          else setScreen('select');
         }
 
-        // Clean hook for automated logic testing without side effects on UI
         window.__POS_LOGIC__ = {
           PRODUCTS: PRODUCTS,
           CATEGORIES: CATEGORIES,
@@ -4726,7 +6495,11 @@
           calculateCartTotals: calculateCartTotals,
           calculateChange: calculateChange,
           filterProducts: filterProducts,
-          buildShiftSummary: buildShiftSummary
+          buildShiftSummary: buildShiftSummary,
+          normalizeCardCode: normalizeCardCode,
+          getLoyaltyTier: getLoyaltyTier,
+          getMaxRedeemPoints: getMaxRedeemPoints,
+          calculateLoyaltyReward: calculateLoyaltyReward
         };
 
         boot();
