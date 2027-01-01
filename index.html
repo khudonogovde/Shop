@@ -2218,8 +2218,8 @@
       .toast {
         position: fixed;
         left: 50%;
-        top: max(16px, env(safe-area-inset-top));
-        transform: translate(-50%, -16px);
+        bottom: calc(82px + env(safe-area-inset-bottom));
+        transform: translate(-50%, 12px);
         opacity: 0;
         pointer-events: none;
         z-index: 90;
@@ -2836,6 +2836,1719 @@
         grid-template-columns: repeat(3, 1fr);
         gap: 6px;
       }
+      /* ==========================================
+         SHIFTS, ANOMALIES & REPAIR TAB
+      =========================================== */
+      .shift-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 7px 14px;
+        background: #eef2f7;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-secondary);
+      }
+
+      .shift-strip--dark {
+        background: rgba(15, 23, 42, 0.72);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        color: #cbd5e1;
+        border-radius: var(--radius-md);
+        margin-bottom: 8px;
+        width: 100%;
+        max-width: 480px;
+      }
+
+      .shift-strip-main {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .shift-strip-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .shift-reset-btn {
+        min-height: 34px;
+        padding: 0 10px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s, color 0.15s;
+      }
+
+      .shift-reset-btn:hover {
+        background: #e2e8f0;
+        color: var(--text);
+      }
+
+      .shift-reset-btn--dark {
+        border-color: rgba(255, 255, 255, 0.14);
+        color: #94a3b8;
+      }
+
+      .shift-reset-btn--dark:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #f8fafc;
+      }
+
+      .nav-tab-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .nav-tab-btn.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+      }
+
+      .nav-tab-btn--dark {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.14);
+        color: #e2e8f0;
+      }
+
+      .nav-tab-btn--dark.active {
+        background: var(--term-accent);
+        border-color: var(--term-accent);
+        color: #052e16;
+      }
+
+      .repair-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: #dc2626;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .term-topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .cashier-subnav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+      }
+
+      /* Repair tab panel */
+      .repair-panel {
+        width: 100%;
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 16px 14px 96px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .repair-panel--dark {
+        max-width: 520px;
+        padding: 12px 0 24px;
+      }
+
+      .repair-header-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .repair-header-card--dark {
+        background: rgba(17, 24, 39, 0.92);
+        border-color: rgba(255, 255, 255, 0.12);
+        color: #f8fafc;
+      }
+
+      .repair-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      @media (min-width: 720px) {
+        .repair-panel:not(.repair-panel--dark) .repair-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .module-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .module-card--dark {
+        background: rgba(17, 24, 39, 0.92);
+        border-color: rgba(255, 255, 255, 0.1);
+        color: #f1f5f9;
+      }
+
+      .module-card.is-broken {
+        border-color: #dc2626;
+        box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.25);
+      }
+
+      .module-card.is-warn {
+        border-color: #d97706;
+      }
+
+      .module-card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .module-name {
+        font-size: 16px;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+
+      .module-desc {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .module-card--dark .module-desc {
+        color: #94a3b8;
+      }
+
+      .module-status-tag {
+        flex-shrink: 0;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .module-status-tag--ok {
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .module-status-tag--warn {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .module-status-tag--broken {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+
+      .module-card--dark .module-status-tag--ok {
+        background: rgba(16, 185, 129, 0.2);
+        color: #6ee7b7;
+      }
+
+      .module-card--dark .module-status-tag--warn {
+        background: rgba(245, 158, 11, 0.2);
+        color: #fcd34d;
+      }
+
+      .module-card--dark .module-status-tag--broken {
+        background: rgba(239, 68, 68, 0.25);
+        color: #fca5a5;
+      }
+
+      .integrity-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        overflow: hidden;
+      }
+
+      .module-card--dark .integrity-track {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .integrity-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 0.25s ease;
+      }
+
+      .integrity-fill--ok { background: #16a34a; }
+      .integrity-fill--warn { background: #d97706; }
+      .integrity-fill--broken { background: #dc2626; }
+
+      .module-repair-btn {
+        min-height: 48px;
+        width: 100%;
+        border-radius: var(--radius-md);
+        font-size: 14px;
+        font-weight: 800;
+        border: 1px solid var(--border);
+        background: #f1f5f9;
+        color: var(--text-muted);
+        cursor: not-allowed;
+      }
+
+      .module-repair-btn.is-ready {
+        background: #dc2626;
+        border-color: #dc2626;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .module-repair-btn.is-ready:hover {
+        background: #b91c1c;
+      }
+
+      .module-card--dark .module-repair-btn:not(.is-ready) {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.1);
+        color: #64748b;
+      }
+
+      /* Damaged module card inside sections */
+      .broken-module-box {
+        width: 100%;
+        border: 1.5px solid #dc2626;
+        border-radius: var(--radius-lg);
+        background: #fef2f2;
+        color: #7f1d1d;
+        padding: 20px 18px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .broken-module-box--dark {
+        background: rgba(127, 29, 29, 0.28);
+        border-color: #ef4444;
+        color: #fecaca;
+      }
+
+      .broken-module-box strong {
+        font-size: 16px;
+        line-height: 1.35;
+      }
+
+      .broken-module-box p {
+        font-size: 14px;
+        margin: 0;
+        opacity: 0.9;
+      }
+
+      .broken-module-box button {
+        min-height: 48px;
+        padding: 0 20px;
+        border-radius: var(--radius-md);
+        border: none;
+        background: #dc2626;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      /* Mini-game container inside repair tab */
+      .minigame-card {
+        background: #fff;
+        border: 2px solid var(--primary);
+        border-radius: var(--radius-lg);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .minigame-card--dark {
+        background: #0f172a;
+        border-color: var(--term-accent);
+        color: #f8fafc;
+      }
+
+      .minigame-title {
+        font-size: 19px;
+        font-weight: 800;
+        margin: 0;
+      }
+
+      .minigame-desc {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin: 0;
+      }
+
+      .minigame-card--dark .minigame-desc {
+        color: #94a3b8;
+      }
+
+      .minigame-status {
+        font-size: 14px;
+        font-weight: 700;
+        min-height: 22px;
+        color: var(--primary);
+      }
+
+      .minigame-card--dark .minigame-status {
+        color: #34d399;
+      }
+
+      .fuses-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .fuse-btn {
+        min-height: 84px;
+        border-radius: var(--radius-md);
+        border: 2px solid #cbd5e1;
+        background: #f1f5f9;
+        color: #0f172a;
+        font-size: 20px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform 0.1s, background-color 0.12s, box-shadow 0.12s;
+      }
+
+      .minigame-card--dark .fuse-btn {
+        background: #1e293b;
+        border-color: #334155;
+        color: #f1f5f9;
+      }
+
+      .fuse-btn.is-lit {
+        background: #f59e0b !important;
+        border-color: #d97706 !important;
+        color: #0f172a !important;
+        box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35);
+        transform: scale(1.03);
+      }
+
+      .freq-track-wrap {
+        position: relative;
+        height: 28px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        overflow: hidden;
+      }
+
+      .minigame-card--dark .freq-track-wrap {
+        background: #1e293b;
+      }
+
+      .freq-zone {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        background: rgba(22, 163, 74, 0.35);
+        border-left: 2px solid #16a34a;
+        border-right: 2px solid #16a34a;
+      }
+
+      .freq-readout {
+        font-size: 28px;
+        font-weight: 800;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .freq-slider {
+        width: 100%;
+        height: 36px;
+        accent-color: var(--primary);
+        cursor: pointer;
+      }
+
+      .bus-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .bus-cable-btn {
+        min-height: 76px;
+        border-radius: var(--radius-md);
+        border: 2px solid #cbd5e1;
+        background: #f8fafc;
+        color: #0f172a;
+        font-size: 20px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .minigame-card--dark .bus-cable-btn {
+        background: #1e293b;
+        border-color: #334155;
+        color: #f8fafc;
+      }
+
+      .bus-cable-btn.is-done {
+        background: #16a34a !important;
+        border-color: #15803d !important;
+        color: #fff !important;
+        cursor: default;
+      }
+
+      .minigame-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+
+      .minigame-card--dark .minigame-footer {
+        border-top-color: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Anomalies */
+      @keyframes headerGlitchShake {
+        0%, 100% { transform: translate(0, 0) skewX(0deg); clip-path: inset(0 0 0 0); }
+        15% { transform: translate(-3px, 1px) skewX(-6deg); clip-path: inset(12% 0 18% 0); }
+        30% { transform: translate(4px, -1px) skewX(7deg); clip-path: inset(0 0 30% 0); }
+        50% { transform: translate(-2px, 2px) skewX(-4deg); clip-path: inset(22% 0 6% 0); }
+        70% { transform: translate(3px, -1px) skewX(5deg); clip-path: inset(5% 0 20% 0); }
+        85% { transform: translate(-1px, 0) skewX(-2deg); clip-path: inset(0 0 0 0); }
+      }
+
+      .is-header-glitch {
+        animation: headerGlitchShake 0.35s steps(2, end) infinite;
+        color: #dc2626 !important;
+        font-family: var(--font-mono) !important;
+        text-shadow: 2px 0 rgba(239, 68, 68, 0.65), -2px 0 rgba(14, 165, 233, 0.65);
+        letter-spacing: 0.04em;
+      }
+
+      .anomaly-toast-box {
+        position: fixed;
+        top: 66px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 80;
+        width: calc(100% - 28px);
+        max-width: 420px;
+        background: #1e1b24;
+        color: #fff;
+        border: 2px solid #f59e0b;
+        border-radius: var(--radius-lg);
+        padding: 14px 16px;
+        box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.65);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .anomaly-toast-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: #fbbf24;
+      }
+
+      .anomaly-toast-btn {
+        min-height: 48px;
+        border-radius: var(--radius-md);
+        border: none;
+        background: #f59e0b;
+        color: #0f172a;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .product-card-wrap {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .product-card-wrap .product-card {
+        flex: 1;
+      }
+
+      .product-card.is-scrambled {
+        border-color: #d97706;
+        background: #fffbeb;
+      }
+
+      .product-card.is-scrambled .product-price {
+        color: #b45309;
+        font-family: var(--font-mono);
+      }
+
+      .price-fix-btn {
+        margin-top: 6px;
+        min-height: 48px;
+        width: 100%;
+        border-radius: var(--radius-md);
+        border: 1.5px solid #d97706;
+        background: #fef3c7;
+        color: #92400e;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .phantom-badge {
+        display: inline-block;
+        padding: 1px 6px;
+        border-radius: 6px;
+        background: #fee2e2;
+        color: #991b1b;
+        font-size: 11px;
+        font-weight: 800;
+        margin-right: 4px;
+      }
+
+      .cart-item.is-phantom {
+        background: #fef2f2;
+        border: 1px dashed #ef4444;
+      }
+
+      .virus-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(3px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .virus-box {
+        width: 100%;
+        max-width: 390px;
+        background: #fff;
+        border: 2px solid #dc2626;
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .virus-pixels-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        min-height: 76px;
+      }
+
+      @keyframes virusBlink {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.9); }
+      }
+
+      .virus-pixel-btn {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        border: 2px solid #991b1b;
+        background: #ef4444;
+        color: #fff;
+        font-size: 26px;
+        font-weight: 900;
+        cursor: pointer;
+        animation: virusBlink 0.7s infinite;
+      }
+
+      .virus-pixel-btn.is-cleared {
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      @keyframes signalScan {
+        0% { background-position: 0 0; }
+        100% { background-position: 0 40px; }
+      }
+
+      .signal-drop-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 95;
+        background:
+          repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.06) 0px,
+            rgba(255, 255, 255, 0.06) 2px,
+            transparent 2px,
+            transparent 8px
+          ),
+          rgba(3, 6, 12, 0.94);
+        animation: signalScan 0.35s linear infinite;
+        color: #f87171;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        text-align: center;
+        padding: 20px;
+        font-family: var(--font-mono);
+      }
+
+      .signal-drop-title {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .keypad-swap-btn {
+        min-height: 48px;
+        width: 100%;
+        border-radius: var(--radius-md);
+        border: 1.5px solid #f59e0b;
+        background: rgba(245, 158, 11, 0.16);
+        color: #fcd34d;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .modal-card--dark {
+        background: #0f172a;
+        color: #f8fafc;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .modal-card--dark .modal-head,
+      .modal-card--dark .modal-foot {
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .modal-card--dark .stat-tile {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .modal-card--dark .stat-label {
+        color: #94a3b8;
+      }
+
+      .modal-card--dark .stat-value {
+        color: #f8fafc;
+      }
+
+      #screenCashier.in-repair .mobile-cart-bar {
+        display: none;
+      }
+
+      .shift-heavy-glitch {
+        filter: contrast(1.06) saturate(1.08);
+      }
+
+      /* ==========================================
+         TURN 4: FULL SHIFT SUMMARY MODAL
+      =========================================== */
+      #modalShiftClosed {
+        align-items: center;
+        padding: 12px;
+      }
+
+      #shiftClosedCard {
+        width: min(560px, 100%);
+        max-height: 92dvh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      #shiftClosedCard .modal-body {
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      #shiftClosedCard .modal-foot {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 16px;
+        flex-shrink: 0;
+      }
+
+      .summary-head-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .summary-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #e2e8f0;
+      }
+
+      .modal-card--dark .summary-chip {
+        background: rgba(255, 255, 255, 0.08);
+        color: #cbd5e1;
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+
+      .grade-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 38px;
+        height: 38px;
+        padding: 0 10px;
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: 0.02em;
+        flex-shrink: 0;
+      }
+
+      .grade-badge--S { background: #dcfce7; color: #166534; border: 1.5px solid #22c55e; }
+      .grade-badge--A { background: #dbeafe; color: #1e40af; border: 1.5px solid #3b82f6; }
+      .grade-badge--B { background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b; }
+      .grade-badge--C { background: #fee2e2; color: #991b1b; border: 1.5px solid #ef4444; }
+
+      .modal-card--dark .grade-badge--S { background: rgba(34, 197, 94, 0.2); color: #86efac; border-color: #22c55e; }
+      .modal-card--dark .grade-badge--A { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border-color: #3b82f6; }
+      .modal-card--dark .grade-badge--B { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: #f59e0b; }
+      .modal-card--dark .grade-badge--C { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border-color: #ef4444; }
+
+      .summary-section-title {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #64748b;
+        margin: 0 0 6px;
+      }
+
+      .modal-card--dark .summary-section-title {
+        color: #94a3b8;
+      }
+
+      .summary-fin-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .summary-fin-grid .stat-tile {
+        min-width: 0;
+        padding: 10px 12px;
+      }
+
+      .summary-fin-grid .stat-value {
+        font-size: 18px;
+        line-height: 1.2;
+      }
+
+      .summary-subline {
+        display: block;
+        margin-top: 3px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #64748b;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .modal-card--dark .summary-subline {
+        color: #94a3b8;
+      }
+
+      .summary-delta--up { color: #15803d; }
+      .summary-delta--down { color: #b91c1c; }
+      .modal-card--dark .summary-delta--up { color: #4ade80; }
+      .modal-card--dark .summary-delta--down { color: #f87171; }
+
+      .summary-anom-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .summary-anom-row .stat-tile {
+        padding: 8px 10px;
+        text-align: center;
+      }
+
+      .summary-anom-row .stat-value {
+        font-size: 17px;
+      }
+
+      .summary-progress-wrap {
+        margin-top: 8px;
+      }
+
+      .summary-progress-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: #475569;
+      }
+
+      .modal-card--dark .summary-progress-label {
+        color: #cbd5e1;
+      }
+
+      .summary-progress-track {
+        height: 8px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        overflow: hidden;
+      }
+
+      .modal-card--dark .summary-progress-track {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .summary-progress-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #16a34a, #22c55e);
+        transition: width 0.35s ease;
+      }
+
+      .summary-modules-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .summary-mod-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 7px 10px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        font-size: 13px;
+      }
+
+      .modal-card--dark .summary-mod-row {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .summary-mod-name {
+        font-weight: 700;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .summary-mod-stat {
+        flex-shrink: 0;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      .summary-mod-stat--ok { background: #dcfce7; color: #166534; }
+      .summary-mod-stat--warn { background: #fef3c7; color: #92400e; }
+      .summary-mod-stat--broken { background: #fee2e2; color: #991b1b; }
+
+      .modal-card--dark .summary-mod-stat--ok { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+      .modal-card--dark .summary-mod-stat--warn { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+      .modal-card--dark .summary-mod-stat--broken { background: rgba(239, 68, 68, 0.24); color: #fca5a5; }
+
+      .summary-wear-warning {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: #fffbeb;
+        border: 1px solid #fcd34d;
+        color: #92400e;
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.4;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .modal-card--dark .summary-wear-warning {
+        background: rgba(245, 158, 11, 0.14);
+        border-color: rgba(245, 158, 11, 0.45);
+        color: #fde68a;
+      }
+
+      .summary-forecast-box {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        font-size: 13px;
+      }
+
+      .modal-card--dark .summary-forecast-box {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+
+      .summary-btn-lg {
+        min-height: 48px;
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      .summary-btn-quiet {
+        min-height: 40px;
+        width: 100%;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 700;
+        border-radius: var(--radius-md);
+        cursor: pointer;
+      }
+
+      .summary-btn-quiet:hover {
+        background: rgba(15, 23, 42, 0.06);
+        color: #334155;
+      }
+
+      .modal-card--dark .summary-btn-quiet {
+        color: #94a3b8;
+      }
+
+      .modal-card--dark .summary-btn-quiet:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #e2e8f0;
+      }
+
+      /* ==========================================
+         TURN 4: LOCALIZED MODULE HIT & PERSISTENT WEAR
+      =========================================== */
+      #cashierPairPanel,
+      #cashierCatalogContent,
+      #historyInnerContent,
+      #termPairCard,
+      #termLoyaltyView,
+      #termPaymentView {
+        position: relative;
+      }
+
+      @keyframes modHitShake {
+        0% { transform: translate(0, 0); }
+        18% { transform: translate(-4px, 2px); }
+        36% { transform: translate(4px, -2px); }
+        54% { transform: translate(-3px, -1px); }
+        72% { transform: translate(3px, 1px); }
+        100% { transform: translate(0, 0); }
+      }
+
+      @keyframes modHitFlash {
+        0% { box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.85), inset 0 0 24px rgba(245, 158, 11, 0.45); }
+        100% { box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0), inset 0 0 24px rgba(245, 158, 11, 0); }
+      }
+
+      .mod-hit {
+        animation: modHitShake 0.4s ease-out;
+      }
+
+      .mod-hit::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: 6;
+        animation: modHitFlash 0.45s ease-out forwards;
+      }
+
+      @keyframes dmgBadgeFloat {
+        0% { opacity: 0; transform: translateY(6px) scale(0.92); }
+        15% { opacity: 1; transform: translateY(0) scale(1); }
+        75% { opacity: 1; transform: translateY(-10px) scale(1); }
+        100% { opacity: 0; transform: translateY(-20px) scale(0.96); }
+      }
+
+      .mod-dmg-badge {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        z-index: 12;
+        pointer-events: none;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #dc2626;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 900;
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+        animation: dmgBadgeFloat 1.5s ease-out forwards;
+      }
+
+      @keyframes navNudgeAnim {
+        0%, 100% { transform: scale(1); }
+        25% { transform: translateX(-2px) scale(1.05); }
+        50% { transform: translateX(2px) scale(1.05); }
+        75% { transform: translateX(-1px) scale(1.02); }
+      }
+
+      .nav-nudge {
+        animation: navNudgeAnim 0.42s ease-out;
+      }
+
+      .wear-light {
+        box-shadow: inset 0 0 0 1.5px rgba(217, 119, 6, 0.38);
+      }
+
+      .wear-heavy {
+        box-shadow: inset 0 0 0 1.5px rgba(234, 88, 12, 0.55);
+        filter: saturate(0.85);
+      }
+
+      #cashierCatalogContent.wear-light,
+      #cashierCatalogContent.wear-heavy {
+        border-radius: 14px;
+        padding: 10px;
+      }
+
+      .wear-heavy::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: 4;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(15, 23, 42, 0.05) 0px,
+          rgba(15, 23, 42, 0.05) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      }
+
+      #termPairCard.wear-heavy::before,
+      #termLoyaltyView.wear-heavy::before,
+      #termPaymentView.wear-heavy::before {
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.055) 0px,
+          rgba(255, 255, 255, 0.055) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      }
+
+      .wear-badge {
+        position: absolute;
+        top: -10px;
+        right: 12px;
+        left: auto;
+        z-index: 6;
+        pointer-events: none;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #fef3c7;
+        border: 1px solid #f59e0b;
+        color: #92400e;
+        font-size: 10.5px;
+        font-weight: 800;
+        line-height: 1.3;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+      }
+
+      body:has(#modalShiftClosed:not(.hidden)) .toast {
+        top: calc(12px + env(safe-area-inset-top));
+        bottom: auto;
+      }
+
+      #termPairCard .wear-badge,
+      #termLoyaltyView .wear-badge,
+      #termPaymentView .wear-badge {
+        background: rgba(245, 158, 11, 0.22);
+        border-color: rgba(245, 158, 11, 0.65);
+        color: #fde68a;
+      }
+
+      @keyframes wearHeaderTwitch {
+        0% { transform: translateX(0); }
+        30% { transform: translateX(-2px); opacity: 0.85; }
+        65% { transform: translateX(2px); }
+        100% { transform: translateX(0); opacity: 1; }
+      }
+
+      .is-wear-twitch {
+        animation: wearHeaderTwitch 0.12s linear;
+      }
+
+      /* 6 Individual Module Micro-Effects */
+      @keyframes fxCatalogPriceAnim {
+        0%, 100% { transform: translateX(0); color: inherit; }
+        25% { transform: translateX(-4px); color: #dc2626; }
+        55% { transform: translateX(4px); color: #d97706; }
+        80% { transform: translateX(-2px); color: #dc2626; }
+      }
+
+      .fx-catalog-price {
+        display: inline-block;
+        animation: fxCatalogPriceAnim 0.6s ease-out;
+      }
+
+      @keyframes fxCartTotalAnim {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-3px); }
+        40% { transform: translateX(3px); }
+        60% { transform: translateX(-2px); }
+        80% { transform: translateX(2px); }
+      }
+
+      .fx-cart-panel {
+        border-color: #f59e0b !important;
+        box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35) !important;
+      }
+
+      .fx-cart-total {
+        position: relative;
+        animation: fxCartTotalAnim 0.6s ease-out;
+      }
+
+      .fx-cart-total::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 1.5px;
+        background: rgba(245, 158, 11, 0.9);
+        pointer-events: none;
+      }
+
+      @keyframes fxHistoryShiftL {
+        0%, 100% { transform: translateX(0); opacity: 1; }
+        35% { transform: translateX(-7px); opacity: 0.65; }
+        70% { transform: translateX(3px); opacity: 0.78; }
+      }
+
+      @keyframes fxHistoryShiftR {
+        0%, 100% { transform: translateX(0); opacity: 1; }
+        35% { transform: translateX(7px); opacity: 0.65; }
+        70% { transform: translateX(-3px); opacity: 0.78; }
+      }
+
+      .fx-history-row-l { animation: fxHistoryShiftL 0.6s ease-out; }
+      .fx-history-row-r { animation: fxHistoryShiftR 0.6s ease-out; }
+
+      @keyframes fxTermPayBlink {
+        0%, 100% { filter: brightness(1); }
+        20% { filter: brightness(1.38); }
+        40% { filter: brightness(0.82); }
+        62% { filter: brightness(1.32); }
+        82% { filter: brightness(0.92); }
+      }
+
+      .fx-term-pay {
+        position: relative;
+        animation: fxTermPayBlink 0.65s ease-out;
+      }
+
+      .fx-term-pay::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 48%;
+        height: 2px;
+        background: rgba(251, 191, 36, 0.85);
+        pointer-events: none;
+      }
+
+      @keyframes fxLoyaltyOutline {
+        0%, 100% { border-color: rgba(255, 255, 255, 0.2); box-shadow: none; }
+        50% { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35); }
+      }
+
+      .fx-loyalty-cell {
+        animation: fxLoyaltyOutline 0.22s ease-out;
+      }
+
+      @keyframes fxNumpadRipple {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(0.95); border-color: rgba(245, 158, 11, 0.55); }
+      }
+
+      .fx-numpad-ripple {
+        animation: fxNumpadRipple 0.24s ease-out;
+      }
+
+      @keyframes fxConnFlicker {
+        0%, 100% { opacity: 1; color: inherit; }
+        16% { opacity: 0.45; color: #f59e0b; }
+        34% { opacity: 1; color: #ef4444; }
+        54% { opacity: 0.55; color: #f59e0b; }
+        76% { opacity: 0.95; color: #ef4444; }
+      }
+
+      .fx-conn-flicker {
+        animation: fxConnFlicker 0.65s ease-out;
+      }
+
+      /* ==========================================
+         TURN 5: OWNER BADGE, REMOTE REPAIR & LINUX CONSOLE
+      =========================================== */
+      .module-owner-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 6px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+      }
+
+      .module-card--dark .module-owner-tag {
+        background: rgba(255, 255, 255, 0.08);
+        color: #cbd5e1;
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+
+      .remote-repair-note {
+        margin-top: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #0369a1;
+        line-height: 1.35;
+      }
+
+      .module-card--dark .remote-repair-note {
+        color: #7dd3fc;
+      }
+
+      .remote-repair-warn {
+        margin-top: 4px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #b45309;
+      }
+
+      .module-card--dark .remote-repair-warn {
+        color: #fcd34d;
+      }
+
+      .linux-console-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 115;
+        background: #050a06;
+        color: #22ff66;
+        font-family: var(--font-mono);
+        height: 100dvh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+      }
+
+      .linux-console-overlay::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(34, 255, 102, 0.045) 0px,
+          rgba(34, 255, 102, 0.045) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      }
+
+      .lc-head {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
+        border-bottom: 1px solid rgba(34, 255, 102, 0.45);
+        background: rgba(5, 16, 8, 0.96);
+        flex-shrink: 0;
+      }
+
+      .lc-head-title {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        color: #22ff66;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .lc-stage-pill {
+        flex-shrink: 0;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 3px 8px;
+        border: 1px solid #22ff66;
+        border-radius: 6px;
+        color: #22ff66;
+        background: rgba(34, 255, 102, 0.08);
+      }
+
+      .lc-restore-bar-wrap {
+        position: relative;
+        z-index: 3;
+        padding: 12px 14px;
+        border-bottom: 1px solid rgba(34, 255, 102, 0.35);
+        background: rgba(6, 20, 10, 0.96);
+        flex-shrink: 0;
+      }
+
+      .lc-restore-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      .lc-progress-track {
+        height: 14px;
+        width: 100%;
+        border: 1px solid #22ff66;
+        background: #020502;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .lc-progress-fill {
+        height: 100%;
+        background: #22ff66;
+        box-shadow: 0 0 12px rgba(34, 255, 102, 0.65);
+        transition: width 0.35s ease;
+      }
+
+      .lc-body {
+        position: relative;
+        z-index: 3;
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 16px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      @keyframes lcLineIn {
+        from { opacity: 0; transform: translateY(3px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .lc-log {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 13px;
+        line-height: 1.45;
+        word-break: break-word;
+      }
+
+      .lc-line {
+        color: #22ff66;
+      }
+
+      .lc-line--fresh {
+        animation: lcLineIn 0.14s ease-out;
+      }
+
+      .lc-line--warn {
+        color: #facc15;
+      }
+
+      .lc-line--dim {
+        color: rgba(34, 255, 102, 0.72);
+      }
+
+      @keyframes lcBlink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+
+      .lc-cursor {
+        display: inline-block;
+        width: 9px;
+        height: 14px;
+        background: #22ff66;
+        vertical-align: -2px;
+        animation: lcBlink 0.75s infinite;
+      }
+
+      .lc-panel {
+        border: 1px solid rgba(34, 255, 102, 0.55);
+        border-radius: 10px;
+        padding: 16px;
+        background: rgba(6, 18, 9, 0.9);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .lc-title {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 900;
+        color: #22ff66;
+        line-height: 1.25;
+      }
+
+      .lc-sub {
+        margin: 0;
+        font-size: 13px;
+        color: rgba(34, 255, 102, 0.8);
+        line-height: 1.4;
+      }
+
+      .lc-game-badge {
+        display: inline-block;
+        align-self: flex-start;
+        padding: 4px 10px;
+        border: 1px solid rgba(34, 255, 102, 0.65);
+        border-radius: 6px;
+        font-size: 12.5px;
+        font-weight: 800;
+        background: rgba(34, 255, 102, 0.1);
+      }
+
+      .lc-status-box {
+        padding: 10px 12px;
+        border: 1px dashed rgba(34, 255, 102, 0.55);
+        border-radius: 8px;
+        background: #020502;
+        font-size: 13px;
+        font-weight: 700;
+        color: #6eff99;
+      }
+
+      .lc-btn-primary {
+        min-height: 52px;
+        width: 100%;
+        border: 1.5px solid #22ff66;
+        border-radius: 8px;
+        background: #22ff66;
+        color: #041007;
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+
+      .lc-btn-primary:active {
+        transform: scale(0.99);
+      }
+
+      .lc-btn-ghost {
+        min-height: 48px;
+        width: 100%;
+        border: 1px solid rgba(34, 255, 102, 0.45);
+        border-radius: 8px;
+        background: transparent;
+        color: rgba(34, 255, 102, 0.85);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+      }
+
+      .lc-btn-reset {
+        min-height: 48px;
+        width: 100%;
+        border: 1px solid rgba(250, 204, 21, 0.5);
+        border-radius: 8px;
+        background: rgba(250, 204, 21, 0.06);
+        color: #facc15;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+      }
+
+      .lc-fuses-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .lc-fuse-btn {
+        min-height: 68px;
+        border: 1.5px solid rgba(34, 255, 102, 0.55);
+        border-radius: 8px;
+        background: #07140a;
+        color: #22ff66;
+        font-family: var(--font-mono);
+        font-size: 20px;
+        font-weight: 900;
+        cursor: pointer;
+        transition: background 0.14s, box-shadow 0.14s, color 0.14s;
+      }
+
+      .lc-fuse-btn.is-lit {
+        background: #22ff66;
+        color: #031107;
+        box-shadow: 0 0 18px rgba(34, 255, 102, 0.85);
+      }
+
+      .lc-freq-wrap {
+        position: relative;
+        height: 28px;
+        border: 1px solid #22ff66;
+        border-radius: 6px;
+        background: #020502;
+        overflow: hidden;
+      }
+
+      .lc-freq-zone {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        background: rgba(34, 255, 102, 0.32);
+        border-left: 2px solid #22ff66;
+        border-right: 2px solid #22ff66;
+      }
+
+      .lc-freq-readout {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 900;
+        color: #22ff66;
+      }
+
+      .lc-freq-slider {
+        width: 100%;
+        accent-color: #22ff66;
+        min-height: 44px;
+      }
+
+      .lc-bus-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .lc-bus-btn {
+        min-height: 58px;
+        border: 1.5px solid rgba(34, 255, 102, 0.55);
+        border-radius: 8px;
+        background: #07140a;
+        color: #22ff66;
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .lc-bus-btn.is-done {
+        background: rgba(34, 255, 102, 0.22);
+        color: rgba(34, 255, 102, 0.7);
+        border-style: dashed;
+      }
+
+      .lc-foot {
+        position: relative;
+        z-index: 3;
+        padding: 12px 14px;
+        border-top: 1px solid rgba(34, 255, 102, 0.35);
+        background: rgba(5, 14, 7, 0.96);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex-shrink: 0;
+      }
     </style>
   </head>
   <body>
@@ -2946,7 +4659,7 @@
             </svg>
             <span class="topbar-label-desktop">Режим</span>
           </button>
-          <span class="topbar-brand">Касса</span>
+          <span id="cashierBrandTitle" class="topbar-brand">Касса</span>
         </div>
 
         <div class="topbar-right">
@@ -2968,7 +4681,24 @@
         </div>
       </header>
 
-      <div class="cashier-shell">
+      <div class="shift-strip" aria-label="Состояние смены">
+        <span id="cashierShiftLabel" class="shift-strip-main">Смена 1 · Чек 0 / 6</span>
+        <div class="shift-strip-actions">
+          <button type="button" id="btnCashierResetShift" class="shift-reset-btn">Сброс на смену 1</button>
+        </div>
+      </div>
+
+      <nav class="cashier-subnav" aria-label="Разделы кассы">
+        <button type="button" id="btnCashierTabPos" class="nav-tab-btn active">Касса</button>
+        <button type="button" id="btnCashierTabRepair" class="nav-tab-btn">
+          <span>Починка</span>
+          <span id="cashierRepairBadge" class="repair-badge hidden">0</span>
+        </button>
+      </nav>
+
+      <div id="cashierRepairView" class="repair-panel hidden" aria-label="Починка модулей"></div>
+
+      <div id="cashierShell" class="cashier-shell">
         <main class="cashier-main">
           <!-- Connection Panel -->
           <section id="cashierPairPanel" class="pair-panel" aria-label="Связь с терминалом">
@@ -2997,10 +4727,15 @@
               <button type="button" id="btnRetryCashier" class="btn btn-outline hidden">Повторить</button>
             </form>
 
+            <div id="cashierPairBrokenBox" class="broken-module-box hidden"></div>
+
             <div id="pairHintRow" class="pair-hint hidden">
               <span id="pairHintText"></span>
             </div>
           </section>
+
+          <div id="cashierCatalogBrokenBox" class="broken-module-box hidden"></div>
+          <div id="cashierCatalogContent">
 
           <!-- Search & Categories -->
           <section class="catalog-controls" aria-label="Поиск и категории товаров">
@@ -3037,6 +4772,7 @@
 
           <!-- Product Grid -->
           <section id="productGrid" class="product-grid" aria-label="Каталог товаров"></section>
+          </div>
         </main>
 
         <!-- Cart / Receipt Sidebar (Desktop) & Bottom Sheet (Mobile) -->
@@ -3062,6 +4798,8 @@
           </div>
 
           <div class="cart-body">
+            <div id="cartBrokenBox" class="broken-module-box hidden"></div>
+            <div id="cartInnerContent" style="display:flex;flex-direction:column;gap:14px">
             <div id="cartEmpty" class="cart-empty">
               <span>Нажмите на любой товар в каталоге, чтобы добавить его в чек.</span>
             </div>
@@ -3122,6 +4860,7 @@
                 </div>
               </div>
             </div>
+            </div>
           </div>
 
           <div class="cart-footer">
@@ -3177,19 +4916,34 @@
           <span>Роль</span>
         </button>
 
-        <div class="term-conn-group" aria-label="Статус подключений">
-          <span id="termCashierBadge" class="term-conn-pill" data-state="waiting">
-            <span class="conn-dot" aria-hidden="true"></span>
-            <span id="termCashierStatusText">Касса: ожидание</span>
-          </span>
-          <span id="termCustomerBadge" class="term-conn-pill" data-state="waiting">
-            <span class="conn-dot" aria-hidden="true"></span>
-            <span id="termCustomerStatusText">Покупатель: ожидание</span>
-          </span>
+        <div class="term-topbar-right">
+          <button type="button" id="btnTermTabRepair" class="nav-tab-btn nav-tab-btn--dark">
+            <span>Починка</span>
+            <span id="termRepairBadge" class="repair-badge hidden">0</span>
+          </button>
+          <div class="term-conn-group" aria-label="Статус подключений">
+            <span id="termCashierBadge" class="term-conn-pill" data-state="waiting">
+              <span class="conn-dot" aria-hidden="true"></span>
+              <span id="termCashierStatusText">Касса: ожидание</span>
+            </span>
+            <span id="termCustomerBadge" class="term-conn-pill" data-state="waiting">
+              <span class="conn-dot" aria-hidden="true"></span>
+              <span id="termCustomerStatusText">Покупатель: ожидание</span>
+            </span>
+          </div>
         </div>
       </header>
 
       <main class="term-body">
+        <div class="shift-strip shift-strip--dark" aria-label="Состояние смены">
+          <span id="termShiftLabel" class="shift-strip-main">Смена 1 · Чек 0 / 6</span>
+          <div class="shift-strip-actions">
+            <button type="button" id="btnTermResetShift" class="shift-reset-btn shift-reset-btn--dark">Сброс на смену 1</button>
+          </div>
+        </div>
+
+        <section id="termRepairView" class="repair-panel repair-panel--dark hidden" aria-label="Починка модулей терминала"></section>
+
         <!-- Standby Mode -->
         <section id="termStandbyView" class="term-payment-card" aria-label="Режим ожидания терминала">
           <div class="term-logo-wrap">
@@ -3218,16 +4972,10 @@
               <span class="term-pair-label">Код сессии для устройств</span>
               <button type="button" id="btnCollapsePair" class="term-collapse-btn">Свернуть</button>
             </div>
+            <div id="termPairBrokenBox" class="broken-module-box broken-module-box--dark hidden"></div>
             <div id="termPairCode" class="term-code mono">KASSA-000000</div>
             <div class="term-pair-actions">
-              <div class="term-pair-links">
-                <button type="button" id="btnCopyPairLink" class="term-btn-secondary">
-                  <span>Ссылка для кассы</span>
-                </button>
-                <button type="button" id="btnCopyCustomerLink" class="term-btn-secondary">
-                  <span>Ссылка для покупателя</span>
-                </button>
-              </div>
+              <p class="term-standby-text" style="margin:0;font-size:13px">Введите этот код на кассе и в приложении покупателя</p>
               <button type="button" id="btnRetryTerminal" class="term-btn-secondary hidden">Повторить подключение</button>
             </div>
           </div>
@@ -3263,10 +5011,14 @@
             <button type="button" class="numpad-key numpad-key--fn" data-digit="back" aria-label="Удалить цифру">⌫</button>
           </div>
 
+          <div id="termLoyaltyBrokenBox" class="broken-module-box broken-module-box--dark hidden"></div>
+          <div id="termLoyaltyContent" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px">
+          <button type="button" id="btnResetKeypadLayout" class="keypad-swap-btn hidden">Сбросить раскладку</button>
           <div class="term-pay-actions">
             <button type="button" id="btnFindLoyaltyCard" class="term-pay-btn" disabled>Найти карту</button>
             <button type="button" id="btnSkipLoyaltyCard" class="term-btn-secondary">Пропустить (без карты)</button>
             <button type="button" id="btnTermCancelLoyalty" class="term-cancel-btn">Отмена</button>
+          </div>
           </div>
         </section>
 
@@ -3292,6 +5044,8 @@
               <path d="M16.37 2a20.16 20.16 0 0 1 0 20" />
             </svg>
           </div>
+          <div id="termPayBrokenBox" class="broken-module-box broken-module-box--dark hidden"></div>
+          <div id="termPayContent" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px">
           <div id="termReceiptNum" class="term-receipt-tag mono">Чек №0001</div>
           <div id="termOrigAmount" class="term-orig-amount tabular hidden">Исходная сумма: 0 ₽</div>
           <div id="termRedeemLine" class="term-discount-line tabular hidden">Списано баллов: −0 ₽</div>
@@ -3307,6 +5061,7 @@
           <div class="term-pay-actions">
             <button type="button" id="btnTermPay" class="term-pay-btn tabular">ОПЛАТИТЬ 0 ₽</button>
             <button type="button" id="btnTermCancel" class="term-cancel-btn">Отмена</button>
+          </div>
           </div>
         </section>
 
@@ -3645,6 +5400,8 @@
           </button>
         </div>
         <div class="modal-body">
+          <div id="historyBrokenBox" class="broken-module-box hidden"></div>
+          <div id="historyInnerContent" style="display:flex;flex-direction:column;gap:14px">
           <div class="shift-summary">
             <div class="stat-tile">
               <span class="stat-label">Выручка за смену</span>
@@ -3673,9 +5430,148 @@
           </div>
 
           <div id="historyList" class="history-list"></div>
+          </div>
         </div>
         <div class="modal-foot">
           <button type="button" id="btnRequestClearShift" class="btn btn-danger-soft btn-block">Очистить смену</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         ANOMALY OVERLAYS (CASHIER & TERMINAL ONLY)
+    =========================================== -->
+    <div id="driverToastOverlay" class="anomaly-toast-box hidden" role="alert">
+      <div class="anomaly-toast-title">Ошибка драйвера чека #404: бумага помята</div>
+      <button type="button" id="btnHitPrinter" class="anomaly-toast-btn">Постучать по корпусу</button>
+    </div>
+
+    <div id="sectorVirusOverlay" class="virus-overlay hidden" role="dialog" aria-modal="true" aria-label="Вирус в секторе памяти">
+      <div class="virus-box">
+        <h2 class="modal-title" style="color:#991b1b">Вирус в секторе памяти</h2>
+        <p style="margin:0;font-size:14px;color:var(--text-secondary)">Удалите 3 заражённых пикселя, чтобы очистить каталог.</p>
+        <div id="virusPixelsRow" class="virus-pixels-row">
+          <button type="button" class="virus-pixel-btn" data-virus-idx="0" aria-label="Удалить заражённый пиксель 1">✕</button>
+          <button type="button" class="virus-pixel-btn" data-virus-idx="1" aria-label="Удалить заражённый пиксель 2">✕</button>
+          <button type="button" class="virus-pixel-btn" data-virus-idx="2" aria-label="Удалить заражённый пиксель 3">✕</button>
+        </div>
+        <div id="virusCounterText" class="mono" style="font-size:13px;font-weight:700;color:#991b1b">Осталось: 3</div>
+      </div>
+    </div>
+
+    <div id="signalDropOverlay" class="signal-drop-overlay hidden" role="alert">
+      <div class="signal-drop-title">ПЕРЕПОДКЛЮЧЕНИЕ...</div>
+      <div style="font-size:14px;color:#94a3b8">Временный сбой радиоканала. Сессия сохранена.</div>
+    </div>
+
+    <!-- ==========================================
+         MODAL: SHIFT CLOSED
+    =========================================== -->
+    <div id="modalShiftClosed" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalShiftClosedTitle">
+      <div id="shiftClosedCard" class="modal-card">
+        <div class="modal-head" style="align-items:flex-start;gap:12px">
+          <div style="min-width:0;flex:1">
+            <h2 id="modalShiftClosedTitle" class="modal-title">Смена 1 завершена</h2>
+            <div class="summary-head-meta">
+              <span class="summary-chip tabular">6 / 6 чеков</span>
+              <span id="closedShiftDuration" class="summary-chip mono">00:00</span>
+            </div>
+          </div>
+          <div id="closedShiftGrade" class="grade-badge grade-badge--S" aria-label="Оценка смены">S</div>
+        </div>
+        <div class="modal-body">
+          <div>
+            <div class="summary-section-title">Финансы</div>
+            <div class="summary-fin-grid">
+              <div class="stat-tile">
+                <span class="stat-label">Выручка</span>
+                <span id="closedShiftRevenue" class="stat-value tabular">0 ₽</span>
+                <span id="closedShiftRevenueDelta" class="summary-subline">Первая смена</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Средний чек</span>
+                <span id="closedShiftAvg" class="stat-value tabular">0 ₽</span>
+                <span class="summary-subline">за 6 чеков</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Продано товаров</span>
+                <span id="closedShiftItems" class="stat-value tabular">0 шт.</span>
+                <span id="closedShiftTopProduct" class="summary-subline">—</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Скидки / баллы</span>
+                <span id="closedShiftDiscounts" class="stat-value tabular">−0 ₽</span>
+                <span id="closedShiftPoints" class="summary-subline tabular">−0 б.</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="summary-section-title">Аномалии и ремонт</div>
+            <div class="summary-anom-row">
+              <div class="stat-tile">
+                <span class="stat-label">Случилось</span>
+                <span id="closedShiftTriggered" class="stat-value tabular">0</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Устранено</span>
+                <span id="closedShiftFixed" class="stat-value tabular">0</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Починено</span>
+                <span id="closedShiftRepaired" class="stat-value tabular">0</span>
+              </div>
+            </div>
+            <div class="summary-progress-wrap">
+              <div class="summary-progress-label">
+                <span>Уровень решения</span>
+                <span id="closedShiftFixPct" class="tabular">100%</span>
+              </div>
+              <div class="summary-progress-track">
+                <div id="closedShiftFixBar" class="summary-progress-fill" style="width:100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="summary-section-title">Состояние модулей перед следующей сменой</div>
+            <div id="closedShiftModulesList" class="summary-modules-list"></div>
+          </div>
+
+          <div id="closedShiftWearWarning" class="summary-wear-warning hidden">
+            <span id="closedShiftWearText">Повреждения перенесутся в смену 2 — починить их можно во вкладке «Починка».</span>
+            <button type="button" id="btnSummaryOpenRepair" class="btn btn-secondary btn-sm">Открыть вкладку «Починка»</button>
+          </div>
+
+          <div>
+            <div class="summary-section-title">Прогноз смены</div>
+            <div class="summary-forecast-box">
+              <strong id="closedShiftNextTitle">Смена 2 · Средняя</strong>
+              <span id="closedShiftNextMeta" class="tabular">Шанс 50% · Урон −35%</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="btnStartNextShift" class="btn btn-primary btn-block summary-btn-lg">Начать смену 2</button>
+          <button type="button" id="btnSummaryResetShift" class="summary-btn-quiet">Сброс на смену 1</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL: RESET TO SHIFT 1 CONFIRM
+    =========================================== -->
+    <div id="modalResetShiftConfirm" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalResetShiftTitle">
+      <div id="resetShiftCard" class="modal-card">
+        <div class="modal-head">
+          <h2 id="modalResetShiftTitle" class="modal-title">Сброс на смену 1</h2>
+        </div>
+        <div class="modal-body">
+          <p style="margin:0;font-size:14px;line-height:1.5">Начать заново со смены 1? Счётчик чеков смены обнулится, активные аномалии снимутся, а все модули восстановятся до 100%. История чеков и баллы покупателя сохранятся.</p>
+        </div>
+        <div class="modal-foot" style="display:flex;gap:10px">
+          <button type="button" id="btnCancelResetShift" class="btn btn-secondary btn-block">Отмена</button>
+          <button type="button" id="btnConfirmResetShift" class="btn btn-danger-soft btn-block">Сбросить</button>
         </div>
       </div>
     </div>
@@ -3732,6 +5628,436 @@
         const STORAGE_KEY_SEQ = 'kassa_pos_seq_v1';
         const STORAGE_KEY_TERM_CODE = 'kassa_pos_terminal_code_v1';
         const STORAGE_KEY_CUSTOMER = 'kassa_pos_customer_v1';
+        const STORAGE_KEY_SHIFT = 'kassa_pos_shift_v1';
+        const STORAGE_KEY_SHIFT_HISTORY = 'kassa_pos_shift_history_v1';
+
+        const SHIFT_MODULES = [
+          { id: 'catalog', name: 'Каталог товаров', desc: 'Витрина 25 товаров и поиск', scope: 'cashier', ownerRole: 'cashier', serviceName: 'catalog-grid.service' },
+          { id: 'cart', name: 'Корзина и чек', desc: 'Добавление, удаление, скидки, отправка на оплату', scope: 'cashier', ownerRole: 'cashier', serviceName: 'cart-ledger.service' },
+          { id: 'history', name: 'История смены', desc: 'Список проведённых чеков и выручка', scope: 'cashier', ownerRole: 'cashier', serviceName: 'shift-archive.service' },
+          { id: 'terminal_pay', name: 'Экран оплаты терминала', desc: 'Приём команды START_PAYMENT и кнопка оплаты', scope: 'terminal', ownerRole: 'terminal', serviceName: 'terminal-pay.service' },
+          { id: 'terminal_loyalty', name: 'Ввод бонусной карты', desc: 'Клавиатура 4-значного кода 1000–9999 на терминале', scope: 'terminal', ownerRole: 'terminal', serviceName: 'loyalty-pad.service' },
+          { id: 'connection', name: 'Модуль связи', desc: 'Синхронизация между кассой и терминалом', scope: 'both', ownerRole: 'terminal', serviceName: 'peer-uplink.service' }
+        ];
+
+        const MODULE_REPAIR_GAMES = {
+          catalog: [
+            { id: 'cat_fuses', mechanic: 'fuses', title: 'Предохранители витрины', hint: 'Повторите последовательность импульсов питания блоков ценников.', itemLabel: 'Блок' },
+            { id: 'cat_freq', mechanic: 'frequency', title: 'Калибровка сканера', hint: 'Удержите частоту считывателя штрихкодов в зелёной зоне.', unit: 'Гц' },
+            { id: 'cat_bus', mechanic: 'bus', title: 'Шина ценников', hint: 'Подключите линии каталога строго по порядку: 1 → 4.', itemLabel: 'Линия' }
+          ],
+          cart: [
+            { id: 'cart_fuses', mechanic: 'fuses', title: 'Регистр корзины', hint: 'Повторите серию сброса ячеек расчёта текущего чека.', itemLabel: 'Ячейка' },
+            { id: 'cart_freq', mechanic: 'frequency', title: 'Синхронизация скидок', hint: 'Выровняйте несущую модуля расчёта скидок.', unit: 'Гц' },
+            { id: 'cart_bus', mechanic: 'bus', title: 'Магистраль чека', hint: 'Восстановите каналы строк чека строго по порядку: 1 → 4.', itemLabel: 'Канал' }
+          ],
+          history: [
+            { id: 'hist_fuses', mechanic: 'fuses', title: 'Сектора архива', hint: 'Повторите код опроса блоков журнала смены.', itemLabel: 'Сектор' },
+            { id: 'hist_freq', mechanic: 'frequency', title: 'Таймер журнала', hint: 'Поймайте синхросигнал хранения чеков в зелёной зоне.', unit: 'Гц' },
+            { id: 'hist_bus', mechanic: 'bus', title: 'Индекс смен', hint: 'Соберите ветви индекса истории строго по порядку: 1 → 4.', itemLabel: 'Ветвь' }
+          ],
+          terminal_pay: [
+            { id: 'tpay_fuses', mechanic: 'fuses', title: 'Контур оплаты', hint: 'Повторите импульс запуска платёжного узла терминала.', itemLabel: 'Реле' },
+            { id: 'tpay_freq', mechanic: 'frequency', title: 'Частота NFC-антенны', hint: 'Зафиксируйте волну бесконтактного считывателя карт.', unit: 'кГц' },
+            { id: 'tpay_bus', mechanic: 'bus', title: 'Шина эквайринга', hint: 'Подключите контакты авторизации строго по порядку: 1 → 4.', itemLabel: 'Контакт' }
+          ],
+          terminal_loyalty: [
+            { id: 'tloy_fuses', mechanic: 'fuses', title: 'Матрица кнопок', hint: 'Повторите серию сигналов цифровой клавиатуры карты.', itemLabel: 'Регистр' },
+            { id: 'tloy_freq', mechanic: 'frequency', title: 'Опрос ридера карт', hint: 'Настройте частоту декодера 4-значного кода.', unit: 'Гц' },
+            { id: 'tloy_bus', mechanic: 'bus', title: 'Шина кодов 1000–9999', hint: 'Соберите линии ввода бонусной карты по порядку: 1 → 4.', itemLabel: 'Шина' }
+          ],
+          connection: [
+            { id: 'conn_fuses', mechanic: 'fuses', title: 'Реле радиоканала', hint: 'Повторите импульсы согласования пиров кассы и терминала.', itemLabel: 'Узел' },
+            { id: 'conn_freq', mechanic: 'frequency', title: 'Несущая WebRTC', hint: 'Зафиксируйте частоту сессии KASSA-XXXXXX в зелёной зоне.', unit: 'МГц' },
+            { id: 'conn_bus', mechanic: 'bus', title: 'Тракт синхронизации', hint: 'Восстановите пакетные линии связи по порядку: 1 → 4.', itemLabel: 'Порт' }
+          ]
+        };
+
+        function getModuleById(moduleId) {
+          return SHIFT_MODULES.find(function (m) { return m.id === moduleId; }) || null;
+        }
+
+        function countTotalRepairGames() {
+          return Object.keys(MODULE_REPAIR_GAMES).reduce(function (acc, k) {
+            return acc + (Array.isArray(MODULE_REPAIR_GAMES[k]) ? MODULE_REPAIR_GAMES[k].length : 0);
+          }, 0);
+        }
+
+        function canAcceptModuleRepair(moduleId, repairedByRole) {
+          const mod = getModuleById(moduleId);
+          if (!mod) return false;
+          return mod.ownerRole === repairedByRole;
+        }
+
+        function buildRemoteRepairPayload(moduleId, requestedByRole) {
+          const mod = getModuleById(moduleId);
+          if (!mod) return null;
+          return {
+            moduleId: mod.id,
+            targetRole: mod.ownerRole,
+            requestedByRole: requestedByRole
+          };
+        }
+
+        function getRepairDiagCommands(moduleId) {
+          if (moduleId === 'terminal_loyalty') {
+            return [
+              { text: 'sudo systemctl stop kassa-loyalty-pad.service', kind: 'cmd' },
+              { text: 'dmesg | grep -i "keypad-bus fault"', kind: 'cmd' },
+              { text: 'fsck.ext4 -f /dev/loyalty_matrix0', kind: 'cmd' },
+              { text: 'modprobe -r card_input && modprobe card_input', kind: 'cmd' },
+              { text: '[WARN] обнаружена рассинхронизация регистров (0%)', kind: 'warn' }
+            ];
+          }
+          const mod = getModuleById(moduleId);
+          const svc = mod ? mod.serviceName : (moduleId + '.service');
+          const dev = moduleId.replace(/[^a-z0-9]/g, '_');
+          const faultMap = {
+            catalog: 'price-cache drift',
+            cart: 'ledger-sum mismatch',
+            history: 'journal-crc error',
+            terminal_pay: 'nfc-coil desync',
+            connection: 'peer-uplink timeout'
+          };
+          const warnMap = {
+            catalog: '[WARN] повреждён индекс витрины (0%)',
+            cart: '[WARN] сбой буфера корзины и скидок (0%)',
+            history: '[WARN] нарушена целостность архива смен (0%)',
+            terminal_pay: '[WARN] отказ модуля подтверждения оплаты (0%)',
+            connection: '[WARN] нестабильный канал синхронизации (0%)'
+          };
+          return [
+            { text: 'sudo systemctl stop kassa-' + svc, kind: 'cmd' },
+            { text: 'dmesg | grep -i "' + (faultMap[moduleId] || 'module fault') + '"', kind: 'cmd' },
+            { text: 'fsck.ext4 -f /dev/' + dev + '0', kind: 'cmd' },
+            { text: 'modprobe -r kassa_' + dev + ' && modprobe kassa_' + dev, kind: 'cmd' },
+            { text: warnMap[moduleId] || '[WARN] требуется ручное восстановление (0%)', kind: 'warn' }
+          ];
+        }
+
+        function getRepairRestoreCommands(moduleId) {
+          return [
+            { pct: 25, text: 'apply-patch --module=' + moduleId + ' --verify-crc' },
+            { pct: 50, text: 'mount -o remount,rw /srv/kassa/' + moduleId },
+            { pct: 75, text: 'sudo systemctl restart kassa-' + moduleId + '.service' },
+            { pct: 100, text: 'healthcheck --module=' + moduleId + ' ... OK (100%)' }
+          ];
+        }
+
+        const ANOMALY_CATALOG = [
+          { type: 'driver_toast', level: 1, roles: ['cashier', 'terminal'], moduleId: 'cart' },
+          { type: 'header_glitch', level: 1, roles: ['cashier', 'terminal'], moduleId: 'catalog' },
+          { type: 'price_scramble', level: 2, roles: ['cashier'], moduleId: 'catalog' },
+          { type: 'keypad_swap', level: 2, roles: ['terminal'], moduleId: 'terminal_loyalty' },
+          { type: 'sector_virus', level: 3, roles: ['cashier'], moduleId: 'catalog' },
+          { type: 'phantom_item', level: 3, roles: ['cashier'], moduleId: 'cart' },
+          { type: 'signal_drop', level: 4, roles: ['terminal'], moduleId: 'connection' }
+        ];
+
+        function getShiftDifficulty(shiftNumber) {
+          const s = Math.max(1, Math.floor(Number(shiftNumber) || 1));
+          if (s === 1) return { shift: 1, chance: 0.25, damage: 25, maxLevel: 1, maxPerReceipt: 1, fuseSteps: 3, label: 'Низкая' };
+          if (s === 2) return { shift: 2, chance: 0.50, damage: 35, maxLevel: 2, maxPerReceipt: 1, fuseSteps: 4, label: 'Средняя' };
+          if (s === 3) return { shift: 3, chance: 0.75, damage: 50, maxLevel: 3, maxPerReceipt: 1, fuseSteps: 4, label: 'Высокая' };
+          return { shift: s, chance: 0.95, damage: 60, maxLevel: 4, maxPerReceipt: 2, fuseSteps: 5, label: 'Критическая' };
+        }
+
+        function createDefaultModulesStatus() {
+          const map = {};
+          SHIFT_MODULES.forEach(function (m) {
+            map[m.id] = { id: m.id, name: m.name, desc: m.desc, scope: m.scope, ownerRole: m.ownerRole, serviceName: m.serviceName, integrity: 100 };
+          });
+          return map;
+        }
+
+        function cloneModulesStatus(modulesStatus) {
+          const map = {};
+          SHIFT_MODULES.forEach(function (m) {
+            const src = modulesStatus && modulesStatus[m.id] ? modulesStatus[m.id] : null;
+            const integrity = src && Number.isFinite(Number(src.integrity))
+              ? Math.max(0, Math.min(100, Math.round(Number(src.integrity))))
+              : 100;
+            map[m.id] = { id: m.id, name: m.name, desc: m.desc, scope: m.scope, integrity: integrity };
+          });
+          return map;
+        }
+
+        function createDefaultShiftStats(startedAt) {
+          return {
+            revenue: 0,
+            grossRevenue: 0,
+            discountsTotal: 0,
+            pointsRedeemedTotal: 0,
+            itemsSold: 0,
+            productCounts: {},
+            anomaliesTriggered: 0,
+            anomaliesFixed: 0,
+            modulesRepaired: 0,
+            startedAt: typeof startedAt === 'number' && Number.isFinite(startedAt) ? startedAt : Date.now(),
+            endedAt: null
+          };
+        }
+
+        function normalizeShiftStats(raw) {
+          const d = createDefaultShiftStats();
+          if (!raw || typeof raw !== 'object') return d;
+          const counts = {};
+          if (raw.productCounts && typeof raw.productCounts === 'object') {
+            Object.keys(raw.productCounts).forEach(function (name) {
+              const q = Math.max(0, Math.round(Number(raw.productCounts[name]) || 0));
+              if (q > 0) counts[name] = q;
+            });
+          }
+          return {
+            revenue: Math.max(0, Math.round(Number(raw.revenue) || 0)),
+            grossRevenue: Math.max(0, Math.round(Number(raw.grossRevenue) || 0)),
+            discountsTotal: Math.max(0, Math.round(Number(raw.discountsTotal) || 0)),
+            pointsRedeemedTotal: Math.max(0, Math.round(Number(raw.pointsRedeemedTotal) || 0)),
+            itemsSold: Math.max(0, Math.round(Number(raw.itemsSold) || 0)),
+            productCounts: counts,
+            anomaliesTriggered: Math.max(0, Math.floor(Number(raw.anomaliesTriggered) || 0)),
+            anomaliesFixed: Math.max(0, Math.floor(Number(raw.anomaliesFixed) || 0)),
+            modulesRepaired: Math.max(0, Math.floor(Number(raw.modulesRepaired) || 0)),
+            startedAt: Number.isFinite(Number(raw.startedAt)) && Number(raw.startedAt) > 0 ? Number(raw.startedAt) : d.startedAt,
+            endedAt: Number.isFinite(Number(raw.endedAt)) && Number(raw.endedAt) > 0 ? Number(raw.endedAt) : null
+          };
+        }
+
+        function getTopProduct(productCounts) {
+          if (!productCounts || typeof productCounts !== 'object') return null;
+          let bestName = '';
+          let bestQty = 0;
+          Object.keys(productCounts).forEach(function (name) {
+            const q = Math.max(0, Math.round(Number(productCounts[name]) || 0));
+            if (q > bestQty) {
+              bestQty = q;
+              bestName = name;
+            }
+          });
+          return bestQty > 0 ? { name: bestName, qty: bestQty } : null;
+        }
+
+        function calculateShiftGrade(triggered, fixed, brokenCount) {
+          const trig = Math.max(0, Math.floor(Number(triggered) || 0));
+          const fix = Math.max(0, Math.floor(Number(fixed) || 0));
+          const brk = Math.max(0, Math.floor(Number(brokenCount) || 0));
+          if (brk === 0 && trig === 0) return 'S';
+          const ratio = trig > 0 ? fix / trig : 1;
+          if (brk === 0 && ratio >= 0.9) return 'S';
+          if ((brk === 0 && ratio >= 0.6) || (brk === 1 && ratio >= 0.9)) return 'A';
+          if ((brk <= 1 && ratio >= 0.35) || brk === 0) return 'B';
+          return 'C';
+        }
+
+        function formatShiftDuration(startedAt, endedAt) {
+          const start = Number(startedAt) || 0;
+          const end = Number(endedAt) || start;
+          const totalSec = Math.max(0, Math.floor((end - start) / 1000));
+          const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
+          const ss = String(totalSec % 60).padStart(2, '0');
+          return mm + ':' + ss;
+        }
+
+        function accumulateReceiptStats(stats, receiptData) {
+          const base = normalizeShiftStats(stats);
+          const isObj = receiptData && typeof receiptData === 'object';
+          const total = Math.max(0, Math.round(Number(isObj ? receiptData.total : receiptData) || 0));
+          const discountAmount = isObj ? Math.max(0, Math.round(Number(receiptData.discountAmount) || 0)) : 0;
+          const redeemPoints = isObj ? Math.max(0, Math.round(Number(receiptData.redeemPoints) || 0)) : 0;
+          const grossRaw = isObj && receiptData.gross !== undefined ? Number(receiptData.gross) : total + discountAmount + redeemPoints;
+          const gross = Math.max(total, Math.round(grossRaw || 0));
+          base.revenue += total;
+          base.grossRevenue += gross;
+          base.discountsTotal += discountAmount;
+          base.pointsRedeemedTotal += redeemPoints;
+
+          if (isObj && Array.isArray(receiptData.items)) {
+            receiptData.items.forEach(function (it) {
+              if (!it || it.isPhantom) return;
+              const qty = Math.max(0, Math.round(Number(it.qty) || 0));
+              if (qty <= 0) return;
+              base.itemsSold += qty;
+              const name = String(it.name || '').trim();
+              if (name) base.productCounts[name] = (base.productCounts[name] || 0) + qty;
+            });
+          }
+          return base;
+        }
+
+        function buildShiftArchiveEntry(shiftObj) {
+          const sh = shiftObj || createDefaultShiftState();
+          const stats = normalizeShiftStats(sh.currentShiftStats);
+          const revenue = stats.revenue > 0 ? stats.revenue : Math.max(0, Math.round(Number(sh.shiftRevenue) || 0));
+          const brokenCount = countBrokenModules(sh.modulesStatus);
+          const grade = calculateShiftGrade(stats.anomaliesTriggered, stats.anomaliesFixed || sh.anomaliesFixed, brokenCount);
+          const top = getTopProduct(stats.productCounts);
+          const endedAt = stats.endedAt || Date.now();
+          return {
+            shiftNumber: Math.max(1, Math.floor(Number(sh.shiftNumber) || 1)),
+            revenue: revenue,
+            avgReceipt: Math.round(revenue / 6),
+            itemsSold: stats.itemsSold,
+            topProduct: top,
+            discountsTotal: stats.discountsTotal,
+            pointsRedeemedTotal: stats.pointsRedeemedTotal,
+            anomaliesTriggered: stats.anomaliesTriggered,
+            anomaliesFixed: Math.max(stats.anomaliesFixed, Math.floor(Number(sh.anomaliesFixed) || 0)),
+            modulesRepaired: stats.modulesRepaired,
+            brokenCount: brokenCount,
+            grade: grade,
+            duration: formatShiftDuration(stats.startedAt, endedAt),
+            endedAt: endedAt
+          };
+        }
+
+        function archiveShiftSummary(history, shiftObj) {
+          const list = Array.isArray(history) ? history.slice() : [];
+          const entry = buildShiftArchiveEntry(shiftObj);
+          const exists = list.some(function (h) {
+            return h && h.shiftNumber === entry.shiftNumber && Math.abs((Number(h.endedAt) || 0) - entry.endedAt) < 1000;
+          });
+          if (!exists) list.unshift(entry);
+          return list.slice(0, 20);
+        }
+
+        function buildNextShiftState(prevShift, startedAt) {
+          const prev = prevShift || createDefaultShiftState();
+          return {
+            shiftNumber: Math.max(1, Math.floor(Number(prev.shiftNumber) || 1)) + 1,
+            receiptsInShift: 0,
+            shiftRevenue: 0,
+            anomaliesFixed: 0,
+            shiftMinAnomalyTriggered: false,
+            activeAnomaly: null,
+            // Preserve all 6 module integrity values & statuses across shifts!
+            modulesStatus: cloneModulesStatus(prev.modulesStatus),
+            currentShiftStats: createDefaultShiftStats(startedAt)
+          };
+        }
+
+        function loadShiftHistory() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY_SHIFT_HISTORY);
+            if (!raw) return [];
+            const arr = JSON.parse(raw);
+            return Array.isArray(arr) ? arr.slice(0, 20) : [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function saveShiftHistory(list) {
+          try {
+            localStorage.setItem(STORAGE_KEY_SHIFT_HISTORY, JSON.stringify((list || []).slice(0, 20)));
+          } catch (e) {}
+        }
+
+        function createDefaultShiftState() {
+          return {
+            shiftNumber: 1,
+            receiptsInShift: 0,
+            shiftRevenue: 0,
+            anomaliesFixed: 0,
+            shiftMinAnomalyTriggered: false,
+            activeAnomaly: null,
+            modulesStatus: createDefaultModulesStatus(),
+            currentShiftStats: createDefaultShiftStats()
+          };
+        }
+
+        function getModuleStatusInfo(integrity) {
+          const val = Math.max(0, Math.min(100, Math.round(Number(integrity) || 0)));
+          if (val >= 100) return { label: 'Исправен', cls: 'ok', integrity: 100 };
+          if (val > 0) return { label: 'Сбоит', cls: 'warn', integrity: val };
+          return { label: 'Сломан', cls: 'broken', integrity: 0 };
+        }
+
+        function countBrokenModules(modulesStatus) {
+          if (!modulesStatus) return 0;
+          let count = 0;
+          SHIFT_MODULES.forEach(function (m) {
+            const mod = modulesStatus[m.id];
+            if (mod && Number(mod.integrity) <= 0) count += 1;
+          });
+          return count;
+        }
+
+        function pickAnomalyForShift(shiftNumber, rng) {
+          const rand = typeof rng === 'function' ? rng : Math.random;
+          const diff = getShiftDifficulty(shiftNumber);
+          const pool = ANOMALY_CATALOG.filter(function (a) { return a.level <= diff.maxLevel; });
+          const picked = pool[Math.floor(rand() * pool.length)] || ANOMALY_CATALOG[0];
+          const targetRole = picked.roles[Math.floor(rand() * picked.roles.length)];
+          let targetModuleId = picked.moduleId;
+          if (picked.type === 'driver_toast' && targetRole === 'terminal') targetModuleId = 'terminal_pay';
+          if (picked.type === 'header_glitch' && targetRole === 'terminal') targetModuleId = 'terminal_pay';
+          const meta = {};
+          if (picked.type === 'price_scramble') {
+            const p = PRODUCTS[Math.floor(rand() * PRODUCTS.length)];
+            meta.productId = p.id;
+            meta.fakeText = rand() < 0.5 ? '??? ₽' : formatRub(p.price * 10);
+          } else if (picked.type === 'keypad_swap') {
+            const d1 = Math.floor(rand() * 10);
+            let d2 = Math.floor(rand() * 10);
+            if (d2 === d1) d2 = (d1 + 3) % 10;
+            meta.swapA = String(d1);
+            meta.swapB = String(d2);
+          } else if (picked.type === 'phantom_item') {
+            const isBag = rand() < 0.5;
+            meta.phantomId = -Math.floor(1000 + rand() * 8999);
+            meta.name = isBag ? 'Битый пакет' : 'Шум сканера';
+            meta.price = isBag ? 0 : 13;
+          } else if (picked.type === 'sector_virus') {
+            meta.remaining = 3;
+          }
+          return {
+            id: createMsgId(),
+            type: picked.type,
+            targetRole: targetRole,
+            targetModuleId: targetModuleId,
+            startedAt: Date.now(),
+            meta: meta
+          };
+        }
+
+        function applyModuleDamage(modulesStatus, moduleId, damage) {
+          const next = cloneModulesStatus(modulesStatus);
+          if (next[moduleId]) {
+            next[moduleId].integrity = Math.max(0, Math.min(100, Math.round(Number(next[moduleId].integrity) - damage)));
+          }
+          return next;
+        }
+
+        function loadShiftState() {
+          const fallback = createDefaultShiftState();
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY_SHIFT);
+            if (!raw) return fallback;
+            const p = JSON.parse(raw);
+            const mods = cloneModulesStatus(p.modulesStatus);
+            const rev = Math.max(0, Math.round(Number(p.shiftRevenue) || 0));
+            const stats = normalizeShiftStats(p.currentShiftStats);
+            if (stats.revenue === 0 && rev > 0) stats.revenue = rev;
+            return {
+              shiftNumber: Math.max(1, Math.floor(Number(p.shiftNumber) || 1)),
+              receiptsInShift: Math.max(0, Math.min(6, Math.floor(Number(p.receiptsInShift) || 0))),
+              shiftRevenue: rev,
+              anomaliesFixed: Math.max(0, Math.floor(Number(p.anomaliesFixed) || 0)),
+              shiftMinAnomalyTriggered: Boolean(p.shiftMinAnomalyTriggered),
+              activeAnomaly: p.activeAnomaly && typeof p.activeAnomaly === 'object' ? p.activeAnomaly : null,
+              modulesStatus: mods,
+              currentShiftStats: stats
+            };
+          } catch (e) {
+            return fallback;
+          }
+        }
+
+        function saveShiftState(shiftObj) {
+          try {
+            localStorage.setItem(STORAGE_KEY_SHIFT, JSON.stringify(shiftObj));
+          } catch (e) {}
+        }
         const BROADCAST_CHANNEL_NAME = 'kassa_pos_pair_bus_v1';
 
         const LOYALTY_TIERS = [
@@ -3804,6 +6130,7 @@
           let subtotal = 0;
 
           for (const item of items) {
+            if (item && item.isPhantom) continue;
             const qty = Math.max(0, Math.floor(Number(item.qty) || 0));
             const price = Math.max(0, Number(item.price) || 0);
             if (qty <= 0) continue;
@@ -4101,6 +6428,81 @@
           playTone(240, 0.12, 0.18, 'sine', 0.12);
         }
 
+        function playCleanSound() {
+          playTone(680, 0, 0.08, 'sine', 0.14);
+          playTone(1020, 0.07, 0.14, 'sine', 0.15);
+        }
+
+        function playStepSound(stepIdx) {
+          const freqs = [392, 493.88, 587.33, 783.99, 880];
+          playTone(freqs[stepIdx % freqs.length], 0, 0.12, 'triangle', 0.15);
+        }
+
+        function playStaticCrackleSound(durationSec) {
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          try {
+            const dur = durationSec || 0.35;
+            const sampleRate = ctx.sampleRate || 44100;
+            const frameCount = Math.floor(sampleRate * dur);
+            const buffer = ctx.createBuffer(1, frameCount, sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < frameCount; i++) {
+              data[i] = (Math.random() * 2 - 1) * (Math.random() < 0.25 ? 0.55 : 0.18);
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = buffer;
+            const gain = ctx.createGain();
+            gain.gain.value = 0.09;
+            src.connect(gain);
+            gain.connect(ctx.destination);
+            src.start();
+          } catch (e) {}
+        }
+
+        function playModuleHitSound() {
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          try {
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(165, now);
+            osc.frequency.exponentialRampToValueAtTime(68, now + 0.085);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.092);
+          } catch (e) {}
+        }
+
+        function playConsoleTickSound() {
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          try {
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(1180 + Math.floor(Math.random() * 160), now);
+            gain.gain.setValueAtTime(0.025, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.024);
+          } catch (e) {}
+        }
+
+        function playConsoleSuccessSound() {
+          playTone(523.25, 0, 0.08, 'triangle', 0.12);
+          playTone(783.99, 0.07, 0.11, 'triangle', 0.13);
+          playTone(1046.5, 0.15, 0.18, 'sine', 0.14);
+        }
+
         /* ==========================================
            HELPERS
         =========================================== */
@@ -4251,8 +6653,36 @@
           custPendingReq: null,
           custRedeemEnabled: false,
           custRedeemAmount: 0,
-          custExpandedReceipts: new Set()
+          custExpandedReceipts: new Set(),
+
+          // Night Shifts, Anomalies & Repair state (Cashier & Terminal only)
+          shift: loadShiftState(),
+          shiftHistory: loadShiftHistory(),
+          cashierTab: 'pos', // 'pos' | 'repair'
+          termTab: 'pos', // 'pos' | 'repair'
+          handledAnomalyIds: new Set(),
+          scrambledProductId: null,
+          scrambledFakeText: '',
+          activeVirusAnomalyId: '',
+          activeVirusCleared: [false, false, false],
+          driverToastAnomalyId: '',
+          driverToastModuleId: '',
+          driverToastRole: '',
+          keypadSwap: null, // { swapA, swapB, anomalyId }
+          repairGame: null, // { role, moduleId, stage, gameSpec, ... }
+          pendingRemoteRepairs: {} // moduleId -> { targetRole, startedAt }
         };
+
+        let driverToastTimer = null;
+        let headerGlitchTimer = null;
+        let signalDropTimer = null;
+        let fusePlaybackTimer = null;
+        let freqJitterTimer = null;
+        let diagStepTimer = null;
+        let restoreStepTimer = null;
+        let restoreCloseTimer = null;
+        let wearTwitchTimer = null;
+        let connFlickerRestoreTimer = null;
 
         let peer = null;
         let peerConn = null; // client mode (cashier/customer)
@@ -4359,6 +6789,7 @@
 
             if (packet.type === 'HELLO') {
               sendPacket('HELLO_ACK', {}, sender);
+              if (sender === 'cashier') broadcastShiftState('cashier');
               return;
             }
             if (packet.type === 'PING') {
@@ -4370,6 +6801,12 @@
             if (sender === 'cashier') {
               if (packet.type === 'START_PAYMENT') onTerminalReceivePayment(packet.payload);
               else if (packet.type === 'CANCEL_PAYMENT') onTerminalReceiveCancel(packet.payload);
+              else if (packet.type === 'ANOMALY_FIXED') onTerminalReceiveAnomalyFixed(packet.payload);
+              else if (packet.type === 'MODULE_REPAIRED') onTerminalReceiveModuleRepaired(packet.payload);
+              else if (packet.type === 'REMOTE_REPAIR_START') onReceiveRemoteRepairStart(packet.payload);
+              else if (packet.type === 'START_NEXT_SHIFT') onTerminalStartNextShift();
+              else if (packet.type === 'RESET_TO_SHIFT_1') onTerminalResetToShift1();
+              else if (packet.type === 'CASH_RECEIPT_COMPLETED') onTerminalRecordReceipt(packet.payload || {});
             } else if (sender === 'customer') {
               if (packet.type === 'LOYALTY_DECISION') onTerminalReceiveLoyaltyDecision(packet.payload);
               else if (packet.type === 'LOYALTY_NOT_FOUND') onTerminalReceiveLoyaltyNotFound(packet.payload);
@@ -4400,6 +6837,8 @@
           if (state.role === 'cashier') {
             if (packet.type === 'PAYMENT_SUCCESS') onCashierReceivePaymentSuccess(packet.payload);
             else if (packet.type === 'PAYMENT_CANCELLED') onCashierReceivePaymentCancelled(packet.payload);
+            else if (packet.type === 'SHIFT_STATE_SYNC') onCashierReceiveShiftSync(packet.payload);
+            else if (packet.type === 'REMOTE_REPAIR_START') onReceiveRemoteRepairStart(packet.payload);
           } else if (state.role === 'customer') {
             if (packet.type === 'LOYALTY_REQUEST') onCustomerReceiveLoyaltyRequest(packet.payload);
             else if (packet.type === 'PAYMENT_SUCCESS') onCustomerReceivePaymentSuccess(packet.payload);
@@ -4749,17 +7188,8 @@
         /* ==========================================
            ROLE SWITCHING & NAVIGATION
         =========================================== */
-        function updateUrlParams(role, pair) {
-          try {
-            const url = new URL(window.location.href);
-            url.search = '';
-            url.hash = '';
-            if (role === 'cashier' || role === 'terminal' || role === 'customer') {
-              url.searchParams.set('role', role);
-              if (pair) url.searchParams.set('pair', pair);
-            }
-            window.history.replaceState({}, '', url.toString());
-          } catch (e) {}
+        function updateUrlParams() {
+          // Intentionally disabled: pairing uses session code KASSA-XXXXXX only (no ?role=&pair= URL params).
         }
 
         function setScreen(role) {
@@ -4779,6 +7209,12 @@
             stopClock();
             clearTerminalTimers();
           }
+          if (role === 'customer' || role === 'select') {
+            clearTransientAnomalies();
+            stopRepairGameTimers();
+            state.repairGame = null;
+            removeLinuxConsoleOverlay();
+          }
           if (role === 'select') {
             stopHeartbeat();
             destroyPeer();
@@ -4786,36 +7222,28 @@
             state.cartSheetOpen = false;
             el('cartPanel').classList.remove('open');
             el('cartBackdrop').classList.remove('open');
-            updateUrlParams(null, null);
           }
         }
 
-        function openCashier(pairFromUrl) {
+        function openCashier() {
+          state.cashierTab = 'pos';
           setScreen('cashier');
           renderCategories();
           renderProducts();
           renderCart();
           renderHistoryCount();
           updateCheckoutButtons();
-
-          const normalized = normalizePairCode(pairFromUrl);
-          if (normalized) {
-            el('pairCodeInput').value = normalized;
-            updateUrlParams('cashier', normalized);
-            connectCashierToCode(normalized, true);
-          } else {
-            updateUrlParams('cashier', state.pairCode || null);
-            renderConnectionIndicators();
-            if (state.pairCode) connectCashierToCode(state.pairCode, true);
-          }
+          renderShiftAndRepairUI();
+          renderConnectionIndicators();
+          if (state.pairCode) connectCashierToCode(state.pairCode, true);
         }
 
-        function openTerminal(pairFromUrl) {
+        function openTerminal() {
+          state.termTab = 'pos';
+          state.shift = loadShiftState();
           setScreen('terminal');
-          let code = normalizePairCode(pairFromUrl);
-          if (!code) {
-            try { code = normalizePairCode(sessionStorage.getItem(STORAGE_KEY_TERM_CODE)); } catch (e) {}
-          }
+          let code = '';
+          try { code = normalizePairCode(sessionStorage.getItem(STORAGE_KEY_TERM_CODE)); } catch (e) {}
           if (!code) code = generatePairCode();
           try { sessionStorage.setItem(STORAGE_KEY_TERM_CODE, code); } catch (e) {}
 
@@ -4829,28 +7257,19 @@
           state.termRedeemPoints = 0;
           el('termPairCode').textContent = code;
           el('termChipCode').textContent = code;
-          updateUrlParams('terminal', null);
 
           startClock();
           renderTerminal();
+          renderShiftAndRepairUI();
           startTerminalConnection();
         }
 
-        function openCustomer(pairFromUrl) {
+        function openCustomer() {
           setScreen('customer');
           state.custTab = 'card';
           renderCustomerApp();
-
-          const normalized = normalizePairCode(pairFromUrl);
-          if (normalized) {
-            el('custPairInput').value = normalized;
-            updateUrlParams('customer', normalized);
-            connectClientToTerminal('customer', normalized, true);
-          } else {
-            updateUrlParams('customer', state.pairCode || null);
-            renderConnectionIndicators();
-            if (state.pairCode) connectClientToTerminal('customer', state.pairCode, true);
-          }
+          renderConnectionIndicators();
+          if (state.pairCode) connectClientToTerminal('customer', state.pairCode, true);
         }
 
         /* ==========================================
@@ -4912,9 +7331,13 @@
           grid.innerHTML = filtered
             .map(function (p) {
               const qty = getCartQty(p.id);
+              const isScrambled = state.scrambledProductId === p.id;
+              const priceText = isScrambled ? state.scrambledFakeText : formatRub(p.price);
               return (
+                '<div class="product-card-wrap">' +
                 '<button type="button" class="product-card' +
                 (qty > 0 ? ' in-cart' : '') +
+                (isScrambled ? ' is-scrambled' : '') +
                 '" data-product-id="' +
                 p.id +
                 '" aria-label="Добавить ' +
@@ -4938,11 +7361,13 @@
                 '</div>' +
                 '<div class="product-bottom">' +
                 '<span class="product-price tabular">' +
-                formatRub(p.price) +
+                escapeHtml(priceText) +
                 '</span>' +
                 '<span class="product-add-hint" aria-hidden="true">+</span>' +
                 '</div>' +
-                '</button>'
+                '</button>' +
+                (isScrambled ? '<button type="button" class="price-fix-btn" data-fix-price="' + p.id + '">Сверить ценник</button>' : '') +
+                '</div>'
               );
             })
             .join('');
@@ -4951,6 +7376,20 @@
             card.addEventListener('click', function () {
               const id = Number(card.dataset.productId);
               addToCart(id);
+            });
+          });
+          grid.querySelectorAll('button[data-fix-price]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              const anomalyId = state.shift.activeAnomaly && state.shift.activeAnomaly.type === 'price_scramble'
+                ? state.shift.activeAnomaly.id
+                : state.lastPriceAnomalyId || createMsgId();
+              state.scrambledProductId = null;
+              state.scrambledFakeText = '';
+              playCleanSound();
+              renderProducts();
+              reportAnomalyFixed(anomalyId, 'catalog', 0);
+              showToast('Ценник сверен с базой!');
             });
           });
         }
@@ -4996,9 +7435,15 @@
 
         function removeCartItem(productId) {
           if (state.pendingPayment) return;
+          const target = state.cart.find(function (i) { return i.id === productId; });
           state.cart = state.cart.filter(function (i) {
             return i.id !== productId;
           });
+          if (target && target.isPhantom) {
+            playCleanSound();
+            reportAnomalyFixed(target.anomalyId || createMsgId(), 'cart', 0);
+            showToast('Фантомная позиция удалена!');
+          }
           renderProducts();
           renderCart();
         }
@@ -5029,20 +7474,21 @@
             empty.classList.add('hidden');
             list.innerHTML = state.cart
               .map(function (item) {
+                const isPhantom = Boolean(item.isPhantom);
                 return (
-                  '<div class="cart-item">' +
+                  '<div class="cart-item' + (isPhantom ? ' is-phantom' : '') + '">' +
                   '<div class="cart-item-info">' +
                   '<span class="cart-item-emoji" aria-hidden="true">' +
                   item.emoji +
                   '</span>' +
                   '<div class="cart-item-text">' +
                   '<div class="cart-item-name">' +
+                  (isPhantom ? '<span class="phantom-badge">[СБОЙ]</span>' : '') +
                   escapeHtml(item.name) +
                   '</div>' +
                   '<div class="cart-item-unit tabular">' +
                   formatRub(item.price) +
-                  ' × ' +
-                  item.qty +
+                  (isPhantom ? ' · помеха' : ' × ' + item.qty) +
                   '</div>' +
                   '</div>' +
                   '</div>' +
@@ -5050,21 +7496,13 @@
                   formatRub(item.price * item.qty) +
                   '</div>' +
                   '<div class="cart-item-controls">' +
-                  '<div class="qty-stepper">' +
-                  '<button type="button" class="qty-btn" data-action="dec" data-id="' +
-                  item.id +
-                  '" aria-label="Уменьшить количество ' +
-                  escapeHtml(item.name) +
-                  '">−</button>' +
-                  '<span class="qty-value tabular">' +
-                  item.qty +
-                  '</span>' +
-                  '<button type="button" class="qty-btn" data-action="inc" data-id="' +
-                  item.id +
-                  '" aria-label="Увеличить количество ' +
-                  escapeHtml(item.name) +
-                  '">+</button>' +
-                  '</div>' +
+                  (isPhantom
+                    ? ''
+                    : '<div class="qty-stepper">' +
+                      '<button type="button" class="qty-btn" data-action="dec" data-id="' + item.id + '" aria-label="Уменьшить количество ' + escapeHtml(item.name) + '">−</button>' +
+                      '<span class="qty-value tabular">' + item.qty + '</span>' +
+                      '<button type="button" class="qty-btn" data-action="inc" data-id="' + item.id + '" aria-label="Увеличить количество ' + escapeHtml(item.name) + '">+</button>' +
+                      '</div>') +
                   '<button type="button" class="remove-item-btn" data-action="remove" data-id="' +
                   item.id +
                   '" aria-label="Удалить ' +
@@ -5205,13 +7643,14 @@
 
         function startCardPayment() {
           const totals = calculateCartTotals(state.cart, state.discountPercent);
-          if (state.cart.length === 0) return;
+          const realItems = state.cart.filter(function (i) { return !i.isPhantom; });
+          if (realItems.length === 0) return;
 
           const receiptNumber = formatReceiptNumber(state.receiptSeq);
           const paymentPayload = {
             receiptId: receiptNumber,
             receiptNumber: receiptNumber,
-            items: state.cart.map(function (i) {
+            items: realItems.map(function (i) {
               return {
                 id: i.id,
                 name: i.name,
@@ -5265,16 +7704,18 @@
 
           const items = paymentData
             ? paymentData.items
-            : state.cart.map(function (i) {
-                return {
-                  id: i.id,
-                  name: i.name,
-                  price: i.price,
-                  qty: i.qty,
-                  emoji: i.emoji,
-                  category: i.category || findProductCategory(i)
-                };
-              });
+            : state.cart
+                .filter(function (i) { return !i.isPhantom; })
+                .map(function (i) {
+                  return {
+                    id: i.id,
+                    name: i.name,
+                    price: i.price,
+                    qty: i.qty,
+                    emoji: i.emoji,
+                    category: i.category || findProductCategory(i)
+                  };
+                });
 
           const receiptNumber = paymentData ? paymentData.receiptNumber : formatReceiptNumber(state.receiptSeq);
           const redeemPoints = successMeta ? Math.max(0, Math.round(Number(successMeta.redeemPoints) || 0)) : 0;
@@ -5325,6 +7766,21 @@
           renderCart();
           renderHistoryCount();
           showReceiptModal(receipt, 'Чек оплачен');
+
+          if (method === 'cash' || !successMeta) {
+            const receiptStatsPayload = {
+              total: finalTotal,
+              gross: totals.subtotal,
+              discountAmount: totals.discountAmount,
+              redeemPoints: redeemPoints,
+              items: items
+            };
+            if (state.connState === 'connected') {
+              sendPacket('CASH_RECEIPT_COMPLETED', receiptStatsPayload, 'terminal');
+            } else {
+              onTerminalRecordReceipt(receiptStatsPayload, true);
+            }
+          }
         }
 
         function completeCashPayment() {
@@ -5417,6 +7873,13 @@
 
         function openHistoryModal() {
           el('clearShiftConfirm').classList.add('hidden');
+          const broken = isModuleBroken('history');
+          el('historyInnerContent').classList.toggle('hidden', broken);
+          renderBrokenBox('historyBrokenBox', 'history', false);
+          if (broken) {
+            openModal('modalHistory');
+            return;
+          }
           const summary = buildShiftSummary(state.receipts);
           el('shiftRevenueValue').textContent = formatRub(summary.revenue);
           el('shiftCountValue').textContent = String(summary.count);
@@ -5471,6 +7934,7 @@
             });
           }
 
+          applyPersistentWearUI();
           openModal('modalHistory');
         }
 
@@ -5570,18 +8034,45 @@
           const errNode = el('termLoyaltyError');
           errNode.textContent = state.termLoyaltyError;
           errNode.classList.toggle('hidden', !state.termLoyaltyError);
+
+          // Apply keypad_swap visual swap
+          const swap = state.keypadSwap;
+          document.querySelectorAll('.numpad-key[data-digit]').forEach(function (key) {
+            const orig = key.dataset.digit;
+            if (!/^\d$/.test(orig)) return;
+            if (swap && orig === swap.swapA) key.textContent = swap.swapB;
+            else if (swap && orig === swap.swapB) key.textContent = swap.swapA;
+            else key.textContent = orig;
+          });
+          const resetBtn = el('btnResetKeypadLayout');
+          if (resetBtn) resetBtn.classList.toggle('hidden', !swap);
         }
 
         function renderTerminal() {
           const screen = el('screenTerminal');
           screen.dataset.mode = state.termMode;
 
-          el('termStandbyView').classList.toggle('hidden', state.termMode !== 'standby');
-          el('termLoyaltyView').classList.toggle('hidden', state.termMode !== 'loyalty');
-          el('termLoyaltyWaitView').classList.toggle('hidden', state.termMode !== 'loyalty_wait');
-          el('termPaymentView').classList.toggle('hidden', state.termMode !== 'payment');
-          el('termProcessingView').classList.toggle('hidden', state.termMode !== 'processing');
-          el('termSuccessView').classList.toggle('hidden', state.termMode !== 'success');
+          const inRepair = state.termTab === 'repair';
+          el('termRepairView').classList.toggle('hidden', !inRepair);
+          el('btnTermTabRepair').classList.toggle('active', inRepair);
+
+          el('termStandbyView').classList.toggle('hidden', inRepair || state.termMode !== 'standby');
+          el('termLoyaltyView').classList.toggle('hidden', inRepair || state.termMode !== 'loyalty');
+          el('termLoyaltyWaitView').classList.toggle('hidden', inRepair || state.termMode !== 'loyalty_wait');
+          el('termPaymentView').classList.toggle('hidden', inRepair || state.termMode !== 'payment');
+          el('termProcessingView').classList.toggle('hidden', inRepair || state.termMode !== 'processing');
+          el('termSuccessView').classList.toggle('hidden', inRepair || state.termMode !== 'success');
+
+          // Broken-module gates inside Terminal
+          const loyBroken = isModuleBroken('terminal_loyalty');
+          el('termLoyaltyContent').classList.toggle('hidden', loyBroken);
+          renderBrokenBox('termLoyaltyBrokenBox', 'terminal_loyalty', true);
+          const payBroken = isModuleBroken('terminal_pay');
+          el('termPayContent').classList.toggle('hidden', payBroken);
+          renderBrokenBox('termPayBrokenBox', 'terminal_pay', true);
+          const connBroken = isModuleBroken('connection');
+          el('termPairCode').classList.toggle('hidden', connBroken);
+          renderBrokenBox('termPairBrokenBox', 'connection', true);
 
           const showExpandedCard = state.termMode === 'standby' && !state.termPairCollapsed;
           const showChip = state.termMode === 'standby' && state.termPairCollapsed;
@@ -5633,6 +8124,7 @@
           }
 
           renderConnectionIndicators();
+          applyPersistentWearUI();
         }
 
         function renderTerminalItems() {
@@ -5757,12 +8249,1292 @@
             playSuccessSound();
 
             sendPacket('PAYMENT_SUCCESS', successPayload, 'all');
+            onTerminalRecordReceipt({
+              total: finalTotal,
+              gross: payment.subtotal !== undefined ? payment.subtotal : payment.total,
+              discountAmount: payment.discountAmount || 0,
+              redeemPoints: redeem,
+              items: payment.items || []
+            });
 
             termSuccessTimer = setTimeout(function () {
               state.termMode = 'standby';
               renderTerminal();
             }, 4000);
           }, 1250);
+        }
+
+        /* ==========================================
+           NIGHT SHIFTS, ANOMALIES & REPAIR SYSTEM
+        =========================================== */
+        function isModuleBroken(moduleId) {
+          const mod = state.shift && state.shift.modulesStatus && state.shift.modulesStatus[moduleId];
+          return Boolean(mod && Number(mod.integrity) <= 0);
+        }
+
+        function renderBrokenBox(boxId, moduleId, isDark) {
+          const box = el(boxId);
+          if (!box) return;
+          const mod = state.shift && state.shift.modulesStatus && state.shift.modulesStatus[moduleId];
+          const broken = Boolean(mod && Number(mod.integrity) <= 0);
+          box.classList.toggle('hidden', !broken);
+          if (!broken) return;
+          box.innerHTML =
+            '<strong>Интерфейс «' + escapeHtml(mod.name) + '» повреждён</strong>' +
+            '<p>Откройте вкладку «Починка», чтобы восстановить модуль.</p>' +
+            '<button type="button" data-open-repair="' + (isDark ? 'terminal' : 'cashier') + '">Открыть «Починка»</button>';
+          const btn = box.querySelector('button[data-open-repair]');
+          if (btn) {
+            btn.addEventListener('click', function () {
+              if (isDark) {
+                state.termTab = 'repair';
+                renderTerminal();
+                renderShiftAndRepairUI();
+              } else {
+                closeModal('modalHistory');
+                closeCartSheet();
+                state.cashierTab = 'repair';
+                renderShiftAndRepairUI();
+              }
+            });
+          }
+        }
+
+        function stopRepairGameTimers() {
+          if (fusePlaybackTimer) { clearTimeout(fusePlaybackTimer); fusePlaybackTimer = null; }
+          if (freqJitterTimer) { clearInterval(freqJitterTimer); freqJitterTimer = null; }
+          if (diagStepTimer) { clearTimeout(diagStepTimer); diagStepTimer = null; }
+          if (restoreStepTimer) { clearTimeout(restoreStepTimer); restoreStepTimer = null; }
+          if (restoreCloseTimer) { clearTimeout(restoreCloseTimer); restoreCloseTimer = null; }
+        }
+
+        function clearTransientAnomalies() {
+          if (driverToastTimer) { clearTimeout(driverToastTimer); driverToastTimer = null; }
+          if (headerGlitchTimer) { clearTimeout(headerGlitchTimer); headerGlitchTimer = null; }
+          if (signalDropTimer) { clearTimeout(signalDropTimer); signalDropTimer = null; }
+          el('driverToastOverlay').classList.add('hidden');
+          el('sectorVirusOverlay').classList.add('hidden');
+          el('signalDropOverlay').classList.add('hidden');
+          const cBrand = el('cashierBrandTitle');
+          if (cBrand) { cBrand.classList.remove('is-header-glitch'); cBrand.textContent = 'Касса'; }
+          const tBrand = document.querySelector('#termStandbyView .term-brand');
+          if (tBrand) { tBrand.classList.remove('is-header-glitch'); tBrand.textContent = 'Терминал оплаты'; }
+        }
+
+        function getModuleContainerEl(moduleId) {
+          if (state.role === 'customer' || state.role === 'select') return null;
+          if (state.role === 'cashier') {
+            if (moduleId === 'catalog') return el('cashierCatalogContent');
+            if (moduleId === 'cart') return el('cartPanel');
+            if (moduleId === 'history') return el('historyInnerContent');
+            if (moduleId === 'connection') return el('cashierPairPanel');
+            return null;
+          }
+          if (state.role === 'terminal') {
+            if (moduleId === 'terminal_pay') return el('termPaymentView');
+            if (moduleId === 'terminal_loyalty') return el('termLoyaltyView');
+            if (moduleId === 'connection') return el('termPairCard');
+            return null;
+          }
+          return null;
+        }
+
+        function triggerNavNudge(btnId) {
+          const btn = el(btnId);
+          if (!btn) return;
+          btn.classList.remove('nav-nudge');
+          void btn.offsetWidth;
+          btn.classList.add('nav-nudge');
+          setTimeout(function () { btn.classList.remove('nav-nudge'); }, 450);
+        }
+
+        function triggerModuleMicroEffect(moduleId) {
+          if (state.role === 'customer' || state.role === 'select') return;
+          if (moduleId === 'catalog' && state.role === 'cashier') {
+            const prices = Array.from(document.querySelectorAll('#productGrid .product-card .product-price'));
+            const picks = prices.slice(0, 3);
+            picks.forEach(function (node) {
+              if (node.dataset.fxOrig !== undefined) return;
+              node.dataset.fxOrig = node.textContent;
+              node.textContent = '--- ₽';
+              node.classList.add('fx-catalog-price');
+              setTimeout(function () {
+                if (node.dataset.fxOrig !== undefined) {
+                  node.textContent = node.dataset.fxOrig;
+                  delete node.dataset.fxOrig;
+                }
+                node.classList.remove('fx-catalog-price');
+              }, 600);
+            });
+          } else if (moduleId === 'cart' && state.role === 'cashier') {
+            const panel = el('cartPanel');
+            const totalRow = document.querySelector('#cartPanel .totals-line.grand');
+            if (panel) {
+              panel.classList.add('fx-cart-panel');
+              setTimeout(function () { panel.classList.remove('fx-cart-panel'); }, 600);
+            }
+            if (totalRow) {
+              totalRow.classList.remove('fx-cart-total');
+              void totalRow.offsetWidth;
+              totalRow.classList.add('fx-cart-total');
+              setTimeout(function () { totalRow.classList.remove('fx-cart-total'); }, 600);
+            }
+          } else if (moduleId === 'history' && state.role === 'cashier') {
+            const rows = Array.from(document.querySelectorAll('#historyList .history-item')).slice(0, 3);
+            rows.forEach(function (row, idx) {
+              const cls = idx % 2 === 0 ? 'fx-history-row-l' : 'fx-history-row-r';
+              row.classList.remove('fx-history-row-l', 'fx-history-row-r');
+              void row.offsetWidth;
+              row.classList.add(cls);
+              setTimeout(function () { row.classList.remove(cls); }, 600);
+            });
+          } else if (moduleId === 'terminal_pay' && state.role === 'terminal') {
+            ['termAmountHuge', 'btnTermPay'].forEach(function (id) {
+              const node = el(id);
+              if (!node) return;
+              node.classList.remove('fx-term-pay');
+              void node.offsetWidth;
+              node.classList.add('fx-term-pay');
+              setTimeout(function () { node.classList.remove('fx-term-pay'); }, 650);
+            });
+          } else if (moduleId === 'terminal_loyalty' && state.role === 'terminal') {
+            const cells = Array.from(document.querySelectorAll('#termCodeCells .term-code-cell'));
+            for (let i = cells.length - 1; i >= 0; i--) {
+              const cell = cells[i];
+              const delay = (cells.length - 1 - i) * 90;
+              setTimeout(function () {
+                cell.classList.remove('fx-loyalty-cell');
+                void cell.offsetWidth;
+                cell.classList.add('fx-loyalty-cell');
+                setTimeout(function () { cell.classList.remove('fx-loyalty-cell'); }, 240);
+              }, delay);
+            }
+            const keys = Array.from(document.querySelectorAll('#termLoyaltyView .numpad-key'));
+            keys.forEach(function (k, idx) {
+              setTimeout(function () {
+                k.classList.remove('fx-numpad-ripple');
+                void k.offsetWidth;
+                k.classList.add('fx-numpad-ripple');
+                setTimeout(function () { k.classList.remove('fx-numpad-ripple'); }, 240);
+              }, (idx % 4) * 55);
+            });
+          } else if (moduleId === 'connection') {
+            const badgeId = state.role === 'terminal' ? 'termConnCashier' : 'cashierConnBadgeFull';
+            const badge = el(badgeId);
+            if (badge) {
+              badge.classList.remove('fx-conn-flicker');
+              void badge.offsetWidth;
+              badge.classList.add('fx-conn-flicker');
+              setTimeout(function () { badge.classList.remove('fx-conn-flicker'); }, 650);
+            }
+            if (state.role === 'terminal') {
+              const codeEl = el('termPairCode');
+              if (codeEl && !codeEl.classList.contains('hidden')) {
+                const origCode = state.pairCode || codeEl.textContent;
+                codeEl.classList.remove('fx-conn-flicker');
+                void codeEl.offsetWidth;
+                codeEl.classList.add('fx-conn-flicker');
+                codeEl.textContent = origCode.replace('KASSA-', 'KASSA~');
+                if (connFlickerRestoreTimer) clearTimeout(connFlickerRestoreTimer);
+                connFlickerRestoreTimer = setTimeout(function () {
+                  codeEl.classList.remove('fx-conn-flicker');
+                  codeEl.textContent = state.pairCode || origCode;
+                }, 650);
+              }
+            }
+          }
+        }
+
+        function detectAndAnimateModuleDamage(prevModules, nextModules) {
+          if (state.role === 'customer' || state.role === 'select') return;
+          if (!prevModules || !nextModules) return;
+          let anyHit = false;
+          SHIFT_MODULES.forEach(function (m) {
+            const prevVal = prevModules[m.id] ? Number(prevModules[m.id].integrity) : 100;
+            const nextVal = nextModules[m.id] ? Number(nextModules[m.id].integrity) : 100;
+            const delta = Math.round(prevVal - nextVal);
+            if (delta <= 0) return;
+
+            const container = getModuleContainerEl(m.id);
+            if (container) {
+              anyHit = true;
+              const isVisible = !container.classList.contains('hidden') && container.offsetParent !== null;
+              if (isVisible) {
+                container.classList.remove('mod-hit');
+                void container.offsetWidth;
+                container.classList.add('mod-hit');
+                setTimeout(function () { container.classList.remove('mod-hit'); }, 450);
+
+                const dmgBadge = document.createElement('span');
+                dmgBadge.className = 'mod-dmg-badge tabular';
+                dmgBadge.textContent = '−' + delta + '%';
+                container.appendChild(dmgBadge);
+                setTimeout(function () { if (dmgBadge.parentNode) dmgBadge.parentNode.removeChild(dmgBadge); }, 1500);
+                triggerModuleMicroEffect(m.id);
+              } else {
+                if (state.role === 'cashier') {
+                  if (m.id === 'history') triggerNavNudge('btnHistory');
+                  triggerNavNudge('btnCashierTabRepair');
+                } else if (state.role === 'terminal') {
+                  triggerNavNudge('btnTermTabRepair');
+                }
+              }
+            }
+          });
+          if (anyHit) playModuleHitSound();
+        }
+
+        function scheduleNextWearTwitch() {
+          if (wearTwitchTimer) clearTimeout(wearTwitchTimer);
+          if (state.role === 'customer' || state.role === 'select') return;
+          const delay = 8000 + Math.floor(Math.random() * 4000);
+          wearTwitchTimer = setTimeout(function () {
+            if (state.role === 'cashier' || state.role === 'terminal') {
+              const candidates = [];
+              SHIFT_MODULES.forEach(function (m) {
+                const mod = state.shift.modulesStatus && state.shift.modulesStatus[m.id];
+                const val = mod ? Number(mod.integrity) : 100;
+                if (val >= 60 && val < 100) {
+                  const box = getModuleContainerEl(m.id);
+                  if (box && !box.classList.contains('hidden') && box.offsetParent !== null) {
+                    const hdr = box.querySelector('h2, .pair-panel-title, .cart-title, .term-pair-label, .term-success-title, .term-receipt-tag, .catalog-meta');
+                    if (hdr) candidates.push(hdr);
+                  }
+                }
+              });
+              if (candidates.length > 0) {
+                const target = candidates[Math.floor(Math.random() * candidates.length)];
+                target.classList.remove('is-wear-twitch');
+                void target.offsetWidth;
+                target.classList.add('is-wear-twitch');
+                setTimeout(function () { target.classList.remove('is-wear-twitch'); }, 140);
+              }
+            }
+            scheduleNextWearTwitch();
+          }, delay);
+        }
+
+        function applyPersistentWearUI() {
+          if (state.role === 'customer' || state.role === 'select') return;
+          let hasLightWear = false;
+          SHIFT_MODULES.forEach(function (m) {
+            const box = getModuleContainerEl(m.id);
+            if (!box) return;
+            const mod = state.shift.modulesStatus && state.shift.modulesStatus[m.id];
+            const val = mod && Number.isFinite(Number(mod.integrity)) ? Math.max(0, Math.min(100, Math.round(Number(mod.integrity)))) : 100;
+            const oldBadge = box.querySelector(':scope > .wear-badge');
+            if (val >= 60 && val < 100) {
+              hasLightWear = true;
+              box.classList.add('wear-light');
+              box.classList.remove('wear-heavy');
+              if (oldBadge) oldBadge.remove();
+            } else if (val >= 1 && val < 60) {
+              box.classList.remove('wear-light');
+              box.classList.add('wear-heavy');
+              const label = 'Износ: ' + (100 - val) + '%';
+              if (oldBadge) {
+                oldBadge.textContent = label;
+              } else {
+                const badge = document.createElement('span');
+                badge.className = 'wear-badge tabular';
+                badge.textContent = label;
+                box.appendChild(badge);
+              }
+            } else {
+              box.classList.remove('wear-light', 'wear-heavy');
+              if (oldBadge) oldBadge.remove();
+            }
+          });
+          if (hasLightWear && !wearTwitchTimer) {
+            scheduleNextWearTwitch();
+          }
+        }
+
+        function broadcastShiftState(target) {
+          if (state.role !== 'terminal') return;
+          saveShiftState(state.shift);
+          saveShiftHistory(state.shiftHistory);
+          sendPacket('SHIFT_STATE_SYNC', {
+            shiftNumber: state.shift.shiftNumber,
+            receiptsInShift: state.shift.receiptsInShift,
+            shiftRevenue: state.shift.shiftRevenue,
+            anomaliesFixed: state.shift.anomaliesFixed,
+            activeAnomaly: state.shift.activeAnomaly,
+            modulesStatus: state.shift.modulesStatus,
+            currentShiftStats: state.shift.currentShiftStats,
+            shiftHistory: state.shiftHistory,
+            shiftClosed: state.shift.receiptsInShift >= 6
+          }, target || 'cashier');
+        }
+
+        function onTerminalRecordReceipt(receiptDataOrTotal, localOnly) {
+          const isObj = receiptDataOrTotal && typeof receiptDataOrTotal === 'object';
+          const amount = Math.max(0, Math.round(Number(isObj ? receiptDataOrTotal.total : receiptDataOrTotal) || 0));
+          const sh = state.shift;
+          const prevModules = cloneModulesStatus(sh.modulesStatus);
+
+          if (sh.receiptsInShift < 6) {
+            sh.receiptsInShift += 1;
+            sh.shiftRevenue += amount;
+            sh.currentShiftStats = accumulateReceiptStats(sh.currentShiftStats, receiptDataOrTotal);
+            if (sh.receiptsInShift >= 6) {
+              sh.currentShiftStats.endedAt = Date.now();
+            }
+          }
+
+          const diff = getShiftDifficulty(sh.shiftNumber);
+          const mustTriggerMin = sh.shiftNumber === 1 && !sh.shiftMinAnomalyTriggered && sh.receiptsInShift >= 4;
+          const shouldTrigger = sh.receiptsInShift <= 6 && (mustTriggerMin || Math.random() < diff.chance);
+
+          if (shouldTrigger) {
+            const count = sh.shiftNumber >= 4 && Math.random() < 0.45 ? 2 : 1;
+            for (let k = 0; k < count; k++) {
+              const anom = pickAnomalyForShift(sh.shiftNumber);
+              sh.activeAnomaly = anom;
+              sh.shiftMinAnomalyTriggered = true;
+              sh.currentShiftStats.anomaliesTriggered += 1;
+              sh.modulesStatus = applyModuleDamage(sh.modulesStatus, anom.targetModuleId, diff.damage);
+              if (state.role === 'terminal' && anom.targetRole === 'terminal') {
+                triggerAnomalyVisual(anom);
+              } else if (localOnly && anom.targetRole === 'cashier') {
+                triggerAnomalyVisual(anom);
+              }
+            }
+          }
+
+          saveShiftState(sh);
+          renderShiftAndRepairUI();
+          if (state.role === 'terminal') {
+            renderTerminal();
+            broadcastShiftState('cashier');
+          }
+          detectAndAnimateModuleDamage(prevModules, sh.modulesStatus);
+          if (sh.receiptsInShift >= 6) {
+            openShiftClosedModal();
+          }
+        }
+
+        function onCashierReceiveShiftSync(payload) {
+          if (!payload || typeof payload !== 'object') return;
+          const prevActiveId = state.shift.activeAnomaly ? state.shift.activeAnomaly.id : '';
+          const prevModules = cloneModulesStatus(state.shift.modulesStatus);
+
+          state.shift.shiftNumber = Math.max(1, Math.floor(Number(payload.shiftNumber) || 1));
+          state.shift.receiptsInShift = Math.max(0, Math.min(6, Math.floor(Number(payload.receiptsInShift) || 0)));
+          state.shift.shiftRevenue = Math.max(0, Math.round(Number(payload.shiftRevenue) || 0));
+          state.shift.anomaliesFixed = Math.max(0, Math.floor(Number(payload.anomaliesFixed) || 0));
+          state.shift.activeAnomaly = payload.activeAnomaly || null;
+          if (payload.modulesStatus && typeof payload.modulesStatus === 'object') {
+            state.shift.modulesStatus = cloneModulesStatus(payload.modulesStatus);
+          }
+          if (payload.currentShiftStats && typeof payload.currentShiftStats === 'object') {
+            state.shift.currentShiftStats = normalizeShiftStats(payload.currentShiftStats);
+          }
+          if (Array.isArray(payload.shiftHistory)) {
+            state.shiftHistory = payload.shiftHistory.slice(0, 20);
+            saveShiftHistory(state.shiftHistory);
+          }
+          // Clear pending remote repair markers for modules that reached 100%
+          if (state.pendingRemoteRepairs) {
+            Object.keys(state.pendingRemoteRepairs).forEach(function (mid) {
+              if (state.shift.modulesStatus[mid] && Number(state.shift.modulesStatus[mid].integrity) >= 100) {
+                delete state.pendingRemoteRepairs[mid];
+              }
+            });
+          }
+          saveShiftState(state.shift);
+          renderShiftAndRepairUI();
+          renderProducts();
+          renderCart();
+          detectAndAnimateModuleDamage(prevModules, state.shift.modulesStatus);
+
+          if (state.shift.activeAnomaly && state.shift.activeAnomaly.id !== prevActiveId && state.shift.activeAnomaly.targetRole === 'cashier') {
+            triggerAnomalyVisual(state.shift.activeAnomaly);
+          }
+          if (state.shift.receiptsInShift >= 6) {
+            if (state.cashierTab !== 'repair') {
+              openShiftClosedModal();
+            }
+          } else {
+            closeModal('modalShiftClosed');
+          }
+        }
+
+        function reportAnomalyFixed(anomalyId, moduleId, restoreBonus) {
+          if (state.role === 'terminal') {
+            onTerminalReceiveAnomalyFixed({ anomalyId: anomalyId, moduleId: moduleId, restoreBonus: restoreBonus });
+            return;
+          }
+          if (state.connState === 'connected') {
+            sendPacket('ANOMALY_FIXED', { anomalyId: anomalyId, moduleId: moduleId, restoreBonus: restoreBonus || 0 }, 'terminal');
+          } else {
+            state.shift.anomaliesFixed += 1;
+            state.shift.currentShiftStats = normalizeShiftStats(state.shift.currentShiftStats);
+            state.shift.currentShiftStats.anomaliesFixed += 1;
+            if (restoreBonus && moduleId && state.shift.modulesStatus[moduleId]) {
+              state.shift.modulesStatus[moduleId].integrity = Math.min(100, state.shift.modulesStatus[moduleId].integrity + restoreBonus);
+            }
+            if (state.shift.activeAnomaly && state.shift.activeAnomaly.id === anomalyId) state.shift.activeAnomaly = null;
+            saveShiftState(state.shift);
+            renderShiftAndRepairUI();
+          }
+        }
+
+        function onTerminalReceiveAnomalyFixed(payload) {
+          if (!payload) return;
+          state.shift.anomaliesFixed += 1;
+          state.shift.currentShiftStats = normalizeShiftStats(state.shift.currentShiftStats);
+          state.shift.currentShiftStats.anomaliesFixed += 1;
+          const bonus = Number(payload.restoreBonus) || 0;
+          if (bonus > 0 && payload.moduleId && state.shift.modulesStatus[payload.moduleId]) {
+            state.shift.modulesStatus[payload.moduleId].integrity = Math.min(
+              100,
+              state.shift.modulesStatus[payload.moduleId].integrity + bonus
+            );
+          }
+          if (state.shift.activeAnomaly && payload.anomalyId && state.shift.activeAnomaly.id === payload.anomalyId) {
+            state.shift.activeAnomaly = null;
+          }
+          broadcastShiftState('cashier');
+          renderShiftAndRepairUI();
+          renderTerminal();
+        }
+
+        function onTerminalReceiveModuleRepaired(payload) {
+          if (!payload || !payload.moduleId || !state.shift.modulesStatus[payload.moduleId]) return;
+          if (!canAcceptModuleRepair(payload.moduleId, payload.repairedByRole)) return;
+          state.shift.modulesStatus[payload.moduleId].integrity = 100;
+          if (state.pendingRemoteRepairs && state.pendingRemoteRepairs[payload.moduleId]) {
+            delete state.pendingRemoteRepairs[payload.moduleId];
+          }
+          state.shift.anomaliesFixed += 1;
+          state.shift.currentShiftStats = normalizeShiftStats(state.shift.currentShiftStats);
+          state.shift.currentShiftStats.anomaliesFixed += 1;
+          state.shift.currentShiftStats.modulesRepaired += 1;
+          broadcastShiftState('cashier');
+          renderShiftAndRepairUI();
+          renderTerminal();
+        }
+
+        function onReceiveRemoteRepairStart(payload) {
+          if (!payload || !payload.moduleId) return;
+          if (state.role !== 'cashier' && state.role !== 'terminal') return;
+          if (payload.targetRole !== state.role) return;
+          if (!canAcceptModuleRepair(payload.moduleId, state.role)) return;
+          if (state.role === 'cashier') {
+            closeModal('modalShiftClosed');
+            closeModal('modalHistory');
+            closeCartSheet();
+            state.cashierTab = 'repair';
+          } else {
+            closeModal('modalShiftClosed');
+            state.termTab = 'repair';
+            renderTerminal();
+          }
+          startRepairMiniGame(payload.moduleId, state.role);
+        }
+
+        function onTerminalStartNextShift() {
+          state.shiftHistory = archiveShiftSummary(state.shiftHistory, state.shift);
+          saveShiftHistory(state.shiftHistory);
+          state.shift = buildNextShiftState(state.shift);
+          const nextNum = state.shift.shiftNumber;
+          state.scrambledProductId = null;
+          state.keypadSwap = null;
+          clearTransientAnomalies();
+          state.repairGame = null;
+          stopRepairGameTimers();
+          removeLinuxConsoleOverlay();
+          closeModal('modalShiftClosed');
+          saveShiftState(state.shift);
+          renderShiftAndRepairUI();
+          if (state.role === 'terminal') {
+            renderTerminal();
+            broadcastShiftState('cashier');
+          } else {
+            renderProducts();
+            renderCart();
+          }
+          showToast('Начата смена ' + nextNum);
+        }
+
+        function onTerminalResetToShift1() {
+          state.shift = createDefaultShiftState();
+          state.scrambledProductId = null;
+          state.keypadSwap = null;
+          state.cart = state.cart.filter(function (i) { return !i.isPhantom; });
+          clearTransientAnomalies();
+          state.repairGame = null;
+          state.pendingRemoteRepairs = {};
+          stopRepairGameTimers();
+          removeLinuxConsoleOverlay();
+          closeModal('modalShiftClosed');
+          closeModal('modalResetShiftConfirm');
+          saveShiftState(state.shift);
+          renderShiftAndRepairUI();
+          if (state.role === 'terminal') {
+            renderTerminal();
+            broadcastShiftState('cashier');
+          } else {
+            renderProducts();
+            renderCart();
+          }
+          showToast('Сброшено на смену 1');
+        }
+
+        function openShiftClosedModal() {
+          closeModal('modalReceipt');
+          closeModal('modalHistory');
+          closeModal('modalWaiting');
+          const sh = state.shift;
+          const stats = normalizeShiftStats(sh.currentShiftStats);
+          const endedAt = stats.endedAt || Date.now();
+          const revenue = stats.revenue > 0 ? stats.revenue : Math.max(0, Math.round(Number(sh.shiftRevenue) || 0));
+          const brokenCount = countBrokenModules(sh.modulesStatus);
+          const triggered = stats.anomaliesTriggered;
+          const fixed = Math.max(stats.anomaliesFixed, Math.floor(Number(sh.anomaliesFixed) || 0));
+          const repaired = stats.modulesRepaired;
+          const fixPct = triggered > 0 ? Math.min(100, Math.round((fixed / triggered) * 100)) : 100;
+          const grade = calculateShiftGrade(triggered, fixed, brokenCount);
+          const nextNum = sh.shiftNumber + 1;
+          const nextDiff = getShiftDifficulty(nextNum);
+
+          el('shiftClosedCard').classList.toggle('modal-card--dark', state.role === 'terminal');
+          el('modalShiftClosedTitle').textContent = 'Смена ' + sh.shiftNumber + ' завершена';
+          el('closedShiftDuration').textContent = formatShiftDuration(stats.startedAt, endedAt);
+
+          const gradeEl = el('closedShiftGrade');
+          gradeEl.textContent = grade;
+          gradeEl.className = 'grade-badge grade-badge--' + grade;
+
+          el('closedShiftRevenue').textContent = formatRub(revenue);
+          const prevEntry = (state.shiftHistory || []).find(function (h) { return h && h.shiftNumber < sh.shiftNumber; }) || null;
+          const deltaEl = el('closedShiftRevenueDelta');
+          if (!prevEntry) {
+            deltaEl.textContent = 'Первая смена';
+            deltaEl.className = 'summary-subline';
+          } else {
+            const diff = revenue - (Number(prevEntry.revenue) || 0);
+            if (diff > 0) {
+              deltaEl.textContent = '+' + formatRub(diff) + ' к смене ' + prevEntry.shiftNumber;
+              deltaEl.className = 'summary-subline summary-delta--up tabular';
+            } else if (diff < 0) {
+              deltaEl.textContent = '−' + formatRub(Math.abs(diff)) + ' к смене ' + prevEntry.shiftNumber;
+              deltaEl.className = 'summary-subline summary-delta--down tabular';
+            } else {
+              deltaEl.textContent = 'Без изменений к смене ' + prevEntry.shiftNumber;
+              deltaEl.className = 'summary-subline';
+            }
+          }
+
+          el('closedShiftAvg').textContent = formatRub(Math.round(revenue / 6));
+          el('closedShiftItems').textContent = stats.itemsSold + ' шт.';
+          const top = getTopProduct(stats.productCounts);
+          el('closedShiftTopProduct').textContent = top ? ('Топ: ' + top.name + ' ×' + top.qty) : 'Без позиций';
+          el('closedShiftDiscounts').textContent = '−' + formatRub(stats.discountsTotal);
+          el('closedShiftPoints').textContent = '−' + stats.pointsRedeemedTotal + ' б.';
+
+          el('closedShiftTriggered').textContent = String(triggered);
+          el('closedShiftFixed').textContent = String(fixed);
+          el('closedShiftRepaired').textContent = String(repaired);
+          el('closedShiftFixPct').textContent = fixPct + '%';
+          el('closedShiftFixBar').style.width = fixPct + '%';
+
+          let anyDamaged = false;
+          el('closedShiftModulesList').innerHTML = SHIFT_MODULES.map(function (m) {
+            const mod = sh.modulesStatus && sh.modulesStatus[m.id] ? sh.modulesStatus[m.id] : { integrity: 100 };
+            const info = getModuleStatusInfo(mod.integrity);
+            if (info.integrity < 100) anyDamaged = true;
+            return (
+              '<div class="summary-mod-row">' +
+              '<span class="summary-mod-name">' + escapeHtml(m.name) + '</span>' +
+              '<span class="summary-mod-stat summary-mod-stat--' + info.cls + ' tabular">' + info.label + ' · ' + info.integrity + '%</span>' +
+              '</div>'
+            );
+          }).join('');
+
+          el('closedShiftWearWarning').classList.toggle('hidden', !anyDamaged);
+          el('closedShiftWearText').textContent =
+            'Повреждения перенесутся в смену ' + nextNum + ' — починить их можно во вкладке «Починка».';
+
+          el('closedShiftNextTitle').textContent = 'Смена ' + nextNum + ' · ' + nextDiff.label;
+          el('closedShiftNextMeta').textContent =
+            'Шанс ' + Math.round(nextDiff.chance * 100) + '% · Урон −' + nextDiff.damage + '%';
+          el('btnStartNextShift').textContent = 'Начать смену ' + nextNum;
+          openModal('modalShiftClosed');
+        }
+
+        function triggerAnomalyVisual(anom) {
+          if (!anom || state.role === 'customer' || state.role === 'select') return;
+          if (state.handledAnomalyIds.has(anom.id)) return;
+          state.handledAnomalyIds.add(anom.id);
+          const meta = anom.meta || {};
+          const heavy = state.shift.shiftNumber >= 4;
+
+          if (anom.type === 'driver_toast') {
+            state.driverToastAnomalyId = anom.id;
+            state.driverToastModuleId = anom.targetModuleId;
+            state.driverToastRole = state.role;
+            el('driverToastOverlay').classList.remove('hidden');
+            playStaticCrackleSound(heavy ? 0.45 : 0.2);
+            if (driverToastTimer) clearTimeout(driverToastTimer);
+            driverToastTimer = setTimeout(function () {
+              el('driverToastOverlay').classList.add('hidden');
+            }, 4000);
+          } else if (anom.type === 'header_glitch') {
+            const targetEl = state.role === 'terminal'
+              ? document.querySelector('#termStandbyView .term-brand')
+              : el('cashierBrandTitle');
+            const origText = state.role === 'terminal' ? 'Терминал оплаты' : 'Касса';
+            if (targetEl) {
+              targetEl.textContent = 'СИСТЕМА_НЕСТАБИЛЬНА';
+              targetEl.classList.add('is-header-glitch');
+              playStaticCrackleSound(heavy ? 0.5 : 0.22);
+              if (headerGlitchTimer) clearTimeout(headerGlitchTimer);
+              headerGlitchTimer = setTimeout(function () {
+                targetEl.classList.remove('is-header-glitch');
+                targetEl.textContent = origText;
+              }, 3000);
+            }
+          } else if (anom.type === 'price_scramble' && state.role === 'cashier') {
+            state.scrambledProductId = meta.productId || PRODUCTS[0].id;
+            state.scrambledFakeText = meta.fakeText || '??? ₽';
+            state.lastPriceAnomalyId = anom.id;
+            renderProducts();
+            playStaticCrackleSound(0.2);
+          } else if (anom.type === 'keypad_swap' && state.role === 'terminal') {
+            state.keypadSwap = { swapA: meta.swapA || '2', swapB: meta.swapB || '7', anomalyId: anom.id };
+            renderTerminalCodeCells();
+            playStaticCrackleSound(0.2);
+          } else if (anom.type === 'sector_virus' && state.role === 'cashier') {
+            state.activeVirusAnomalyId = anom.id;
+            state.activeVirusCleared = [false, false, false];
+            document.querySelectorAll('#virusPixelsRow .virus-pixel-btn').forEach(function (b) {
+              b.classList.remove('is-cleared');
+            });
+            el('virusCounterText').textContent = 'Осталось: 3';
+            el('sectorVirusOverlay').classList.remove('hidden');
+            playStaticCrackleSound(0.32);
+          } else if (anom.type === 'phantom_item' && state.role === 'cashier') {
+            state.cart.push({
+              id: meta.phantomId || -1337,
+              name: meta.name || 'Битый пакет',
+              price: Number(meta.price) || 0,
+              qty: 1,
+              emoji: '⚠',
+              isPhantom: true,
+              anomalyId: anom.id
+            });
+            renderCart();
+            playStaticCrackleSound(0.25);
+          } else if (anom.type === 'signal_drop' && state.role === 'terminal') {
+            el('signalDropOverlay').classList.remove('hidden');
+            playStaticCrackleSound(0.65);
+            if (signalDropTimer) clearTimeout(signalDropTimer);
+            signalDropTimer = setTimeout(function () {
+              el('signalDropOverlay').classList.add('hidden');
+            }, 2500);
+          }
+        }
+
+        function renderShiftAndRepairUI() {
+          if (state.role === 'customer' || state.role === 'select') return;
+          const sh = state.shift;
+          const brokenCount = countBrokenModules(sh.modulesStatus);
+          const label = 'Смена ' + sh.shiftNumber + ' · Чек ' + sh.receiptsInShift + ' / 6';
+
+          el('cashierShiftLabel').textContent = label;
+          el('termShiftLabel').textContent = label;
+
+          const heavy = sh.shiftNumber >= 4;
+          el('screenCashier').classList.toggle('shift-heavy-glitch', heavy);
+          el('screenTerminal').classList.toggle('shift-heavy-glitch', heavy);
+
+          ['cashierRepairBadge', 'termRepairBadge'].forEach(function (id) {
+            const b = el(id);
+            if (!b) return;
+            b.textContent = String(brokenCount);
+            b.classList.toggle('hidden', brokenCount === 0);
+          });
+
+          // Cashier tab visibility & broken gates
+          const cRepair = state.cashierTab === 'repair';
+          el('screenCashier').classList.toggle('in-repair', cRepair);
+          el('btnCashierTabPos').classList.toggle('active', !cRepair);
+          el('btnCashierTabRepair').classList.toggle('active', cRepair);
+          el('cashierRepairView').classList.toggle('hidden', !cRepair);
+          el('cashierShell').classList.toggle('hidden', cRepair);
+
+          el('cashierCatalogContent').classList.toggle('hidden', isModuleBroken('catalog'));
+          renderBrokenBox('cashierCatalogBrokenBox', 'catalog', false);
+          el('cartInnerContent').classList.toggle('hidden', isModuleBroken('cart'));
+          renderBrokenBox('cartBrokenBox', 'cart', false);
+          el('pairForm').classList.toggle('hidden', isModuleBroken('connection'));
+          renderBrokenBox('cashierPairBrokenBox', 'connection', false);
+
+          applyPersistentWearUI();
+
+          if (state.role === 'cashier' && cRepair) {
+            renderRepairPanel('cashierRepairView', false);
+          } else if (state.role === 'terminal' && state.termTab === 'repair') {
+            renderRepairPanel('termRepairView', true);
+          }
+        }
+
+        function removeLinuxConsoleOverlay() {
+          const old = el('linuxRepairConsole');
+          if (old && old.parentNode) old.parentNode.removeChild(old);
+        }
+
+        function renderRepairPanel(containerId, isDark) {
+          const box = el(containerId);
+          if (!box) return;
+
+          if (state.repairGame && state.repairGame.role === (isDark ? 'terminal' : 'cashier')) {
+            renderLinuxRepairConsole(isDark);
+          } else {
+            removeLinuxConsoleOverlay();
+          }
+
+          const currentRole = isDark ? 'terminal' : 'cashier';
+          const darkCls = isDark ? ' module-card--dark' : '';
+          const headDark = isDark ? ' repair-header-card--dark' : '';
+          const brokenCount = countBrokenModules(state.shift.modulesStatus);
+
+          const shiftDone = state.shift.receiptsInShift >= 6;
+          let html =
+            '<div class="repair-header-card' + headDark + '" style="flex-wrap:wrap;gap:10px">' +
+            '<div>' +
+            '<div style="font-size:18px;font-weight:800">Диагностика и починка</div>' +
+            '<div style="font-size:13px;opacity:0.75">Сломано модулей: ' + brokenCount + ' · Устранено за смену: ' + state.shift.anomaliesFixed + '</div>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+            (shiftDone ? '<button type="button" id="btnRepairReturnSummary" class="nav-tab-btn' + (isDark ? ' nav-tab-btn--dark' : '') + '">Итоги смены ' + state.shift.shiftNumber + '</button>' : '') +
+            (isDark ? '<button type="button" id="btnCloseTermRepair" class="nav-tab-btn nav-tab-btn--dark">К терминалу</button>' : '') +
+            '</div>' +
+            '</div>' +
+            '<div class="repair-grid">';
+
+          SHIFT_MODULES.forEach(function (m) {
+            const mod = state.shift.modulesStatus[m.id] || { integrity: 100 };
+            const info = getModuleStatusInfo(mod.integrity);
+            const isBroken = info.integrity === 0;
+            const needsRepair = info.integrity < 100;
+            const isOwner = m.ownerRole === currentRole;
+            const ownerLabel = m.ownerRole === 'terminal' ? 'Устройство: Терминал' : 'Устройство: Касса';
+            const pendingRemote = state.pendingRemoteRepairs && state.pendingRemoteRepairs[m.id];
+            const remoteTargetText = m.ownerRole === 'terminal' ? 'терминал' : 'кассу';
+            const isRemoteConnected = currentRole === 'terminal'
+              ? state.hostPeerState.cashier === 'connected'
+              : state.connState === 'connected';
+            const btnText = !needsRepair
+              ? 'Ремонт не требуется'
+              : isBroken
+              ? 'Починить'
+              : ('Восстановить до 100% (износ ' + (100 - info.integrity) + '%)');
+            html +=
+              '<article class="module-card' + darkCls + (isBroken ? ' is-broken' : info.cls === 'warn' ? ' is-warn' : '') + '">' +
+              '<div class="module-card-top">' +
+              '<div>' +
+              '<div class="module-name">' + escapeHtml(m.name) + '</div>' +
+              '<div class="module-desc">' + escapeHtml(m.desc) + '</div>' +
+              '<span class="module-owner-tag">' + ownerLabel + '</span>' +
+              '</div>' +
+              '<span class="module-status-tag module-status-tag--' + info.cls + '">' + info.label + ' · ' + info.integrity + '%</span>' +
+              '</div>' +
+              '<div class="integrity-track"><div class="integrity-fill integrity-fill--' + info.cls + '" style="width:' + info.integrity + '%"></div></div>' +
+              '<button type="button" class="module-repair-btn' + (needsRepair ? ' is-ready' : '') + '" data-repair-mod="' + m.id + '"' + (needsRepair ? '' : ' disabled') + '>' +
+              btnText +
+              '</button>' +
+              (pendingRemote && needsRepair
+                ? '<div class="remote-repair-note">Команда ремонта отправлена на ' + remoteTargetText + '...</div>' +
+                  (!isRemoteConnected ? '<div class="remote-repair-warn">Второе устройство не подключено по коду KASSA-XXXXXX</div>' : '')
+                : (!isOwner && needsRepair ? '<div class="remote-repair-note" style="opacity:0.75">Запуск откроет консоль на ' + (m.ownerRole === 'terminal' ? 'терминале' : 'кассе') + '</div>' : '')) +
+              '</article>';
+          });
+          html += '</div>';
+          box.innerHTML = html;
+
+          const retBtn = box.querySelector('#btnRepairReturnSummary');
+          if (retBtn) {
+            retBtn.addEventListener('click', function () {
+              openShiftClosedModal();
+            });
+          }
+
+          const backBtn = box.querySelector('#btnCloseTermRepair');
+          if (backBtn) {
+            backBtn.addEventListener('click', function () {
+              state.termTab = 'pos';
+              renderTerminal();
+              renderShiftAndRepairUI();
+            });
+          }
+
+          box.querySelectorAll('button[data-repair-mod]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const moduleId = btn.dataset.repairMod;
+              const modSpec = getModuleById(moduleId);
+              if (!modSpec) return;
+              if (modSpec.ownerRole === currentRole) {
+                startRepairMiniGame(moduleId, currentRole);
+              } else {
+                const payload = buildRemoteRepairPayload(moduleId, currentRole);
+                if (!payload) return;
+                state.pendingRemoteRepairs[moduleId] = { targetRole: payload.targetRole, startedAt: Date.now() };
+                sendPacket('REMOTE_REPAIR_START', payload, payload.targetRole);
+                renderRepairPanel(containerId, isDark);
+                showToast('Команда ремонта отправлена на ' + (payload.targetRole === 'terminal' ? 'терминал' : 'кассу'));
+              }
+            });
+          });
+        }
+
+        function startRepairMiniGame(moduleId, role) {
+          stopRepairGameTimers();
+          ensureAudioCtx();
+          const pool = MODULE_REPAIR_GAMES[moduleId] || MODULE_REPAIR_GAMES.catalog;
+          const gameSpec = pool[Math.floor(Math.random() * pool.length)];
+          const mechanic = gameSpec.mechanic;
+          const diff = getShiftDifficulty(state.shift.shiftNumber);
+          const diagLines = getRepairDiagCommands(moduleId);
+          const restoreLines = getRepairRestoreCommands(moduleId);
+
+          const base = {
+            role: role,
+            moduleId: moduleId,
+            stage: 'diag',
+            gameSpec: gameSpec,
+            type: mechanic,
+            diagLines: diagLines,
+            diagShown: 0,
+            restoreLines: restoreLines,
+            restoreShown: 0,
+            restorePct: 0,
+            status: ''
+          };
+
+          if (mechanic === 'fuses') {
+            const seq = [];
+            for (let i = 0; i < diff.fuseSteps; i++) seq.push(Math.floor(Math.random() * 4));
+            base.seq = seq;
+            base.input = [];
+            base.playing = true;
+            base.litIdx = -1;
+            base.status = 'Запоминайте последовательность...';
+          } else if (mechanic === 'frequency') {
+            const zStart = 20 + Math.floor(Math.random() * 55);
+            base.zoneStart = zStart;
+            base.zoneEnd = zStart + 14;
+            base.sliderVal = 50;
+            base.jitter = 0;
+            base.hits = 0;
+            base.status = 'Попадите в зелёную зону и нажмите «ЗАФИКСИРОВАТЬ» (0 / 2)';
+          } else {
+            base.order = [1, 2, 3, 4].sort(function () { return Math.random() - 0.5; });
+            base.nextExpected = 1;
+            base.status = 'Подключите линии по порядку: 1 → 2 → 3 → 4';
+          }
+
+          state.repairGame = base;
+          renderLinuxRepairConsole(role === 'terminal');
+          runRepairDiagStage(base);
+        }
+
+        function appendLinuxLogLine(text, kind) {
+          const log = document.querySelector('#linuxRepairConsole .lc-log');
+          if (!log) return false;
+          const cursorLine = log.querySelector('.lc-cursor-line');
+          const div = document.createElement('div');
+          div.className = 'lc-line lc-line--fresh' + (kind === 'warn' ? ' lc-line--warn' : '');
+          div.textContent = (kind === 'warn' ? '' : '$ ') + text;
+          if (cursorLine) log.insertBefore(div, cursorLine);
+          else log.appendChild(div);
+          return true;
+        }
+
+        function runRepairDiagStage(g) {
+          function tick() {
+            if (!state.repairGame || state.repairGame !== g || g.stage !== 'diag') return;
+            if (g.diagShown < g.diagLines.length) {
+              const ln = g.diagLines[g.diagShown];
+              g.diagShown += 1;
+              playConsoleTickSound();
+              if (!appendLinuxLogLine(ln.text, ln.kind)) {
+                renderLinuxRepairConsole(g.role === 'terminal');
+              }
+              diagStepTimer = setTimeout(tick, 380);
+            } else {
+              diagStepTimer = setTimeout(function () {
+                if (!state.repairGame || state.repairGame !== g) return;
+                g.stage = 'ready';
+                renderLinuxRepairConsole(g.role === 'terminal');
+              }, 260);
+            }
+          }
+          diagStepTimer = setTimeout(tick, 140);
+        }
+
+        function beginRepairRestoreStage(moduleId) {
+          stopRepairGameTimers();
+          const g = state.repairGame;
+          if (!g || g.moduleId !== moduleId) return;
+          g.stage = 'restore';
+          g.restoreShown = 0;
+          g.restorePct = 0;
+          renderLinuxRepairConsole(g.role === 'terminal');
+
+          function stepRestore() {
+            if (!state.repairGame || state.repairGame !== g || g.stage !== 'restore') return;
+            if (g.restoreShown < g.restoreLines.length) {
+              const line = g.restoreLines[g.restoreShown];
+              g.restoreShown += 1;
+              g.restorePct = line.pct;
+              playConsoleTickSound();
+              const pctEl = el('lcRestorePct');
+              const fillEl = el('lcRestoreFill');
+              if (pctEl) pctEl.textContent = g.restorePct + '%';
+              if (fillEl) fillEl.style.width = g.restorePct + '%';
+              if (!appendLinuxLogLine(line.text, 'cmd')) {
+                renderLinuxRepairConsole(g.role === 'terminal');
+              }
+              if (g.restorePct >= 100) {
+                const log = document.querySelector('#linuxRepairConsole .lc-log');
+                const cursorLine = log ? log.querySelector('.lc-cursor-line') : null;
+                if (cursorLine) cursorLine.remove();
+                if (log) {
+                  const okLine = document.createElement('div');
+                  okLine.className = 'lc-line lc-line--fresh';
+                  okLine.style.fontWeight = '900';
+                  okLine.textContent = '[OK] Сервис запущен. Возврат к интерфейсу...';
+                  log.appendChild(okLine);
+                }
+              }
+              restoreStepTimer = setTimeout(stepRestore, 580);
+            } else {
+              playConsoleSuccessSound();
+              finalizeModuleRepairAfterRestore(g.moduleId, g.role);
+              restoreCloseTimer = setTimeout(function () {
+                if (state.repairGame === g) {
+                  state.repairGame = null;
+                }
+                removeLinuxConsoleOverlay();
+                if (state.role === 'terminal') {
+                  state.termTab = 'pos';
+                  renderTerminal();
+                } else {
+                  state.cashierTab = 'pos';
+                  renderProducts();
+                  renderCart();
+                }
+                renderShiftAndRepairUI();
+                showToast('Модуль полностью восстановлен (100%)!');
+              }, 600);
+            }
+          }
+          restoreStepTimer = setTimeout(stepRestore, 220);
+        }
+
+        function finalizeModuleRepairAfterRestore(moduleId, repairedByRole) {
+          if (state.role === 'terminal') {
+            onTerminalReceiveModuleRepaired({ moduleId: moduleId, repairedByRole: repairedByRole });
+          } else if (state.connState === 'connected') {
+            if (canAcceptModuleRepair(moduleId, repairedByRole)) {
+              state.shift.modulesStatus[moduleId].integrity = 100;
+              state.shift.anomaliesFixed += 1;
+              state.shift.currentShiftStats = normalizeShiftStats(state.shift.currentShiftStats);
+              state.shift.currentShiftStats.anomaliesFixed += 1;
+              state.shift.currentShiftStats.modulesRepaired += 1;
+              saveShiftState(state.shift);
+              sendPacket('MODULE_REPAIRED', { moduleId: moduleId, repairedByRole: repairedByRole }, 'terminal');
+            }
+          } else if (canAcceptModuleRepair(moduleId, repairedByRole)) {
+            state.shift.modulesStatus[moduleId].integrity = 100;
+            state.shift.anomaliesFixed += 1;
+            state.shift.currentShiftStats = normalizeShiftStats(state.shift.currentShiftStats);
+            state.shift.currentShiftStats.anomaliesFixed += 1;
+            state.shift.currentShiftStats.modulesRepaired += 1;
+            saveShiftState(state.shift);
+          }
+        }
+
+        function playFuseSequence() {
+          const g = state.repairGame;
+          if (!g || g.type !== 'fuses' || g.stage !== 'game') return;
+          g.playing = true;
+          g.input = [];
+          g.status = 'Смотрите последовательность (' + g.seq.length + ' шагов)...';
+          updateMiniGameStatus();
+          let i = 0;
+          function step() {
+            if (!state.repairGame || state.repairGame !== g || g.stage !== 'game') return;
+            if (i >= g.seq.length) {
+              g.playing = false;
+              g.litIdx = -1;
+              g.status = 'Повторите последовательность';
+              updateFuseHighlights();
+              updateMiniGameStatus();
+              return;
+            }
+            g.litIdx = g.seq[i];
+            playStepSound(g.litIdx);
+            updateFuseHighlights();
+            fusePlaybackTimer = setTimeout(function () {
+              g.litIdx = -1;
+              updateFuseHighlights();
+              i += 1;
+              fusePlaybackTimer = setTimeout(step, 240);
+            }, 420);
+          }
+          fusePlaybackTimer = setTimeout(step, 320);
+        }
+
+        function updateFuseHighlights() {
+          const g = state.repairGame;
+          document.querySelectorAll('.lc-fuse-btn[data-fuse]').forEach(function (b) {
+            b.classList.toggle('is-lit', Boolean(g && Number(b.dataset.fuse) === g.litIdx));
+          });
+        }
+
+        function startFreqJitter() {
+          if (freqJitterTimer) clearInterval(freqJitterTimer);
+          freqJitterTimer = setInterval(function () {
+            const g = state.repairGame;
+            if (!g || g.type !== 'frequency' || g.stage !== 'game') return;
+            g.jitter = Math.round((Math.random() * 6 - 3));
+            const out = el('freqReadout');
+            const unit = (g.gameSpec && g.gameSpec.unit) || 'Гц';
+            if (out) out.textContent = Math.max(0, Math.min(100, g.sliderVal + g.jitter)) + ' ' + unit;
+          }, 420);
+        }
+
+        function updateMiniGameStatus() {
+          const node = el('repairGameStatus');
+          if (node && state.repairGame) node.textContent = state.repairGame.status;
+        }
+
+        function completeRepairMiniGame(moduleId) {
+          beginRepairRestoreStage(moduleId);
+        }
+
+        function renderLinuxRepairConsole(isDark) {
+          if (state.role !== 'cashier' && state.role !== 'terminal') return;
+          const g = state.repairGame;
+          if (!g) {
+            removeLinuxConsoleOverlay();
+            return;
+          }
+          const mod = getModuleById(g.moduleId) || { id: g.moduleId, name: g.moduleId, serviceName: g.moduleId + '.service' };
+          const spec = g.gameSpec || { title: 'Калибровка модуля', hint: 'Выполните проверку.', itemLabel: 'Узел', unit: 'Гц' };
+          let overlay = el('linuxRepairConsole');
+          if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.id = 'linuxRepairConsole';
+            overlay.className = 'linux-console-overlay';
+            overlay.setAttribute('role', 'dialog');
+            overlay.setAttribute('aria-modal', 'true');
+            document.body.appendChild(overlay);
+          }
+
+          const stageLabels = { diag: 'DIAG', ready: 'READY', game: 'REPAIR', restore: 'RESTORE' };
+          let bodyHtml = '';
+          let restoreBarHtml = '';
+          let footHtml = '';
+
+          if (g.stage === 'diag') {
+            const shown = g.diagLines.slice(0, g.diagShown);
+            bodyHtml =
+              '<div class="lc-log">' +
+              '<div class="lc-line lc-line--dim"># kassa-recovery --target=' + escapeHtml(mod.id) + '</div>' +
+              shown.map(function (ln) {
+                const cls = ln.kind === 'warn' ? 'lc-line lc-line--warn' : 'lc-line';
+                const prefix = ln.kind === 'warn' ? '' : '$ ';
+                return '<div class="' + cls + '">' + prefix + escapeHtml(ln.text) + '</div>';
+              }).join('') +
+              '<div class="lc-line lc-cursor-line"><span class="lc-cursor"></span></div>' +
+              '</div>';
+            footHtml = '<button type="button" id="btnLcCancel" class="lc-btn-ghost">ОТМЕНА</button>';
+          } else if (g.stage === 'ready') {
+            bodyHtml =
+              '<div class="lc-panel">' +
+              '<div class="lc-line lc-line--dim">Сервис: ' + escapeHtml(mod.serviceName) + '</div>' +
+              '<h3 class="lc-title">' + escapeHtml(mod.name) + '</h3>' +
+              '<span class="lc-game-badge">' + escapeHtml(spec.title) + '</span>' +
+              '<p class="lc-sub">' + escapeHtml(spec.hint) + '</p>' +
+              '<button type="button" id="btnLcLaunch" class="lc-btn-primary">ЗАПУСК</button>' +
+              '</div>';
+            footHtml = '<button type="button" id="btnLcCancel" class="lc-btn-ghost">ОТМЕНА</button>';
+          } else if (g.stage === 'game') {
+            let gameBody = '';
+            if (g.type === 'fuses') {
+              const lbl = spec.itemLabel || 'Блок';
+              gameBody =
+                '<div class="lc-fuses-grid">' +
+                [0, 1, 2, 3].map(function (idx) {
+                  return '<button type="button" class="lc-fuse-btn" data-fuse="' + idx + '">' + escapeHtml(lbl) + ' ' + (idx + 1) + '</button>';
+                }).join('') +
+                '</div>';
+            } else if (g.type === 'frequency') {
+              const unit = spec.unit || 'Гц';
+              gameBody =
+                '<div class="lc-sub">Целевая зона: <strong>' + g.zoneStart + '–' + g.zoneEnd + ' ' + unit + '</strong></div>' +
+                '<div class="lc-freq-wrap"><div class="lc-freq-zone" style="left:' + g.zoneStart + '%;width:' + (g.zoneEnd - g.zoneStart) + '%"></div></div>' +
+                '<div id="freqReadout" class="lc-freq-readout">' + g.sliderVal + ' ' + unit + '</div>' +
+                '<input id="freqSlider" class="lc-freq-slider" type="range" min="0" max="100" value="' + g.sliderVal + '" />' +
+                '<button type="button" id="btnLockFreq" class="lc-btn-primary">ЗАФИКСИРОВАТЬ (' + g.hits + ' / 2)</button>';
+            } else {
+              const lbl = spec.itemLabel || 'Линия';
+              gameBody =
+                '<div class="lc-bus-grid">' +
+                g.order.map(function (num) {
+                  const done = num < g.nextExpected;
+                  return '<button type="button" class="lc-bus-btn' + (done ? ' is-done' : '') + '" data-cable="' + num + '"' + (done ? ' disabled' : '') + '>' + escapeHtml(lbl) + ' ' + num + '</button>';
+                }).join('') +
+                '</div>';
+            }
+            bodyHtml =
+              '<div class="lc-panel">' +
+              '<div class="lc-line lc-line--dim">' + escapeHtml(mod.name) + ' · ' + escapeHtml(spec.title) + '</div>' +
+              '<div id="repairGameStatus" class="lc-status-box">' + escapeHtml(g.status) + '</div>' +
+              gameBody +
+              '</div>';
+            footHtml =
+              '<button type="button" id="btnEmergencyResetMod" class="lc-btn-reset">АВАРИЙНЫЙ СБРОС</button>' +
+              '<button type="button" id="btnLcCancel" class="lc-btn-ghost">ОТМЕНА</button>';
+          } else if (g.stage === 'restore') {
+            restoreBarHtml =
+              '<div class="lc-restore-bar-wrap">' +
+              '<div class="lc-restore-meta"><span>ВОССТАНОВЛЕНИЕ ' + escapeHtml(mod.id.toUpperCase()) + '</span><span id="lcRestorePct" class="tabular">' + g.restorePct + '%</span></div>' +
+              '<div class="lc-progress-track"><div id="lcRestoreFill" class="lc-progress-fill" style="width:' + g.restorePct + '%"></div></div>' +
+              '</div>';
+            const shown = g.restoreLines.slice(0, g.restoreShown);
+            bodyHtml =
+              '<div class="lc-log">' +
+              '<div class="lc-line lc-line--dim"># applying recovery patch...</div>' +
+              shown.map(function (ln) {
+                return '<div class="lc-line">$ ' + escapeHtml(ln.text) + '</div>';
+              }).join('') +
+              (g.restorePct >= 100
+                ? '<div class="lc-line" style="font-weight:900">[OK] Сервис запущен. Возврат к интерфейсу...</div>'
+                : '<div class="lc-line lc-cursor-line"><span class="lc-cursor"></span></div>') +
+              '</div>';
+          }
+
+          overlay.innerHTML =
+            '<div class="lc-head">' +
+            '<span class="lc-head-title">kassa:~# repair ' + escapeHtml(mod.id) + '</span>' +
+            '<span class="lc-stage-pill">' + (stageLabels[g.stage] || 'SYS') + '</span>' +
+            '</div>' +
+            restoreBarHtml +
+            '<div class="lc-body">' + bodyHtml + '</div>' +
+            (footHtml ? '<div class="lc-foot">' + footHtml + '</div>' : '');
+
+          const cancelBtn = el('btnLcCancel');
+          if (cancelBtn) {
+            cancelBtn.addEventListener('click', function () {
+              stopRepairGameTimers();
+              state.repairGame = null;
+              removeLinuxConsoleOverlay();
+              renderShiftAndRepairUI();
+            });
+          }
+
+          const launchBtn = el('btnLcLaunch');
+          if (launchBtn) {
+            launchBtn.addEventListener('click', function () {
+              ensureAudioCtx();
+              playConsoleTickSound();
+              g.stage = 'game';
+              renderLinuxRepairConsole(isDark);
+              if (g.type === 'fuses') playFuseSequence();
+              if (g.type === 'frequency') startFreqJitter();
+            });
+          }
+
+          const resetBtn = el('btnEmergencyResetMod');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+              beginRepairRestoreStage(g.moduleId);
+            });
+          }
+
+          if (g.stage === 'game') {
+            if (g.type === 'fuses') {
+              overlay.querySelectorAll('.lc-fuse-btn[data-fuse]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                  if (g.playing) return;
+                  const idx = Number(btn.dataset.fuse);
+                  g.litIdx = idx;
+                  playStepSound(idx);
+                  updateFuseHighlights();
+                  setTimeout(function () { if (state.repairGame === g) { g.litIdx = -1; updateFuseHighlights(); } }, 200);
+                  if (idx !== g.seq[g.input.length]) {
+                    g.status = 'Ошибка — повторяю последовательность...';
+                    playCancelSound();
+                    updateMiniGameStatus();
+                    setTimeout(playFuseSequence, 620);
+                    return;
+                  }
+                  g.input.push(idx);
+                  if (g.input.length === g.seq.length) {
+                    beginRepairRestoreStage(g.moduleId);
+                  } else {
+                    g.status = 'Верно: ' + g.input.length + ' / ' + g.seq.length;
+                    updateMiniGameStatus();
+                  }
+                });
+              });
+            } else if (g.type === 'frequency') {
+              const unit = spec.unit || 'Гц';
+              el('freqSlider').addEventListener('input', function (e) {
+                g.sliderVal = Number(e.target.value) || 0;
+                el('freqReadout').textContent = Math.max(0, Math.min(100, g.sliderVal + g.jitter)) + ' ' + unit;
+              });
+              el('btnLockFreq').addEventListener('click', function () {
+                const displayed = Math.max(0, Math.min(100, g.sliderVal + g.jitter));
+                if (displayed >= g.zoneStart && displayed <= g.zoneEnd) {
+                  g.hits += 1;
+                  playStepSound(g.hits);
+                  if (g.hits >= 2) {
+                    beginRepairRestoreStage(g.moduleId);
+                  } else {
+                    const zStart = 18 + Math.floor(Math.random() * 58);
+                    g.zoneStart = zStart;
+                    g.zoneEnd = zStart + 14;
+                    g.status = 'Попадание! Новая зона: ' + g.zoneStart + '–' + g.zoneEnd + ' ' + unit + ' (1 / 2)';
+                    renderLinuxRepairConsole(isDark);
+                  }
+                } else {
+                  g.hits = 0;
+                  playCancelSound();
+                  g.status = 'Мимо (' + displayed + ' ' + unit + '). Счёт сброшен (0 / 2)';
+                  el('btnLockFreq').textContent = 'ЗАФИКСИРОВАТЬ (0 / 2)';
+                  updateMiniGameStatus();
+                }
+              });
+            } else {
+              overlay.querySelectorAll('.lc-bus-btn[data-cable]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                  const num = Number(btn.dataset.cable);
+                  if (num === g.nextExpected) {
+                    playStepSound(num - 1);
+                    g.nextExpected += 1;
+                    if (g.nextExpected > 4) {
+                      beginRepairRestoreStage(g.moduleId);
+                    } else {
+                      g.status = 'Отлично! Следующий элемент: ' + g.nextExpected;
+                      renderLinuxRepairConsole(isDark);
+                    }
+                  } else {
+                    playCancelSound();
+                    g.nextExpected = 1;
+                    g.status = 'Неверный порядок — начните с 1';
+                    renderLinuxRepairConsole(isDark);
+                  }
+                });
+              });
+            }
+          }
         }
 
         function onTerminalCancelClick() {
@@ -6162,9 +9934,7 @@
           el('pairForm').addEventListener('submit', function (e) {
             e.preventDefault();
             ensureAudioCtx();
-            if (connectCashierToCode(el('pairCodeInput').value, false)) {
-              updateUrlParams('cashier', state.pairCode);
-            }
+            connectCashierToCode(el('pairCodeInput').value, false);
           });
           el('btnRetryCashier').addEventListener('click', function () {
             ensureAudioCtx();
@@ -6251,29 +10021,114 @@
           // Terminal controls
           el('btnCollapsePair').addEventListener('click', function () { state.termPairCollapsed = true; renderTerminal(); });
           el('btnExpandPairChip').addEventListener('click', function () { state.termPairCollapsed = false; renderTerminal(); });
-
-          function copyRoleUrl(roleName, okMsg) {
-            ensureAudioCtx();
-            const url = new URL(window.location.href);
-            url.search = '';
-            url.hash = '';
-            url.searchParams.set('role', roleName);
-            url.searchParams.set('pair', state.pairCode);
-            copyText(url.toString()).then(function () { showToast(okMsg); });
-          }
-          el('btnCopyPairLink').addEventListener('click', function () { copyRoleUrl('cashier', 'Ссылка для кассы скопирована'); });
-          el('btnCopyCustomerLink').addEventListener('click', function () { copyRoleUrl('customer', 'Ссылка для покупателя скопирована'); });
+          el('btnTermTabRepair').addEventListener('click', function () {
+            state.termTab = state.termTab === 'repair' ? 'pos' : 'repair';
+            renderTerminal();
+            renderShiftAndRepairUI();
+          });
+          el('btnResetKeypadLayout').addEventListener('click', function () {
+            if (!state.keypadSwap) return;
+            const aid = state.keypadSwap.anomalyId;
+            state.keypadSwap = null;
+            playCleanSound();
+            renderTerminalCodeCells();
+            reportAnomalyFixed(aid, 'terminal_loyalty', 0);
+            showToast('Раскладка клавиатуры сброшена');
+          });
           el('btnRetryTerminal').addEventListener('click', function () {
             ensureAudioCtx();
             startTerminalConnection();
             showToast('Повторное подключение...');
           });
 
+          // Cashier tabs & Shift modals
+          el('btnCashierTabPos').addEventListener('click', function () {
+            state.cashierTab = 'pos';
+            renderShiftAndRepairUI();
+          });
+          el('btnCashierTabRepair').addEventListener('click', function () {
+            state.cashierTab = 'repair';
+            renderShiftAndRepairUI();
+          });
+          ['btnCashierResetShift', 'btnTermResetShift'].forEach(function (id) {
+            el(id).addEventListener('click', function () {
+              el('resetShiftCard').classList.toggle('modal-card--dark', state.role === 'terminal');
+              openModal('modalResetShiftConfirm');
+            });
+          });
+          el('btnCancelResetShift').addEventListener('click', function () {
+            closeModal('modalResetShiftConfirm');
+          });
+          el('btnConfirmResetShift').addEventListener('click', function () {
+            if (state.role === 'terminal' || state.connState !== 'connected') {
+              onTerminalResetToShift1();
+            } else {
+              sendPacket('RESET_TO_SHIFT_1', {}, 'terminal');
+              closeModal('modalResetShiftConfirm');
+            }
+          });
+          el('btnStartNextShift').addEventListener('click', function () {
+            ensureAudioCtx();
+            if (state.role === 'terminal' || state.connState !== 'connected') {
+              onTerminalStartNextShift();
+            } else {
+              sendPacket('START_NEXT_SHIFT', {}, 'terminal');
+              closeModal('modalShiftClosed');
+            }
+          });
+          el('btnSummaryOpenRepair').addEventListener('click', function () {
+            closeModal('modalShiftClosed');
+            if (state.role === 'terminal') {
+              state.termTab = 'repair';
+              renderTerminal();
+              renderShiftAndRepairUI();
+            } else {
+              closeCartSheet();
+              state.cashierTab = 'repair';
+              renderShiftAndRepairUI();
+            }
+          });
+          el('btnSummaryResetShift').addEventListener('click', function () {
+            el('resetShiftCard').classList.toggle('modal-card--dark', state.role === 'terminal');
+            openModal('modalResetShiftConfirm');
+          });
+
+          // Driver toast & Sector virus overlays
+          el('btnHitPrinter').addEventListener('click', function () {
+            if (driverToastTimer) { clearTimeout(driverToastTimer); driverToastTimer = null; }
+            el('driverToastOverlay').classList.add('hidden');
+            playCleanSound();
+            reportAnomalyFixed(state.driverToastAnomalyId, state.driverToastModuleId, 10);
+            showToast('Драйвер перезапущен (+10% к модулю)');
+          });
+          document.querySelectorAll('#virusPixelsRow .virus-pixel-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const idx = Number(btn.dataset.virusIdx);
+              if (state.activeVirusCleared[idx]) return;
+              state.activeVirusCleared[idx] = true;
+              btn.classList.add('is-cleared');
+              playStepSound(idx);
+              const left = state.activeVirusCleared.filter(function (v) { return !v; }).length;
+              el('virusCounterText').textContent = 'Осталось: ' + left;
+              if (left === 0) {
+                el('sectorVirusOverlay').classList.add('hidden');
+                playCleanSound();
+                reportAnomalyFixed(state.activeVirusAnomalyId, 'catalog', 0);
+                showToast('Сектор памяти очищен!');
+              }
+            });
+          });
+
           // Terminal numeric keypad
           document.querySelectorAll('.numpad-key[data-digit]').forEach(function (key) {
             key.addEventListener('click', function () {
               if (state.termMode !== 'loyalty') return;
-              const d = key.dataset.digit;
+              const orig = key.dataset.digit;
+              let d = orig;
+              if (state.keypadSwap && /^\d$/.test(orig)) {
+                if (orig === state.keypadSwap.swapA) d = state.keypadSwap.swapB;
+                else if (orig === state.keypadSwap.swapB) d = state.keypadSwap.swapA;
+              }
               state.termLoyaltyError = '';
               if (d === 'clear') state.termCardInput = '';
               else if (d === 'back') state.termCardInput = state.termCardInput.slice(0, -1);
@@ -6333,9 +10188,7 @@
           el('custPairForm').addEventListener('submit', function (e) {
             e.preventDefault();
             ensureAudioCtx();
-            if (connectClientToTerminal('customer', el('custPairInput').value, false)) {
-              updateUrlParams('customer', state.pairCode);
-            }
+            connectClientToTerminal('customer', el('custPairInput').value, false);
           });
           el('btnRetryCustomer').addEventListener('click', function () {
             ensureAudioCtx();
@@ -6474,19 +10327,14 @@
         =========================================== */
         function boot() {
           bindEvents();
-          const params = new URLSearchParams(window.location.search);
-          const role = params.get('role');
-          const pair = params.get('pair');
-
-          if (role === 'cashier') openCashier(pair);
-          else if (role === 'terminal') openTerminal(pair);
-          else if (role === 'customer') openCustomer(pair);
-          else setScreen('select');
+          setScreen('select');
         }
 
         window.__POS_LOGIC__ = {
           PRODUCTS: PRODUCTS,
           CATEGORIES: CATEGORIES,
+          SHIFT_MODULES: SHIFT_MODULES,
+          ANOMALY_CATALOG: ANOMALY_CATALOG,
           formatRub: formatRub,
           formatReceiptNumber: formatReceiptNumber,
           normalizePairCode: normalizePairCode,
@@ -6499,7 +10347,30 @@
           normalizeCardCode: normalizeCardCode,
           getLoyaltyTier: getLoyaltyTier,
           getMaxRedeemPoints: getMaxRedeemPoints,
-          calculateLoyaltyReward: calculateLoyaltyReward
+          calculateLoyaltyReward: calculateLoyaltyReward,
+          getShiftDifficulty: getShiftDifficulty,
+          createDefaultModulesStatus: createDefaultModulesStatus,
+          getModuleStatusInfo: getModuleStatusInfo,
+          countBrokenModules: countBrokenModules,
+          applyModuleDamage: applyModuleDamage,
+          pickAnomalyForShift: pickAnomalyForShift,
+          createDefaultShiftStats: createDefaultShiftStats,
+          normalizeShiftStats: normalizeShiftStats,
+          getTopProduct: getTopProduct,
+          calculateShiftGrade: calculateShiftGrade,
+          formatShiftDuration: formatShiftDuration,
+          accumulateReceiptStats: accumulateReceiptStats,
+          buildShiftArchiveEntry: buildShiftArchiveEntry,
+          archiveShiftSummary: archiveShiftSummary,
+          buildNextShiftState: buildNextShiftState,
+          cloneModulesStatus: cloneModulesStatus,
+          MODULE_REPAIR_GAMES: MODULE_REPAIR_GAMES,
+          countTotalRepairGames: countTotalRepairGames,
+          getModuleById: getModuleById,
+          canAcceptModuleRepair: canAcceptModuleRepair,
+          buildRemoteRepairPayload: buildRemoteRepairPayload,
+          getRepairDiagCommands: getRepairDiagCommands,
+          getRepairRestoreCommands: getRepairRestoreCommands
         };
 
         boot();

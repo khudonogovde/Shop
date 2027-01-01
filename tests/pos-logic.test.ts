@@ -46,6 +46,7 @@ function loadPosLogic() {
     clearInterval,
     document: {
       getElementById: fakeEl,
+      querySelector: () => null,
       querySelectorAll: () => [],
       createElement: fakeEl,
       addEventListener: noop,
@@ -250,5 +251,276 @@ test('calculateLoyaltyReward computes proportional shares, favorite categories, 
   assert.equal(zeroPaid.baseCashback, 0);
   assert.equal(zeroPaid.couponBonus, 0);
   assert.deepEqual(zeroPaid.appliedCouponIds, []);
+});
+
+test('SHIFT_MODULES contains exactly 6 working modules and ANOMALY_CATALOG never targets customer', () => {
+  assert.equal(logic.SHIFT_MODULES.length, 6);
+  const ids = logic.SHIFT_MODULES.map((m: { id: string }) => m.id);
+  assert.deepEqual(JSON.parse(JSON.stringify(ids)), [
+    'catalog',
+    'cart',
+    'history',
+    'terminal_pay',
+    'terminal_loyalty',
+    'connection'
+  ]);
+  assert.equal(logic.ANOMALY_CATALOG.length, 7);
+  for (const a of logic.ANOMALY_CATALOG) {
+    assert.ok(!a.roles.includes('customer'), `Anomaly ${a.type} must never target customer`);
+  }
+});
+
+test('getShiftDifficulty scales chance, damage, level, and fuse steps by shift number', () => {
+  const s1 = logic.getShiftDifficulty(1);
+  assert.equal(s1.chance, 0.25);
+  assert.equal(s1.damage, 25);
+  assert.equal(s1.maxLevel, 1);
+  assert.equal(s1.fuseSteps, 3);
+
+  const s2 = logic.getShiftDifficulty(2);
+  assert.equal(s2.chance, 0.50);
+  assert.equal(s2.damage, 35);
+  assert.equal(s2.maxLevel, 2);
+
+  const s3 = logic.getShiftDifficulty(3);
+  assert.equal(s3.chance, 0.75);
+  assert.equal(s3.damage, 50);
+  assert.equal(s3.maxLevel, 3);
+
+  const s4 = logic.getShiftDifficulty(4);
+  assert.equal(s4.chance, 0.95);
+  assert.equal(s4.damage, 60);
+  assert.equal(s4.maxLevel, 4);
+  assert.equal(s4.maxPerReceipt, 2);
+  assert.equal(s4.fuseSteps, 5);
+});
+
+test('getModuleStatusInfo, applyModuleDamage, and countBrokenModules behave accurately', () => {
+  assert.equal(logic.getModuleStatusInfo(100).label, 'Исправен');
+  assert.equal(logic.getModuleStatusInfo(65).label, 'Сбоит');
+  assert.equal(logic.getModuleStatusInfo(0).label, 'Сломан');
+
+  let mods = logic.createDefaultModulesStatus();
+  assert.equal(logic.countBrokenModules(mods), 0);
+  mods = logic.applyModuleDamage(mods, 'catalog', 60);
+  assert.equal(mods.catalog.integrity, 40);
+  assert.equal(logic.countBrokenModules(mods), 0);
+  mods = logic.applyModuleDamage(mods, 'catalog', 60);
+  assert.equal(mods.catalog.integrity, 0);
+  assert.equal(logic.countBrokenModules(mods), 1);
+});
+
+test('pickAnomalyForShift respects maxLevel and never selects customer role', () => {
+  for (let shift = 1; shift <= 5; shift++) {
+    const maxLevel = logic.getShiftDifficulty(shift).maxLevel;
+    for (let r = 0; r < 10; r++) {
+      const a = logic.pickAnomalyForShift(shift, () => (r * 0.097) % 1);
+      const spec = logic.ANOMALY_CATALOG.find((x: { type: string }) => x.type === a.type);
+      assert.ok(spec && spec.level <= maxLevel);
+      assert.ok(a.targetRole === 'cashier' || a.targetRole === 'terminal');
+    }
+  }
+});
+
+test('calculateCartTotals ignores phantom glitch items so real totals stay uncorrupted', () => {
+  const r = logic.calculateCartTotals([
+    { id: 1, price: 54, qty: 2 },
+    { id: -1001, price: 13, qty: 1, isPhantom: true }
+  ], 0);
+  assert.equal(r.positions, 1);
+  assert.equal(r.units, 2);
+  assert.equal(r.subtotal, 108);
+  assert.equal(r.total, 108);
+});
+
+test('calculateShiftGrade assigns S, A, B, and C grades based on fix ratio and broken modules', () => {
+  assert.equal(logic.calculateShiftGrade(0, 0, 0), 'S');
+  assert.equal(logic.calculateShiftGrade(3, 3, 0), 'S');
+  assert.equal(logic.calculateShiftGrade(3, 2, 0), 'A');
+  assert.equal(logic.calculateShiftGrade(4, 2, 1), 'B');
+  assert.equal(logic.calculateShiftGrade(4, 0, 2), 'C');
+});
+
+test('formatShiftDuration formats elapsed milliseconds as MM:SS and clamps negatives', () => {
+  assert.equal(logic.formatShiftDuration(10000, 10000), '00:00');
+  assert.equal(logic.formatShiftDuration(10000, 144000), '02:14');
+  assert.equal(logic.formatShiftDuration(50000, 10000), '00:00');
+});
+
+test('accumulateReceiptStats tracks revenue, gross, discounts, points, non-phantom items, and topProduct', () => {
+  const plain = (v: unknown) => JSON.parse(JSON.stringify(v));
+  let s = logic.createDefaultShiftStats(1000);
+  s = logic.accumulateReceiptStats(s, {
+    total: 310,
+    gross: 400,
+    discountAmount: 40,
+    redeemPoints: 50,
+    items: [
+      { name: 'Батон нарезной', qty: 2 },
+      { name: 'Молоко 3,2% (1 л)', qty: 1 },
+      { name: 'Шум сканера', qty: 99, isPhantom: true }
+    ]
+  });
+  s = logic.accumulateReceiptStats(s, {
+    total: 108,
+    gross: 108,
+    discountAmount: 0,
+    redeemPoints: 0,
+    items: [{ name: 'Батон нарезной', qty: 2 }]
+  });
+  assert.equal(s.revenue, 418);
+  assert.equal(s.grossRevenue, 508);
+  assert.equal(s.discountsTotal, 40);
+  assert.equal(s.pointsRedeemedTotal, 50);
+  assert.equal(s.itemsSold, 5);
+  assert.deepEqual(plain(logic.getTopProduct(s.productCounts)), { name: 'Батон нарезной', qty: 4 });
+});
+
+test('archiveShiftSummary prepends unique shift records and caps history at 20 entries', () => {
+  const mods = logic.applyModuleDamage(logic.createDefaultModulesStatus(), 'catalog', 50);
+  const shift1 = {
+    shiftNumber: 1,
+    receiptsInShift: 6,
+    shiftRevenue: 1200,
+    anomaliesFixed: 1,
+    modulesStatus: mods,
+    currentShiftStats: {
+      revenue: 1200,
+      grossRevenue: 1350,
+      discountsTotal: 100,
+      pointsRedeemedTotal: 50,
+      itemsSold: 9,
+      productCounts: { 'Батон нарезной': 4 },
+      anomaliesTriggered: 1,
+      anomaliesFixed: 1,
+      modulesRepaired: 0,
+      startedAt: 1000,
+      endedAt: 66000
+    }
+  };
+  let hist = logic.archiveShiftSummary([], shift1);
+  assert.equal(hist.length, 1);
+  assert.equal(hist[0].shiftNumber, 1);
+  assert.equal(hist[0].revenue, 1200);
+  assert.equal(hist[0].avgReceipt, 200);
+  assert.equal(hist[0].duration, '01:05');
+
+  // Re-archiving the exact same shift doesn't duplicate
+  hist = logic.archiveShiftSummary(hist, shift1);
+  assert.equal(hist.length, 1);
+
+  for (let i = 2; i <= 25; i++) {
+    hist = logic.archiveShiftSummary(hist, { ...shift1, shiftNumber: i, currentShiftStats: { ...shift1.currentShiftStats, endedAt: i * 10000 } });
+  }
+  assert.equal(hist.length, 20);
+  assert.equal(hist[0].shiftNumber, 25);
+});
+
+test('buildNextShiftState preserves all 6 module integrities while resetting shift counters and stats', () => {
+  let mods = logic.createDefaultModulesStatus();
+  mods = logic.applyModuleDamage(mods, 'catalog', 100);
+  mods = logic.applyModuleDamage(mods, 'cart', 35);
+  mods = logic.applyModuleDamage(mods, 'connection', 55);
+
+  const prev = {
+    shiftNumber: 1,
+    receiptsInShift: 6,
+    shiftRevenue: 900,
+    anomaliesFixed: 2,
+    shiftMinAnomalyTriggered: true,
+    activeAnomaly: { id: 'abc', type: 'header_glitch' },
+    modulesStatus: mods,
+    currentShiftStats: {
+      revenue: 900,
+      grossRevenue: 1000,
+      discountsTotal: 100,
+      pointsRedeemedTotal: 0,
+      itemsSold: 6,
+      productCounts: { 'Хлеб': 6 },
+      anomaliesTriggered: 3,
+      anomaliesFixed: 2,
+      modulesRepaired: 1,
+      startedAt: 0,
+      endedAt: 50000
+    }
+  };
+  const next = logic.buildNextShiftState(prev, 99999);
+  assert.equal(next.shiftNumber, 2);
+  assert.equal(next.receiptsInShift, 0);
+  assert.equal(next.shiftRevenue, 0);
+  assert.equal(next.anomaliesFixed, 0);
+  assert.equal(next.shiftMinAnomalyTriggered, false);
+  assert.equal(next.activeAnomaly, null);
+  assert.equal(next.currentShiftStats.revenue, 0);
+  assert.equal(next.currentShiftStats.itemsSold, 0);
+  assert.equal(next.currentShiftStats.startedAt, 99999);
+
+  // Modules MUST carry over unchanged!
+  assert.equal(next.modulesStatus.catalog.integrity, 0);
+  assert.equal(next.modulesStatus.cart.integrity, 65);
+  assert.equal(next.modulesStatus.connection.integrity, 45);
+  assert.equal(next.modulesStatus.history.integrity, 100);
+  assert.equal(next.modulesStatus.terminal_pay.integrity, 100);
+  assert.equal(next.modulesStatus.terminal_loyalty.integrity, 100);
+});
+
+test('MODULE_REPAIR_GAMES defines 18 thematic mini-games (3 per module) and explicit ownerRole mapping', () => {
+  assert.equal(logic.countTotalRepairGames(), 18);
+  const expectedOwners: Record<string, string> = {
+    catalog: 'cashier',
+    cart: 'cashier',
+    history: 'cashier',
+    terminal_pay: 'terminal',
+    terminal_loyalty: 'terminal',
+    connection: 'terminal'
+  };
+  for (const mod of logic.SHIFT_MODULES) {
+    assert.equal(mod.ownerRole, expectedOwners[mod.id], `Unexpected ownerRole for ${mod.id}`);
+    assert.ok(mod.serviceName && mod.serviceName.endsWith('.service'));
+    assert.equal(logic.MODULE_REPAIR_GAMES[mod.id].length, 3);
+  }
+});
+
+test('canAcceptModuleRepair strictly enforces ownerRole and buildRemoteRepairPayload targets owner', () => {
+  const plain = (v: unknown) => JSON.parse(JSON.stringify(v));
+  assert.equal(logic.canAcceptModuleRepair('catalog', 'cashier'), true);
+  assert.equal(logic.canAcceptModuleRepair('catalog', 'terminal'), false);
+  assert.equal(logic.canAcceptModuleRepair('terminal_loyalty', 'terminal'), true);
+  assert.equal(logic.canAcceptModuleRepair('terminal_loyalty', 'cashier'), false);
+  assert.equal(logic.canAcceptModuleRepair('connection', 'terminal'), true);
+  assert.equal(logic.canAcceptModuleRepair('connection', 'cashier'), false);
+  assert.equal(logic.canAcceptModuleRepair('unknown_mod', 'cashier'), false);
+
+  assert.deepEqual(plain(logic.buildRemoteRepairPayload('terminal_loyalty', 'cashier')), {
+    moduleId: 'terminal_loyalty',
+    targetRole: 'terminal',
+    requestedByRole: 'cashier'
+  });
+  assert.deepEqual(plain(logic.buildRemoteRepairPayload('catalog', 'terminal')), {
+    moduleId: 'catalog',
+    targetRole: 'cashier',
+    requestedByRole: 'terminal'
+  });
+});
+
+test('getRepairDiagCommands and getRepairRestoreCommands generate module-specific Linux commands', () => {
+  const loyDiag = logic.getRepairDiagCommands('terminal_loyalty');
+  assert.equal(loyDiag.length, 5);
+  assert.equal(loyDiag[0].text, 'sudo systemctl stop kassa-loyalty-pad.service');
+  assert.equal(loyDiag[1].text, 'dmesg | grep -i "keypad-bus fault"');
+  assert.equal(loyDiag[2].text, 'fsck.ext4 -f /dev/loyalty_matrix0');
+  assert.equal(loyDiag[3].text, 'modprobe -r card_input && modprobe card_input');
+  assert.equal(loyDiag[4].kind, 'warn');
+
+  const catDiag = logic.getRepairDiagCommands('catalog');
+  assert.ok(catDiag[0].text.includes('catalog-grid.service'));
+
+  const restore = logic.getRepairRestoreCommands('connection');
+  assert.equal(restore.length, 4);
+  assert.equal(restore[0].text, 'apply-patch --module=connection --verify-crc');
+  assert.equal(restore[1].text, 'mount -o remount,rw /srv/kassa/connection');
+  assert.equal(restore[2].text, 'sudo systemctl restart kassa-connection.service');
+  assert.equal(restore[3].text, 'healthcheck --module=connection ... OK (100%)');
+  assert.equal(restore[3].pct, 100);
 });
 
